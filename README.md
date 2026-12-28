@@ -19,12 +19,12 @@ It needs **docker**, nothing else: ROS 2 Lyrical Luth (the current LTS, May 2026
 | | |
 |---|---|
 | **watch** | `make demo`: from the square through the gate, to Somphet Market, to the Three Kings, round and round |
-| **send her somewhere** | tab `ไปไหนดี`: eight places as buttons, a tour, stop. Or click on the ground with *Click to publish* (pose). Or `ros2 action send_goal /go_to_place yipeng_msgs/action/GoToPlace "{place: phrasingh}"`: 39 places, see `places.json` |
+| **send her somewhere** | tab `ไปไหนดี`: eight places as buttons, a tour, stop. Or click on the ground with *Click to publish* (pose). Or `docker/in.sh ros2 action send_goal /go_to_place yipeng_msgs/action/GoToPlace "{place: phrasingh}"`: 39 places, see `places.json` |
 | **drive by hand** | the arrows in the tab `ขับ`, or `make keys`. Whoever publishes `/cmd_vel` comes first; let go, and she goes on by herself |
 | **see what it sees** | tab `LiDAR`: white is now, colours are what it remembers. `view/lidar.json` shows it large |
 | **let the drone scan the town** | tab `โดรน`: scan everything (18 minutes for the whole old town), follow the tuk-tuk, go home. `view/drone.json` shows it large |
 | **see her on the real map** | tab `แผนที่จริง`: the tuk-tuk sends a (simulated) GPS position |
-| **look inside ROS** | tab `ข้างใน ROS`: the graph of nodes and topics as it runs |
+| **look inside ROS** | tab `ข้างใน ROS`: the graph of nodes and topics as it runs. `docker/in.sh ros2 topic list` types into the running town |
 
 ![ยายสาย at the wheel, ยายศรี behind her, แหมว on the roof](pictures/granny-at-the-wheel.png)
 
