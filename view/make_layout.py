@@ -34,7 +34,7 @@ PANELS = {
     '3D!lidar': three(62, 58, 90, [6, 0, 0], 'base_link', 'follow-pose', **SEEN),
     'Teleop!hand': dict(topic='/cmd_vel', publishRate=10, upButton=dict(field='linear-x', value=5), downButton=dict(field='linear-x', value=-2), leftButton=dict(field='angular-z', value=.9), rightButton=dict(field='angular-z', value=-.9)),
     'Gauge!speed': dict(path='/odom.twist.twist.linear.x', minValue=0, maxValue=12, colorMap='turbo', colorMode='colormap', gradient=['#0000ff', '#ff00ff'], reverse=False),
-    'Indicator!touch': dict(path='/tuktuk/contacts.data', style='background', fallbackColor='#c8322b', fallbackLabel='แตะโดนอะไรไปแล้ว', rules=[dict(operator='=', rawValue='0', color='#1f7a4d', label='ยังไม่แตะอะไรเลย')]),
+    'Indicator!touch': dict(path='/tuktuk/contacts.data', style='background', fallbackColor='#4a5064', fallbackLabel='รอข้อมูล', rules=[dict(operator='=', rawValue='0', color='#1f7a4d', label='ยังไม่แตะอะไรเลย'), dict(operator='>', rawValue='0', color='#c8322b', label='แตะโดนอะไรไปแล้ว')]),
     'Indicator!mode': dict(path='/guide/mode.data', style='bulb', fallbackColor='#8a8fa3', fallbackLabel='รอคำสั่ง', rules=[dict(operator='=', rawValue=w, color=c, label=t) for w, c, t in (
         ('driving', '#28e676', 'กำลังขับ'), ('light', '#ff3022', 'รอไฟแดง'), ('giving way', '#ffb228', 'ให้ทางรถอื่น'), ('behind', '#ffb228', 'ตามรถคันหน้า'), ('blocked', '#ff3022', 'มีของขวางทาง'), ('arrived', '#45a5ff', 'ถึงแล้วจ้ะ'))]),
     'RawMessages!guide': dict(topicPath='/guide/state.data', diffEnabled=False, diffMethod='custom', diffTopicPath='', showFullMessageForDiff=False, expansion='all'),

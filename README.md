@@ -88,6 +88,7 @@ The robots found what no single run would have shown: a tuk-tuk that changed lan
 
 ```bash
 git clone https://github.com/PhoneBooth-project/maew-yipeng        # the game, public
+(cd maew-yipeng/yi-peng/game && bun install --frozen-lockfile)       # its two libraries
 YIPENG_WEB=$PWD/maew-yipeng/yi-peng web/start-web.sh               # our own copy of it, with its network server
 ./start.sh -d web:=true
 ```
