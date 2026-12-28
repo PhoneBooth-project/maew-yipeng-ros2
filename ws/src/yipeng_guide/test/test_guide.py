@@ -53,7 +53,7 @@ def test_nowhere_says_so(town, planner):
 
 def test_where_it_stands_already(planner):
     """Asked to go where it is: it says so, and nothing breaks."""
-    with pytest.raises(NoWay): planner.plan(SQUARE, SQUARE[:2])
+    with pytest.raises(NoWay): planner.plan(SQUARE, SQUARE[:2], SQUARE[2])
 
 
 def test_waits_at_red(town, planner):

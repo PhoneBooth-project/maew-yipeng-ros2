@@ -149,6 +149,7 @@ class Planner:
         x, y, yaw = start; rear = (x - AXLE * math.cos(yaw), y - AXLE * math.sin(yaw), yaw); gyaw = goal_yaw
         gr = (goal[0] - AXLE * math.cos(gyaw), goal[1] - AXLE * math.sin(gyaw)) if gyaw is not None else goal
         near = math.hypot(goal[0] - x, goal[1] - y); tries = []
+        if near < .3: raise NoWay('it stands there already')
         if near < 95:
             try: tries.append(self._direct(rear, gr, gyaw, near, extra))
             except NoWay: pass
@@ -270,7 +271,7 @@ class Planner:
             q = np.linspace(s[a], s[b], max(2, math.ceil((s[b] - s[a]) / .5) + 1)); line = np.stack([np.interp(q, s, p[:, k]) for k in (0, 1)], 1)
             for _ in range(6): line[1:-1] = (line[:-2] + 2 * line[1:-1] + line[2:]) / 4
             f = 1 if P else 0; P.append(line[f:]); T.append(np.interp(q, s, top)[f:]); D.append(np.full(len(q) - f, dirs[min(a + 1, len(dirs) - 1)]))
-        if not P: raise NoWay('it stands there already')
+        if not P: raise NoWay('a way without a single metre')
         way = Way(np.concatenate(P), np.concatenate(D), np.concatenate(T)); f = way.length / max(s[-1], 1e-9); way.stops = [(x * f, l) for x, l in stops]
         return way
 
