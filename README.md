@@ -30,7 +30,7 @@ It needs **docker**, nothing else: ROS 2 Lyrical Luth (the current LTS, May 2026
 
 ## Frames, units, topics
 
-Metres, seconds, radians. REP 103 and 105. The web game has x east, y up, z **south**; here it is x east, y **north** = -z, z up, and `yaw = yaw of the web game - 90°`. That happens in one place only, `tools/make_data.py`, and is tested against numbers of the game. The origin is the middle of the old town, 18.7883 N 98.9859 E.
+Metres, seconds, radians. REP 103 and 105. The web game has x east, y up, z **south**; here it is x east, y **north** = -z, z up, and `yaw = yaw of the web game - 90°`. The town is turned once, by `tools/make_data.py`, and tested against numbers of the game; the stations (`tools/make_stations.py`) and the bridge to the web game (`wire.py`) turn their own numbers with the same rule. The origin is the middle of the old town, 18.7883 N 98.9859 E.
 
 `map` → `odom` → `base_link` (on the ground, middle of the body, x ahead) → `fork` → `wheel1`, `wheel2`, `wheel3`, `laser`, `lidar`; `map` → `drone`; `map` → `traffic/<n>` → `/front`, `/rear`
 
@@ -109,7 +109,7 @@ The containers open their ports on the loopback only. If the machine is in a tai
 
 - The tuk-tuk **knows** where it is. Odometry is perfect, `/lidar/map` is drawn from true positions: no SLAM, no localisation. Topics and frames follow the conventions, so Nav2 or slam_toolbox should be able to join; nobody has tried.
 - From some places the guide finds no way at once (seen from Chiang Mai Gate to Tha Phae Gate); it says so, and the tour goes on to the next place.
-- In one bend of a narrow soi the corner of a car scrapes the plaster of a house by some centimetres.
+- In one bend of a narrow soi the corner of a car cuts into a house on the map: up to 41 cm for a car, 54 cm for a songthaew, at (-185, 690). A test knows it and is marked as an expected failure.
 - The traffic does not change lanes, does not overtake, and does not stop at zebra crossings. There are no people on foot.
 - Only the old town, 2 x 2 km, and it is flat here. Eight of the nine stations lie outside of it.
 - The laser and the LiDAR have a little noise and no other fault: no rain, no blur from driving. What hangs over a gap (the top of the gate) is missing.

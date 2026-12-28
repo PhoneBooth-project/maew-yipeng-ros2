@@ -11,7 +11,7 @@ $D image inspect yipeng-ros2 >/dev/null 2>&1 || $D build -t yipeng-ros2 docker |
 stop; [ -f ws/install/setup.bash ] || docker/ros.sh colcon build --symlink-install || exit 1
 python3 view/make_layout.py
 $D run -d --rm --name yipeng-view --label yipeng=1 -p 127.0.0.1:"${YIPENG_VIEW:-8088}":8080 -v "$PWD/view:/src/layouts:ro" -v "$PWD/out:/src/recordings:ro" ghcr.io/lichtblick-suite/lichtblick:1.32.1 >/dev/null || exit 1
-view/share.sh | tee out/link.txt || echo "no tailnet here; the viewer listens on port ${YIPENG_VIEW:-8088} of this machine only"
+if view/share.sh > out/link.txt; then cat out/link.txt; else echo "no tailnet here; the viewer listens on port ${YIPENG_VIEW:-8088} of this machine only"; fi
 export NAME=yipeng-town PORTS="-p 127.0.0.1:${YIPENG_DATA:-8765}:8765"
 if [ -n "$back" ]; then nohup docker/ros.sh ros2 launch yipeng_bringup town.launch.py "$@" > out/town.log 2>&1 & echo "runs in the background, log in out/town.log"
 else exec docker/ros.sh ros2 launch yipeng_bringup town.launch.py "$@"; fi
