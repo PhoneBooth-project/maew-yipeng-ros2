@@ -1,0 +1,1065 @@
+{
+ "configById": {
+  "3D!drone": {
+   "cameraState": {
+    "perspective": true,
+    "distance": 520,
+    "phi": 46,
+    "thetaOffset": 90,
+    "targetOffset": [
+     0,
+     0,
+     -60
+    ],
+    "target": [
+     0,
+     0,
+     0
+    ],
+    "targetOrientation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "fovy": 45,
+    "near": 0.3,
+    "far": 9000
+   },
+   "followTf": "drone",
+   "followMode": "follow-position",
+   "topics": {
+    "/city/ground": {
+     "visible": false
+    },
+    "/city/houses": {
+     "visible": false
+    },
+    "/city/lights": {
+     "visible": false
+    },
+    "/city/lanterns": {
+     "visible": false
+    },
+    "/city/places": {
+     "visible": false
+    },
+    "/traffic/bodies": {
+     "visible": true,
+     "showOutlines": false
+    },
+    "/traffic/boxes": {
+     "visible": false
+    },
+    "/tuktuk/box": {
+     "visible": false
+    },
+    "/robot_description": {
+     "visible": false
+    },
+    "/tuktuk/body": {
+     "visible": true,
+     "showOutlines": false
+    },
+    "/stations/marks": {
+     "visible": false
+    },
+    "/web/players": {
+     "visible": true,
+     "showOutlines": false
+    },
+    "/guide/path": {
+     "visible": true,
+     "showOutlines": false,
+     "type": "line",
+     "lineWidth": 0.35,
+     "gradient": [
+      "#ffd36bff",
+      "#ff9d3bff"
+     ]
+    },
+    "/tuktuk/scan": {
+     "visible": false
+    },
+    "/scan": {
+     "visible": false
+    },
+    "/map": {
+     "visible": false
+    },
+    "/goal_pose": {
+     "visible": false
+    },
+    "/clicked_point": {
+     "visible": false
+    },
+    "/lidar/points": {
+     "visible": false
+    },
+    "/lidar/map": {
+     "visible": false
+    },
+    "/drone/body": {
+     "visible": true,
+     "showOutlines": false
+    },
+    "/drone/points": {
+     "visible": true,
+     "showOutlines": false,
+     "pointSize": 3.0,
+     "pointShape": "circle",
+     "colorMode": "flat",
+     "colorField": "z",
+     "colorMap": "turbo",
+     "minValue": -2.2,
+     "maxValue": 9.0,
+     "flatColor": "#ffffffee"
+    },
+    "/drone/map": {
+     "visible": true,
+     "showOutlines": false,
+     "pointSize": 2.4,
+     "pointShape": "circle",
+     "colorMode": "colormap",
+     "colorField": "z",
+     "colorMap": "turbo",
+     "minValue": 0,
+     "maxValue": 14.0
+    }
+   },
+   "layers": {},
+   "imageMode": {},
+   "transforms": {},
+   "scene": {
+    "backgroundColor": "#0b1026",
+    "enableStats": false,
+    "labelScaleFactor": 1,
+    "ignoreColladaUpAxis": false,
+    "syncCamera": false,
+    "transforms": {
+     "showLabel": false,
+     "axisScale": 0,
+     "lineWidth": 0,
+     "editable": false,
+     "enablePreloading": false
+    }
+   },
+   "publish": {
+    "type": "pose",
+    "poseTopic": "/goal_pose",
+    "pointTopic": "/clicked_point",
+    "poseEstimateTopic": "/initialpose",
+    "poseEstimateXDeviation": 0.5,
+    "poseEstimateYDeviation": 0.5,
+    "poseEstimateThetaDeviation": 0.26
+   }
+  },
+  "RawMessages!drone": {
+   "topicPath": "/drone/state.data",
+   "diffEnabled": false,
+   "diffMethod": "custom",
+   "diffTopicPath": "",
+   "showFullMessageForDiff": false,
+   "expansion": "all"
+  },
+  "Publish!dscan": {
+   "topicName": "/drone/go",
+   "datatype": "std_msgs/msg/String",
+   "buttonText": "\u0e2a\u0e41\u0e01\u0e19\u0e17\u0e31\u0e49\u0e07\u0e40\u0e21\u0e37\u0e2d\u0e07",
+   "buttonTooltip": "/drone/go",
+   "buttonColor": "#2f6fb4",
+   "advancedView": false,
+   "value": "{\"data\": \"scan\"}"
+  },
+  "Publish!dfollow": {
+   "topicName": "/drone/go",
+   "datatype": "std_msgs/msg/String",
+   "buttonText": "\u0e1a\u0e34\u0e19\u0e15\u0e32\u0e21\u0e22\u0e32\u0e22",
+   "buttonTooltip": "/drone/go",
+   "buttonColor": "#1f7a4d",
+   "advancedView": false,
+   "value": "{\"data\": \"follow\"}"
+  },
+  "Publish!dhome": {
+   "topicName": "/drone/go",
+   "datatype": "std_msgs/msg/String",
+   "buttonText": "\u0e01\u0e25\u0e31\u0e1a\u0e1a\u0e49\u0e32\u0e19",
+   "buttonTooltip": "/drone/go",
+   "buttonColor": "#c8322b",
+   "advancedView": false,
+   "value": "{\"data\": \"home\"}"
+  },
+  "3D!town": {
+   "cameraState": {
+    "perspective": true,
+    "distance": 330,
+    "phi": 50,
+    "thetaOffset": 62,
+    "targetOffset": [
+     735,
+     -60,
+     0
+    ],
+    "target": [
+     0,
+     0,
+     0
+    ],
+    "targetOrientation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "fovy": 45,
+    "near": 0.3,
+    "far": 9000
+   },
+   "followTf": "map",
+   "followMode": "follow-none",
+   "topics": {
+    "/city/ground": {
+     "visible": true,
+     "showOutlines": false
+    },
+    "/city/houses": {
+     "visible": true,
+     "showOutlines": false
+    },
+    "/city/lights": {
+     "visible": true,
+     "showOutlines": false
+    },
+    "/city/lanterns": {
+     "visible": true,
+     "showOutlines": false
+    },
+    "/city/places": {
+     "visible": true,
+     "showOutlines": false
+    },
+    "/traffic/bodies": {
+     "visible": true,
+     "showOutlines": false
+    },
+    "/traffic/boxes": {
+     "visible": false
+    },
+    "/tuktuk/box": {
+     "visible": false
+    },
+    "/robot_description": {
+     "visible": false
+    },
+    "/tuktuk/body": {
+     "visible": true,
+     "showOutlines": false
+    },
+    "/stations/marks": {
+     "visible": true,
+     "showOutlines": false
+    },
+    "/web/players": {
+     "visible": true,
+     "showOutlines": false
+    },
+    "/guide/path": {
+     "visible": true,
+     "showOutlines": false,
+     "type": "line",
+     "lineWidth": 0.35,
+     "gradient": [
+      "#ffd36bff",
+      "#ff9d3bff"
+     ]
+    },
+    "/tuktuk/scan": {
+     "visible": false
+    },
+    "/scan": {
+     "visible": false
+    },
+    "/map": {
+     "visible": false
+    },
+    "/goal_pose": {
+     "visible": false
+    },
+    "/clicked_point": {
+     "visible": false
+    },
+    "/lidar/points": {
+     "visible": false
+    },
+    "/lidar/map": {
+     "visible": false
+    },
+    "/drone/body": {
+     "visible": true,
+     "showOutlines": false
+    },
+    "/drone/points": {
+     "visible": false
+    },
+    "/drone/map": {
+     "visible": false
+    }
+   },
+   "layers": {},
+   "imageMode": {},
+   "transforms": {},
+   "scene": {
+    "backgroundColor": "#0b1026",
+    "enableStats": false,
+    "labelScaleFactor": 1,
+    "ignoreColladaUpAxis": false,
+    "syncCamera": false,
+    "transforms": {
+     "showLabel": false,
+     "axisScale": 0,
+     "lineWidth": 0,
+     "editable": false,
+     "enablePreloading": false
+    }
+   },
+   "publish": {
+    "type": "pose",
+    "poseTopic": "/goal_pose",
+    "pointTopic": "/clicked_point",
+    "poseEstimateTopic": "/initialpose",
+    "poseEstimateXDeviation": 0.5,
+    "poseEstimateYDeviation": 0.5,
+    "poseEstimateThetaDeviation": 0.26
+   }
+  },
+  "3D!ride": {
+   "cameraState": {
+    "perspective": true,
+    "distance": 15,
+    "phi": 66,
+    "thetaOffset": 90,
+    "targetOffset": [
+     0,
+     0,
+     1.2
+    ],
+    "target": [
+     0,
+     0,
+     0
+    ],
+    "targetOrientation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "fovy": 45,
+    "near": 0.3,
+    "far": 9000
+   },
+   "followTf": "base_link",
+   "followMode": "follow-pose",
+   "topics": {
+    "/city/ground": {
+     "visible": true,
+     "showOutlines": false
+    },
+    "/city/houses": {
+     "visible": true,
+     "showOutlines": false
+    },
+    "/city/lights": {
+     "visible": true,
+     "showOutlines": false
+    },
+    "/city/lanterns": {
+     "visible": true,
+     "showOutlines": false
+    },
+    "/city/places": {
+     "visible": false
+    },
+    "/traffic/bodies": {
+     "visible": true,
+     "showOutlines": false
+    },
+    "/traffic/boxes": {
+     "visible": false
+    },
+    "/tuktuk/box": {
+     "visible": false
+    },
+    "/robot_description": {
+     "visible": false
+    },
+    "/tuktuk/body": {
+     "visible": true,
+     "showOutlines": false
+    },
+    "/stations/marks": {
+     "visible": false
+    },
+    "/web/players": {
+     "visible": true,
+     "showOutlines": false
+    },
+    "/guide/path": {
+     "visible": true,
+     "showOutlines": false,
+     "type": "line",
+     "lineWidth": 0.35,
+     "gradient": [
+      "#ffd36bff",
+      "#ff9d3bff"
+     ]
+    },
+    "/tuktuk/scan": {
+     "visible": false
+    },
+    "/scan": {
+     "visible": false
+    },
+    "/map": {
+     "visible": false
+    },
+    "/goal_pose": {
+     "visible": false
+    },
+    "/clicked_point": {
+     "visible": false
+    },
+    "/lidar/points": {
+     "visible": true,
+     "showOutlines": false,
+     "pointSize": 2.2,
+     "pointShape": "circle",
+     "colorMode": "colormap",
+     "colorField": "z",
+     "colorMap": "turbo",
+     "minValue": -2.2,
+     "maxValue": 9.0
+    },
+    "/lidar/map": {
+     "visible": false
+    },
+    "/drone/body": {
+     "visible": true,
+     "showOutlines": false
+    },
+    "/drone/points": {
+     "visible": false
+    },
+    "/drone/map": {
+     "visible": false
+    }
+   },
+   "layers": {},
+   "imageMode": {},
+   "transforms": {},
+   "scene": {
+    "backgroundColor": "#0b1026",
+    "enableStats": false,
+    "labelScaleFactor": 1,
+    "ignoreColladaUpAxis": false,
+    "syncCamera": false,
+    "transforms": {
+     "showLabel": false,
+     "axisScale": 0,
+     "lineWidth": 0,
+     "editable": false,
+     "enablePreloading": false
+    }
+   },
+   "publish": {
+    "type": "pose",
+    "poseTopic": "/goal_pose",
+    "pointTopic": "/clicked_point",
+    "poseEstimateTopic": "/initialpose",
+    "poseEstimateXDeviation": 0.5,
+    "poseEstimateYDeviation": 0.5,
+    "poseEstimateThetaDeviation": 0.26
+   }
+  },
+  "3D!lidar": {
+   "cameraState": {
+    "perspective": true,
+    "distance": 62,
+    "phi": 58,
+    "thetaOffset": 90,
+    "targetOffset": [
+     6,
+     0,
+     0
+    ],
+    "target": [
+     0,
+     0,
+     0
+    ],
+    "targetOrientation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "fovy": 45,
+    "near": 0.3,
+    "far": 9000
+   },
+   "followTf": "base_link",
+   "followMode": "follow-pose",
+   "topics": {
+    "/city/ground": {
+     "visible": false
+    },
+    "/city/houses": {
+     "visible": false
+    },
+    "/city/lights": {
+     "visible": true,
+     "showOutlines": false
+    },
+    "/city/lanterns": {
+     "visible": false
+    },
+    "/city/places": {
+     "visible": false
+    },
+    "/traffic/bodies": {
+     "visible": true,
+     "showOutlines": false
+    },
+    "/traffic/boxes": {
+     "visible": false
+    },
+    "/tuktuk/box": {
+     "visible": false
+    },
+    "/robot_description": {
+     "visible": false
+    },
+    "/tuktuk/body": {
+     "visible": true,
+     "showOutlines": false
+    },
+    "/stations/marks": {
+     "visible": false
+    },
+    "/web/players": {
+     "visible": true,
+     "showOutlines": false
+    },
+    "/guide/path": {
+     "visible": true,
+     "showOutlines": false,
+     "type": "line",
+     "lineWidth": 0.35,
+     "gradient": [
+      "#ffd36bff",
+      "#ff9d3bff"
+     ]
+    },
+    "/tuktuk/scan": {
+     "visible": false
+    },
+    "/scan": {
+     "visible": false
+    },
+    "/map": {
+     "visible": false
+    },
+    "/goal_pose": {
+     "visible": false
+    },
+    "/clicked_point": {
+     "visible": false
+    },
+    "/lidar/points": {
+     "visible": true,
+     "showOutlines": false,
+     "pointSize": 2.4,
+     "pointShape": "circle",
+     "colorMode": "flat",
+     "colorField": "z",
+     "colorMap": "turbo",
+     "minValue": -2.2,
+     "maxValue": 9.0,
+     "flatColor": "#ffffffcc"
+    },
+    "/lidar/map": {
+     "visible": true,
+     "showOutlines": false,
+     "pointSize": 2.2,
+     "pointShape": "circle",
+     "colorMode": "colormap",
+     "colorField": "z",
+     "colorMap": "turbo",
+     "minValue": 0,
+     "maxValue": 11.0
+    },
+    "/drone/body": {
+     "visible": true,
+     "showOutlines": false
+    },
+    "/drone/points": {
+     "visible": false
+    },
+    "/drone/map": {
+     "visible": false
+    }
+   },
+   "layers": {},
+   "imageMode": {},
+   "transforms": {},
+   "scene": {
+    "backgroundColor": "#0b1026",
+    "enableStats": false,
+    "labelScaleFactor": 1,
+    "ignoreColladaUpAxis": false,
+    "syncCamera": false,
+    "transforms": {
+     "showLabel": false,
+     "axisScale": 0,
+     "lineWidth": 0,
+     "editable": false,
+     "enablePreloading": false
+    }
+   },
+   "publish": {
+    "type": "pose",
+    "poseTopic": "/goal_pose",
+    "pointTopic": "/clicked_point",
+    "poseEstimateTopic": "/initialpose",
+    "poseEstimateXDeviation": 0.5,
+    "poseEstimateYDeviation": 0.5,
+    "poseEstimateThetaDeviation": 0.26
+   }
+  },
+  "Teleop!hand": {
+   "topic": "/cmd_vel",
+   "publishRate": 10,
+   "upButton": {
+    "field": "linear-x",
+    "value": 5
+   },
+   "downButton": {
+    "field": "linear-x",
+    "value": -2
+   },
+   "leftButton": {
+    "field": "angular-z",
+    "value": 0.9
+   },
+   "rightButton": {
+    "field": "angular-z",
+    "value": -0.9
+   }
+  },
+  "Gauge!speed": {
+   "path": "/odom.twist.twist.linear.x",
+   "minValue": 0,
+   "maxValue": 12,
+   "colorMap": "turbo",
+   "colorMode": "colormap",
+   "gradient": [
+    "#0000ff",
+    "#ff00ff"
+   ],
+   "reverse": false
+  },
+  "Indicator!touch": {
+   "path": "/tuktuk/contacts.data",
+   "style": "background",
+   "fallbackColor": "#c8322b",
+   "fallbackLabel": "\u0e41\u0e15\u0e30\u0e42\u0e14\u0e19\u0e2d\u0e30\u0e44\u0e23\u0e44\u0e1b\u0e41\u0e25\u0e49\u0e27",
+   "rules": [
+    {
+     "operator": "=",
+     "rawValue": "0",
+     "color": "#1f7a4d",
+     "label": "\u0e22\u0e31\u0e07\u0e44\u0e21\u0e48\u0e41\u0e15\u0e30\u0e2d\u0e30\u0e44\u0e23\u0e40\u0e25\u0e22"
+    }
+   ]
+  },
+  "Indicator!mode": {
+   "path": "/guide/mode.data",
+   "style": "bulb",
+   "fallbackColor": "#8a8fa3",
+   "fallbackLabel": "\u0e23\u0e2d\u0e04\u0e33\u0e2a\u0e31\u0e48\u0e07",
+   "rules": [
+    {
+     "operator": "=",
+     "rawValue": "driving",
+     "color": "#28e676",
+     "label": "\u0e01\u0e33\u0e25\u0e31\u0e07\u0e02\u0e31\u0e1a"
+    },
+    {
+     "operator": "=",
+     "rawValue": "light",
+     "color": "#ff3022",
+     "label": "\u0e23\u0e2d\u0e44\u0e1f\u0e41\u0e14\u0e07"
+    },
+    {
+     "operator": "=",
+     "rawValue": "giving way",
+     "color": "#ffb228",
+     "label": "\u0e43\u0e2b\u0e49\u0e17\u0e32\u0e07\u0e23\u0e16\u0e2d\u0e37\u0e48\u0e19"
+    },
+    {
+     "operator": "=",
+     "rawValue": "behind",
+     "color": "#ffb228",
+     "label": "\u0e15\u0e32\u0e21\u0e23\u0e16\u0e04\u0e31\u0e19\u0e2b\u0e19\u0e49\u0e32"
+    },
+    {
+     "operator": "=",
+     "rawValue": "blocked",
+     "color": "#ff3022",
+     "label": "\u0e21\u0e35\u0e02\u0e2d\u0e07\u0e02\u0e27\u0e32\u0e07\u0e17\u0e32\u0e07"
+    },
+    {
+     "operator": "=",
+     "rawValue": "arrived",
+     "color": "#45a5ff",
+     "label": "\u0e16\u0e36\u0e07\u0e41\u0e25\u0e49\u0e27\u0e08\u0e49\u0e30"
+    }
+   ]
+  },
+  "RawMessages!guide": {
+   "topicPath": "/guide/state.data",
+   "diffEnabled": false,
+   "diffMethod": "custom",
+   "diffTopicPath": "",
+   "showFullMessageForDiff": false,
+   "expansion": "all"
+  },
+  "Plot!speed": {
+   "title": "\u0e04\u0e27\u0e32\u0e21\u0e40\u0e23\u0e47\u0e27 (m/s) \u0e01\u0e31\u0e1a\u0e17\u0e35\u0e48\u0e27\u0e48\u0e32\u0e07\u0e23\u0e2d\u0e1a\u0e15\u0e31\u0e27\u0e23\u0e16 (m)",
+   "paths": [
+    {
+     "value": "/odom.twist.twist.linear.x",
+     "enabled": true,
+     "timestampMethod": "receiveTime",
+     "label": "speed"
+    },
+    {
+     "value": "/tuktuk/clearance.data",
+     "enabled": true,
+     "timestampMethod": "receiveTime",
+     "label": "room"
+    }
+   ],
+   "minYValue": -2,
+   "maxYValue": 12,
+   "showXAxisLabels": true,
+   "showYAxisLabels": true,
+   "showLegend": true,
+   "legendDisplay": "floating",
+   "showPlotValuesInLegend": false,
+   "isSynced": true,
+   "xAxisVal": "timestamp",
+   "sidebarDimension": 240,
+   "followingViewWidth": 60
+  },
+  "StateTransitions!mode": {
+   "isSynced": true,
+   "showPoints": false,
+   "paths": [
+    {
+     "value": "/guide/mode.data",
+     "label": "\u0e22\u0e32\u0e22\u0e01\u0e33\u0e25\u0e31\u0e07\u0e17\u0e33\u0e2d\u0e30\u0e44\u0e23",
+     "timestampMethod": "receiveTime"
+    }
+   ],
+   "xAxisRange": 120
+  },
+  "map!real": {
+   "customTileUrl": "",
+   "disabledTopics": [],
+   "followTopic": "/tuktuk/fix",
+   "layer": "map",
+   "topicColors": {
+    "/tuktuk/fix": "#2f6fb4"
+   },
+   "zoomLevel": 17,
+   "center": {
+    "lat": 18.7878,
+    "lon": 98.9934
+   }
+  },
+  "Plot!dust": {
+   "title": "\u0e1d\u0e38\u0e48\u0e19\u0e41\u0e25\u0e30\u0e19\u0e49\u0e33: \u0e04\u0e48\u0e32\u0e08\u0e33\u0e25\u0e2d\u0e07\u0e17\u0e31\u0e49\u0e07\u0e2b\u0e21\u0e14 (simulated)",
+   "paths": [
+    {
+     "value": "/stations/dust_oldtown/reading.value",
+     "enabled": true,
+     "timestampMethod": "receiveTime",
+     "label": "PM2.5 old town"
+    },
+    {
+     "value": "/stations/dust_cmugate/reading.value",
+     "enabled": true,
+     "timestampMethod": "receiveTime",
+     "label": "PM2.5 CMU gate"
+    },
+    {
+     "value": "/stations/flood_mengrai/reading.value",
+     "enabled": true,
+     "timestampMethod": "receiveTime",
+     "label": "water Mengrai bridge (m)"
+    }
+   ],
+   "minYValue": null,
+   "maxYValue": null,
+   "showXAxisLabels": true,
+   "showYAxisLabels": true,
+   "showLegend": true,
+   "legendDisplay": "floating",
+   "showPlotValuesInLegend": false,
+   "isSynced": true,
+   "xAxisVal": "timestamp",
+   "sidebarDimension": 240,
+   "followingViewWidth": 60
+  },
+  "TopicGraph!ros": {},
+  "Publish!thaphae": {
+   "topicName": "/guide/go",
+   "datatype": "std_msgs/msg/String",
+   "buttonText": "\u0e1b\u0e23\u0e30\u0e15\u0e39\u0e17\u0e48\u0e32\u0e41\u0e1e",
+   "buttonTooltip": "/guide/go",
+   "buttonColor": "#2f6fb4",
+   "advancedView": false,
+   "value": "{\"data\": \"thaphae\"}"
+  },
+  "Publish!somphet": {
+   "topicName": "/guide/go",
+   "datatype": "std_msgs/msg/String",
+   "buttonText": "\u0e15\u0e25\u0e32\u0e14\u0e2a\u0e21\u0e40\u0e1e\u0e0a\u0e23",
+   "buttonTooltip": "/guide/go",
+   "buttonColor": "#2f6fb4",
+   "advancedView": false,
+   "value": "{\"data\": \"somphet\"}"
+  },
+  "Publish!threekings": {
+   "topicName": "/guide/go",
+   "datatype": "std_msgs/msg/String",
+   "buttonText": "\u0e2a\u0e32\u0e21\u0e01\u0e29\u0e31\u0e15\u0e23\u0e34\u0e22\u0e4c",
+   "buttonTooltip": "/guide/go",
+   "buttonColor": "#2f6fb4",
+   "advancedView": false,
+   "value": "{\"data\": \"threekings\"}"
+  },
+  "Publish!chediluang": {
+   "topicName": "/guide/go",
+   "datatype": "std_msgs/msg/String",
+   "buttonText": "\u0e27\u0e31\u0e14\u0e40\u0e08\u0e14\u0e35\u0e22\u0e4c\u0e2b\u0e25\u0e27\u0e07",
+   "buttonTooltip": "/guide/go",
+   "buttonColor": "#2f6fb4",
+   "advancedView": false,
+   "value": "{\"data\": \"chediluang\"}"
+  },
+  "Publish!phrasingh": {
+   "topicName": "/guide/go",
+   "datatype": "std_msgs/msg/String",
+   "buttonText": "\u0e27\u0e31\u0e14\u0e1e\u0e23\u0e30\u0e2a\u0e34\u0e07\u0e2b\u0e4c",
+   "buttonTooltip": "/guide/go",
+   "buttonColor": "#2f6fb4",
+   "advancedView": false,
+   "value": "{\"data\": \"phrasingh\"}"
+  },
+  "Publish!chiangmaigate": {
+   "topicName": "/guide/go",
+   "datatype": "std_msgs/msg/String",
+   "buttonText": "\u0e1b\u0e23\u0e30\u0e15\u0e39\u0e40\u0e0a\u0e35\u0e22\u0e07\u0e43\u0e2b\u0e21\u0e48",
+   "buttonTooltip": "/guide/go",
+   "buttonColor": "#2f6fb4",
+   "advancedView": false,
+   "value": "{\"data\": \"chiangmaigate\"}"
+  },
+  "Publish!changphueak": {
+   "topicName": "/guide/go",
+   "datatype": "std_msgs/msg/String",
+   "buttonText": "\u0e1b\u0e23\u0e30\u0e15\u0e39\u0e0a\u0e49\u0e32\u0e07\u0e40\u0e1c\u0e37\u0e2d\u0e01",
+   "buttonTooltip": "/guide/go",
+   "buttonColor": "#2f6fb4",
+   "advancedView": false,
+   "value": "{\"data\": \"changphueak\"}"
+  },
+  "Publish!siphum": {
+   "topicName": "/guide/go",
+   "datatype": "std_msgs/msg/String",
+   "buttonText": "\u0e41\u0e08\u0e48\u0e07\u0e28\u0e23\u0e35\u0e20\u0e39\u0e21\u0e34",
+   "buttonTooltip": "/guide/go",
+   "buttonColor": "#2f6fb4",
+   "advancedView": false,
+   "value": "{\"data\": \"siphum\"}"
+  },
+  "Publish!tour": {
+   "topicName": "/guide/go",
+   "datatype": "std_msgs/msg/String",
+   "buttonText": "\u0e1e\u0e32\u0e40\u0e17\u0e35\u0e48\u0e22\u0e27\u0e27\u0e19\u0e23\u0e2d\u0e1a\u0e40\u0e21\u0e37\u0e2d\u0e07",
+   "buttonTooltip": "/guide/go",
+   "buttonColor": "#1f7a4d",
+   "advancedView": false,
+   "value": "{\"data\": \"tour\"}"
+  },
+  "Publish!stop": {
+   "topicName": "/guide/go",
+   "datatype": "std_msgs/msg/String",
+   "buttonText": "\u0e08\u0e2d\u0e14\u0e01\u0e48\u0e2d\u0e19",
+   "buttonTooltip": "/guide/go",
+   "buttonColor": "#c8322b",
+   "advancedView": false,
+   "value": "{\"data\": \"stop\"}"
+  },
+  "Tab!more": {
+   "activeTabIdx": 0,
+   "tabs": [
+    {
+     "title": "\u0e02\u0e31\u0e1a",
+     "layout": {
+      "direction": "row",
+      "first": "Teleop!hand",
+      "second": {
+       "direction": "column",
+       "first": {
+        "direction": "row",
+        "first": "Gauge!speed",
+        "second": "Indicator!touch",
+        "splitPercentage": 50
+       },
+       "second": "Plot!speed",
+       "splitPercentage": 45
+      },
+      "splitPercentage": 38
+     }
+    },
+    {
+     "title": "\u0e44\u0e1b\u0e44\u0e2b\u0e19\u0e14\u0e35",
+     "layout": {
+      "direction": "column",
+      "first": {
+       "direction": "column",
+       "first": {
+        "direction": "row",
+        "first": "Publish!thaphae",
+        "second": {
+         "direction": "row",
+         "first": "Publish!somphet",
+         "second": {
+          "direction": "row",
+          "first": "Publish!threekings",
+          "second": "Publish!chediluang",
+          "splitPercentage": 50.0
+         },
+         "splitPercentage": 33.333333333333336
+        },
+        "splitPercentage": 25.0
+       },
+       "second": {
+        "direction": "column",
+        "first": {
+         "direction": "row",
+         "first": "Publish!phrasingh",
+         "second": {
+          "direction": "row",
+          "first": "Publish!chiangmaigate",
+          "second": {
+           "direction": "row",
+           "first": "Publish!changphueak",
+           "second": "Publish!siphum",
+           "splitPercentage": 50.0
+          },
+          "splitPercentage": 33.333333333333336
+         },
+         "splitPercentage": 25.0
+        },
+        "second": {
+         "direction": "row",
+         "first": "Publish!tour",
+         "second": "Publish!stop",
+         "splitPercentage": 50.0
+        },
+        "splitPercentage": 50.0
+       },
+       "splitPercentage": 33.333333333333336
+      },
+      "second": {
+       "direction": "row",
+       "first": "Indicator!mode",
+       "second": "RawMessages!guide",
+       "splitPercentage": 34
+      },
+      "splitPercentage": 68
+     }
+    },
+    {
+     "title": "LiDAR",
+     "layout": "3D!lidar"
+    },
+    {
+     "title": "\u0e42\u0e14\u0e23\u0e19",
+     "layout": {
+      "direction": "row",
+      "first": "3D!drone",
+      "second": {
+       "direction": "column",
+       "first": {
+        "direction": "column",
+        "first": "Publish!dscan",
+        "second": "Publish!dfollow",
+        "splitPercentage": 50
+       },
+       "second": {
+        "direction": "column",
+        "first": "Publish!dhome",
+        "second": "RawMessages!drone",
+        "splitPercentage": 50
+       },
+       "splitPercentage": 50
+      },
+      "splitPercentage": 76
+     }
+    },
+    {
+     "title": "\u0e41\u0e1c\u0e19\u0e17\u0e35\u0e48\u0e08\u0e23\u0e34\u0e07",
+     "layout": "map!real"
+    },
+    {
+     "title": "\u0e22\u0e32\u0e22\u0e17\u0e33\u0e2d\u0e30\u0e44\u0e23\u0e2d\u0e22\u0e39\u0e48",
+     "layout": {
+      "direction": "column",
+      "first": "StateTransitions!mode",
+      "second": "Plot!speed",
+      "splitPercentage": 45
+     }
+    },
+    {
+     "title": "\u0e2a\u0e16\u0e32\u0e19\u0e35",
+     "layout": "Plot!dust"
+    },
+    {
+     "title": "\u0e02\u0e49\u0e32\u0e07\u0e43\u0e19 ROS",
+     "layout": "TopicGraph!ros"
+    }
+   ]
+  }
+ },
+ "globalVariables": {},
+ "userNodes": {},
+ "playbackConfig": {
+  "speed": 1
+ },
+ "layout": {
+  "direction": "row",
+  "first": "3D!town",
+  "second": {
+   "direction": "column",
+   "first": "3D!ride",
+   "second": "Tab!more",
+   "splitPercentage": 56
+  },
+  "splitPercentage": 54
+ }
+}

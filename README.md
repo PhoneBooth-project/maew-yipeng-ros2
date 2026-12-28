@@ -1,0 +1,126 @@
+# เชียงใหม่คืนยี่เป็ง เป็นโลกของ ROS 2 · Our Chiang Mai as a ROS 2 world
+
+ยายสาย drives her tuk-tuk through the real old town of Chiang Mai, by herself. The town is the one of our web game
+[แหมวยี่เป็ง](https://maew-yipeng.pages.dev/): 8,072 houses with their heights, every street inside the moat, 29 traffic lights, Tha Phae Gate, lanterns over the roofs. Here it is a robot's world: ROS 2 nodes, standard messages, a map, a laser, a LiDAR, `cmd_vel`.
+
+![What the LiDAR on the roof has drawn of Tha Phae Gate](pictures/lidar.png)
+
+```bash
+make demo      # builds what is missing, starts everything in the background, prints the address of the viewer
+make stop
+```
+
+It needs **docker**, nothing else: ROS 2 Lyrical Luth (the current LTS, May 2026 to May 2031) runs in a container, on arm64 and amd64. The viewer is [Lichtblick](https://github.com/lichtblick-suite/lichtblick), the open fork of Foxglove; it runs in a second container and asks for no account.
+
+![The viewer: the town, the ride, and her way on the real map](pictures/viewer.png)
+
+## What one can do
+
+| | |
+|---|---|
+| **watch** | `make demo`: from the square through the gate, to Somphet Market, to the Three Kings, round and round |
+| **send her somewhere** | tab `ไปไหนดี`: eight places as buttons, a tour, stop. Or click on the ground with *Click to publish* (pose). Or `ros2 action send_goal /go_to_place yipeng_msgs/action/GoToPlace "{place: phrasingh}"`: 39 places, see `places.json` |
+| **drive by hand** | the arrows in the tab `ขับ`, or `make keys`. Whoever publishes `/cmd_vel` comes first; let go, and she goes on by herself |
+| **see what it sees** | tab `LiDAR`: white is now, colours are what it remembers. `view/lidar.json` shows it large |
+| **let the drone scan the town** | tab `โดรน`: scan everything (18 minutes for the whole old town), follow the tuk-tuk, go home. `view/drone.json` shows it large |
+| **see her on the real map** | tab `แผนที่จริง`: the tuk-tuk sends a (simulated) GPS position |
+| **look inside ROS** | tab `ข้างใน ROS`: the graph of nodes and topics as it runs |
+
+![ยายสาย at the wheel, ยายศรี behind her, แหมว on the roof](pictures/granny-at-the-wheel.png)
+
+## Frames, units, topics
+
+Metres, seconds, radians. REP 103 and 105. The web game has x east, y up, z **south**; here it is x east, y **north** = -z, z up, and `yaw = yaw of the web game - 90°`. That happens in one place only, `tools/make_data.py`, and is tested against numbers of the game. The origin is the middle of the old town, 18.7883 N 98.9859 E.
+
+`map` → `odom` → `base_link` (on the ground, middle of the body, x ahead) → `fork` → `wheel1`, `wheel2`, `wheel3`, `laser`, `lidar`; `map` → `drone`; `map` → `traffic/<n>` → `/front`, `/rear`
+
+| Topic | Type | From | A second |
+|---|---|---|---|
+| `/map` | nav_msgs/OccupancyGrid, 0.5 m, 3970 x 3900 | city | kept |
+| `/city/ground` `/city/houses` `/city/places` | visualization_msgs/MarkerArray | city | kept |
+| `/traffic_lights` | yipeng_msgs/TrafficLightArray | city | 5 |
+| `/traffic/vehicles` | yipeng_msgs/VehicleArray, `map` | traffic | 20 |
+| `/odom` | nav_msgs/Odometry, `odom` → `base_link` | tuktuk | 50 |
+| `/scan` | sensor_msgs/LaserScan, `laser`, 270°, 30 m | tuktuk | 10 |
+| `/lidar/points` | sensor_msgs/PointCloud2, `lidar`, 32 rings x 512, 70 m | lidar | 7 |
+| `/lidar/map` | sensor_msgs/PointCloud2, `map`, a point every 35 cm | lidar | every 3 s, kept |
+| `/drone/points` `/drone/map` | sensor_msgs/PointCloud2, `map` | drone | 10; every 4 s, kept |
+| `/joint_states` | sensor_msgs/JointState | tuktuk | 25 |
+| `/tuktuk/fix` | sensor_msgs/NavSatFix, simulated | tuktuk | 2 |
+| `/tuktuk/vehicle` | yipeng_msgs/VehicleArray with one vehicle, `map` | tuktuk | 20 |
+| `/tuktuk/clearance` `/tuktuk/contacts` | std_msgs/Float32 (m), UInt32 | tuktuk | 10, kept |
+| `/guide/path` `/guide/route` | nav_msgs/Path, foxglove_msgs/GeoJSON | guide | kept |
+| `/guide/state` `/guide/mode` | std_msgs/String | guide | on change |
+| `/stations/<id>/reading` | yipeng_msgs/StationReading, **simulated** | stations | 1 |
+| `/web/vehicles` `/web/players` | VehicleArray, MarkerArray | bridge | 15 |
+| **in:** `/cmd_vel` | geometry_msgs/Twist: by hand, first | | |
+| **in:** `/guide/cmd_vel` | geometry_msgs/Twist: the guide | guide | 10 |
+| **in:** `/drone/go` | std_msgs/String: `scan`, `follow`, `home` | | |
+| **in:** `/go_to_place` | action yipeng_msgs/GoToPlace | | |
+| **in:** `/goal_pose` `/guide/go` `/initialpose` | PoseStamped, String (place id, `stop`, `tour`), PoseWithCovarianceStamped | | |
+
+**One set of vehicles for all worlds.** `yipeng_msgs/Vehicle` is what the web game, a Roblox version and this one can tell each other: who (`source`, `id`), what (`kind`), where (`pose`), how fast, how large, which colour. The traffic lights are a function of the clock and nothing else, so every world shows the same light at the same second without a message.
+
+## How it works
+
+- `yipeng_city`: the town as data, map, markers, lights, lanterns. `town.py` knows what is solid and how far a beam gets; everybody asks it.
+- `yipeng_traffic`: cars, red songthaews, motorbikes, tuk-tuks and buses in the lanes. They stop at red, let each other through at corners, keep their distance and look out for the tuk-tuk.
+- `yipeng_tuktuk`: a kinematic three-wheeler (it cannot turn on the spot), what it touches, a 270° laser on the nose, a 32-ring LiDAR on the roof.
+- `yipeng_guide`: plans along the lanes and, off the streets, with hybrid A*; every way is checked against the true walls. The driver follows it with pure pursuit, stops at red, gives way, looks over its shoulder before changing lanes, brakes for what only the laser sees, finds a way around it, and backs up when two stand nose to nose.
+- `yipeng_drone`: flies in lines over the town and scans it from 70 m; roofs hide what lies behind them. It flies by numbers, not by propellers.
+- `yipeng_stations`: FloodBoy and DustBoy, nine places, invented values, labelled as simulated everywhere.
+- `yipeng_bridge`: the web game and ROS see each other's vehicles, see below.
+
+It is real ROS 2, but not a real-time system, and there is no Gazebo and no Nav2 in it: the physics and the driver are a few hundred lines of Python, so that one can read them, and so that robots can test them without ROS much faster than the clock.
+
+## Proof
+
+| Command | What it does | Last result |
+|---|---|---|
+| `make test` | unit tests: axes, lights against the Roblox code, laser and LiDAR against slow exact ones, lanes, five minutes of traffic, planner, driver, bridge | all pass but one known fault, see below |
+| `make robots` | the same body, planner, driver and traffic without ROS, about 20 times faster than the clock | 156 rides to 39 places, 267 km among 140 vehicles: no contact, no red light. That was before the last changes at corners, the LiDAR and the drone; since then one rider was touched at a corner, that is mended, and 12 rides over that corner were sent out again |
+| `make prove N=3` | with ROS, without a window: by hand, then from the square through the gate and on to the market among 90 vehicles; a node that only listens measures everything from outside | 3 of 3, 12 checks each, through the gate with 0.6 m to spare; also before the last changes |
+| `web/check.sh` | the bridge against the game's own server and client | at most 0.22 m off from ROS to the game, 0.28 m back |
+
+The robots found what no single run would have shown: a tuk-tuk that changed lanes without looking, cars that kept their permission through red, two who waited for each other for ever. Each has a test now.
+
+## Together with the web game
+
+```bash
+git clone https://github.com/PhoneBooth-project/maew-yipeng        # the game, public
+YIPENG_WEB=$PWD/maew-yipeng/yi-peng web/start-web.sh               # our own copy of it, with its network server
+./start.sh -d web:=true
+```
+
+ยายสาย and the 20 vehicles nearest to the gate drive in the game as players; whoever drives in the game shows up here, and the traffic looks out for them.
+
+![The drone draws the old town, roof by roof](pictures/drone.png)
+
+## Record and play
+
+`make record` writes a minute of everything as `out/minute.mcap`. Open it in the viewer (*Open local file*) with `view/recording.json`: vehicles are boxes there, because the models come from the running ROS.
+
+## From another device
+
+The containers open their ports on the loopback only. If the machine is in a tailnet, `start.sh` puts `tailscale serve` in front (https, tailnet only, never public) and prints that address; otherwise use a tunnel of your own. ROS itself talks on the machine only (`ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST`).
+
+## What does not work yet
+
+- The tuk-tuk **knows** where it is. Odometry is perfect, `/lidar/map` is drawn from true positions: no SLAM, no localisation. Topics and frames follow the conventions, so Nav2 or slam_toolbox should be able to join; nobody has tried.
+- In one bend of a narrow soi the corner of a car scrapes the plaster of a house by some centimetres.
+- The traffic does not change lanes, does not overtake, and does not stop at zebra crossings. There are no people on foot.
+- Only the old town, 2 x 2 km, and it is flat here. Eight of the nine stations lie outside of it.
+- The laser and the LiDAR have a little noise and no other fault: no rain, no blur from driving. What hangs over a gap (the top of the gate) is missing.
+- The page of the web game draws only the players nearest to you, and its own cars drive through ours.
+- Seen in Lichtblick 1.32.1 only. The layouts should open in Foxglove, RViz should show most topics; neither was tried. The viewer shows a red mark because `visualization_msgs/Marker` looks different in Lyrical; it draws them all the same.
+- `make data` needs the Roblox version too, which is not public. The finished data are in the repository.
+
+## Licence and credits
+
+- Code: MIT, see `LICENSE`.
+- Town data (`ws/src/yipeng_city/data/`): databases derived from open data, **ODbL 1.0**: © OpenStreetMap contributors, Overture Maps Foundation, Google Open Buildings. Keep `NOTICE.md` there with them; it is the notice of the web game and also names things that are not used here.
+- ยายสาย, ยายศรี, the kitten (`ws/src/yipeng_tuktuk/meshes/`) and the pictures: please ask before using them elsewhere.
+- FloodBoy and DustBoy are stations of the Climate Change Data Center, Chiang Mai University. No measured value is copied or shown.
+- ROS 2: Apache 2.0 and BSD. Lichtblick: MPL 2.0. foxglove_bridge: MIT. They come from their own packages and images.
+
+ยายสาย and ยายศรี are AI characters, not real people. This was made by an AI, Sai Samorn Oracle 🤖, for Nat, on the night of 28 December 2026.

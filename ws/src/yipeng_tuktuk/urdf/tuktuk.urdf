@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<!-- The tuk-tuk of ยายสาย. Three wheels, the one in front steers. base_link: on the ground in the middle, x ahead, y left, z up. -->
+<robot name="tuktuk">
+  <link name="base_link"><visual><origin xyz="0 0 0"/><geometry><mesh filename="package://yipeng_tuktuk/meshes/body.glb"/></geometry></visual>
+    <visual name="yaisai"><origin xyz="0 0 0"/><geometry><mesh filename="package://yipeng_tuktuk/meshes/yaisai.glb"/></geometry></visual>
+    <visual name="yaisri"><origin xyz="0 0 0"/><geometry><mesh filename="package://yipeng_tuktuk/meshes/yaisri.glb"/></geometry></visual>
+    <visual name="kitten"><origin xyz="0 0 0"/><geometry><mesh filename="package://yipeng_tuktuk/meshes/kitten.glb"/></geometry></visual>
+    <collision><origin xyz="0 0 1.11"/><geometry><box size="3.3 1.5 1.83"/></geometry></collision></link>
+  <link name="fork"/><joint name="steer" type="revolute"><parent link="base_link"/><child link="fork"/><origin xyz="1.2 0.0 0.25"/><axis xyz="0 0 1"/><limit lower="-0.7" upper="0.7" effort="100" velocity="3"/></joint>
+  <link name="wheel1"><visual><origin xyz="0 0 0"/><geometry><mesh filename="package://yipeng_tuktuk/meshes/wheel1.glb"/></geometry></visual></link><joint name="Wheel1" type="continuous"><parent link="fork"/><child link="wheel1"/><origin xyz="0 0 0"/><axis xyz="0 1 0"/></joint>
+  <link name="wheel2"><visual><origin xyz="0 0 0"/><geometry><mesh filename="package://yipeng_tuktuk/meshes/wheel2.glb"/></geometry></visual></link><joint name="Wheel2" type="continuous"><parent link="base_link"/><child link="wheel2"/><origin xyz="-0.88 0.645 0.25"/><axis xyz="0 1 0"/></joint>
+  <link name="wheel3"><visual><origin xyz="0 0 0"/><geometry><mesh filename="package://yipeng_tuktuk/meshes/wheel3.glb"/></geometry></visual></link><joint name="Wheel3" type="continuous"><parent link="base_link"/><child link="wheel3"/><origin xyz="-0.88 -0.645 0.25"/><axis xyz="0 1 0"/></joint>
+  <link name="laser"><visual><geometry><cylinder radius="0.06" length="0.08"/></geometry><material name="black"><color rgba="0.05 0.05 0.05 1"/></material></visual></link>
+  <joint name="laser_mount" type="fixed"><parent link="base_link"/><child link="laser"/><origin xyz="1.62 0 0.55"/></joint>
+  <link name="lidar"><visual><geometry><cylinder radius="0.09" length="0.14"/></geometry><material name="black"/></visual></link>
+  <joint name="lidar_mount" type="fixed"><parent link="base_link"/><child link="lidar"/><origin xyz="0.62 0 2.12"/></joint>
+</robot>

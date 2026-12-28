@@ -1,0 +1,164 @@
+{
+ "configById": {
+  "3D!drone": {
+   "cameraState": {
+    "perspective": true,
+    "distance": 1500,
+    "phi": 42,
+    "thetaOffset": 90,
+    "targetOffset": [
+     0,
+     0,
+     0
+    ],
+    "target": [
+     0,
+     0,
+     0
+    ],
+    "targetOrientation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "fovy": 45,
+    "near": 0.3,
+    "far": 9000
+   },
+   "followTf": "map",
+   "followMode": "follow-none",
+   "topics": {
+    "/city/ground": {
+     "visible": false
+    },
+    "/city/houses": {
+     "visible": false
+    },
+    "/city/lights": {
+     "visible": false
+    },
+    "/city/lanterns": {
+     "visible": false
+    },
+    "/city/places": {
+     "visible": false
+    },
+    "/traffic/bodies": {
+     "visible": true,
+     "showOutlines": false
+    },
+    "/traffic/boxes": {
+     "visible": false
+    },
+    "/tuktuk/box": {
+     "visible": false
+    },
+    "/robot_description": {
+     "visible": false
+    },
+    "/tuktuk/body": {
+     "visible": true,
+     "showOutlines": false
+    },
+    "/stations/marks": {
+     "visible": false
+    },
+    "/web/players": {
+     "visible": true,
+     "showOutlines": false
+    },
+    "/guide/path": {
+     "visible": true,
+     "showOutlines": false,
+     "type": "line",
+     "lineWidth": 0.35,
+     "gradient": [
+      "#ffd36bff",
+      "#ff9d3bff"
+     ]
+    },
+    "/tuktuk/scan": {
+     "visible": false
+    },
+    "/scan": {
+     "visible": false
+    },
+    "/map": {
+     "visible": false
+    },
+    "/goal_pose": {
+     "visible": false
+    },
+    "/clicked_point": {
+     "visible": false
+    },
+    "/lidar/points": {
+     "visible": false
+    },
+    "/lidar/map": {
+     "visible": false
+    },
+    "/drone/body": {
+     "visible": true,
+     "showOutlines": false
+    },
+    "/drone/points": {
+     "visible": true,
+     "showOutlines": false,
+     "pointSize": 3.0,
+     "pointShape": "circle",
+     "colorMode": "flat",
+     "colorField": "z",
+     "colorMap": "turbo",
+     "minValue": -2.2,
+     "maxValue": 9.0,
+     "flatColor": "#ffffffee"
+    },
+    "/drone/map": {
+     "visible": true,
+     "showOutlines": false,
+     "pointSize": 2.4,
+     "pointShape": "circle",
+     "colorMode": "colormap",
+     "colorField": "z",
+     "colorMap": "turbo",
+     "minValue": 0,
+     "maxValue": 14.0
+    }
+   },
+   "layers": {},
+   "imageMode": {},
+   "transforms": {},
+   "scene": {
+    "backgroundColor": "#0b1026",
+    "enableStats": false,
+    "labelScaleFactor": 1,
+    "ignoreColladaUpAxis": false,
+    "syncCamera": false,
+    "transforms": {
+     "showLabel": false,
+     "axisScale": 0,
+     "lineWidth": 0,
+     "editable": false,
+     "enablePreloading": false
+    }
+   },
+   "publish": {
+    "type": "pose",
+    "poseTopic": "/goal_pose",
+    "pointTopic": "/clicked_point",
+    "poseEstimateTopic": "/initialpose",
+    "poseEstimateXDeviation": 0.5,
+    "poseEstimateYDeviation": 0.5,
+    "poseEstimateThetaDeviation": 0.26
+   }
+  }
+ },
+ "globalVariables": {},
+ "userNodes": {},
+ "playbackConfig": {
+  "speed": 1
+ },
+ "layout": "3D!drone"
+}

@@ -1,0 +1,12 @@
+string place               # id in places.json, for example thaphae; empty: drive to `pose`
+geometry_msgs/PoseStamped pose
+---
+bool arrived
+string message
+float32 distance           # metres driven
+float32 seconds
+uint32 contacts            # how often the tuk-tuk touched something on the way
+float32 least_clearance    # the least room to anything on the way, metres
+---
+string state               # driving, waiting for a light, waiting for traffic ...
+float32 remaining          # metres

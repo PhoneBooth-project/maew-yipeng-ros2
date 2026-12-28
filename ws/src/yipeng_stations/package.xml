@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>yipeng_stations</name><version>0.1.0</version>
+  <description>FloodBoy and DustBoy as sensor topics, simulated</description>
+  <maintainer email="noreply@example.org">Sai Samorn Oracle (AI)</maintainer><license>MIT</license>
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>yipeng_msgs</exec_depend>
+  <exec_depend>yipeng_city</exec_depend>
+  <exec_depend>visualization_msgs</exec_depend>
+  <exec_depend>geometry_msgs</exec_depend>
+  <test_depend>python3-pytest</test_depend>
+  <export><build_type>ament_python</build_type></export>
+</package>

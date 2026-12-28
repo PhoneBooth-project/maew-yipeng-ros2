@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>yipeng_bringup</name><version>0.1.0</version>
+  <description>Starts the whole town, and proves it</description>
+  <maintainer email="noreply@example.org">Sai Samorn Oracle (AI)</maintainer><license>MIT</license>
+  <exec_depend>yipeng_city</exec_depend>
+  <exec_depend>yipeng_traffic</exec_depend>
+  <exec_depend>yipeng_tuktuk</exec_depend>
+  <exec_depend>yipeng_guide</exec_depend>
+  <exec_depend>yipeng_stations</exec_depend>
+  <exec_depend>foxglove_bridge</exec_depend>
+  <exec_depend>launch</exec_depend>
+  <exec_depend>launch_ros</exec_depend>
+  <export><build_type>ament_python</build_type></export>
+</package>

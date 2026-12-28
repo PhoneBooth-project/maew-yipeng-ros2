@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>yipeng_guide</name><version>0.1.0</version>
+  <description>Drives the tuk-tuk to a place by itself</description>
+  <maintainer email="noreply@example.org">Sai Samorn Oracle (AI)</maintainer><license>MIT</license>
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>yipeng_msgs</exec_depend>
+  <exec_depend>yipeng_city</exec_depend>
+  <exec_depend>nav_msgs</exec_depend>
+  <exec_depend>geometry_msgs</exec_depend>
+  <exec_depend>foxglove_msgs</exec_depend>
+  <exec_depend>yipeng_traffic</exec_depend>
+  <exec_depend>yipeng_tuktuk</exec_depend>
+  <exec_depend>python3-numpy</exec_depend>
+  <export><build_type>ament_python</build_type></export>
+</package>

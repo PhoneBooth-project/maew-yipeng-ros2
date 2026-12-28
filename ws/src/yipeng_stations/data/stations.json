@@ -1,0 +1,18 @@
+{
+"credit": "© OpenStreetMap contributors (ODbL)",
+"about": "Stations of the Climate Change Data Center (CCDC), Chiang Mai University, https://www.cmuccdc.org/ . FloodBoy: spots of its public list, moved by up to three metres. DustBoy: about where they are, not exactly. CCDC did not make, check or endorse this.",
+"values": "SIMULATED: only the places are real. Every value that the topics show is invented; none of a real station is in here or ever comes in.",
+"frame": "map: x east, y north, metres; origin 18.7883 N 98.9859 E",
+"inside": "true: within the drawn old town, false: outside, on empty ground",
+"stations": [
+{"id": "flood-mengrai", "n": "FloodBoy สะพานเม็งราย", "en": "FloodBoy, Mengrai Bridge", "kind": "flood", "quantity": "water_level", "unit": "m", "at": [1838.2, -2450.3], "high": 4.0, "inside": false},
+{"id": "flood-maekha", "n": "FloodBoy คลองแม่ข่า", "en": "FloodBoy, Mae Kha canal", "kind": "flood", "quantity": "water_level", "unit": "m", "at": [446.0, -1750.5], "high": 4.0, "inside": false},
+{"id": "flood-phruet", "n": "FloodBoy ศูนย์พฤฒพลัง มช.", "en": "FloodBoy, CMU active ageing centre", "kind": "flood", "quantity": "water_level", "unit": "m", "at": [1826.2, -2842.2], "high": 4.0, "inside": false},
+{"id": "dust-oldtown", "n": "DustBoy กลางเวียง", "en": "DustBoy, tourist police, old town", "kind": "dust", "quantity": "pm2_5", "unit": "ug/m3", "at": [14.0, -8.6], "high": 2.6, "inside": true},
+{"id": "dust-human", "n": "DustBoy คณะมนุษยศาสตร์ มช.", "en": "DustBoy, CMU Humanities", "kind": "dust", "quantity": "pm2_5", "unit": "ug/m3", "at": [-3691.0, 1732.0], "high": 2.6, "inside": false},
+{"id": "dust-social", "n": "DustBoy คณะสังคมศาสตร์ มช.", "en": "DustBoy, CMU Social Sciences", "kind": "dust", "quantity": "pm2_5", "unit": "ug/m3", "at": [-3786.0, 1580.0], "high": 2.6, "inside": false},
+{"id": "dust-nakornping", "n": "DustBoy โรงพยาบาลนครพิงค์", "en": "DustBoy, Nakornping Hospital", "kind": "dust", "quantity": "pm2_5", "unit": "ug/m3", "at": [-2016.0, 7087.0], "high": 2.6, "inside": false},
+{"id": "dust-cmugate", "n": "DustBoy ประตูหน้า มช.", "en": "DustBoy, CMU front gate", "kind": "dust", "quantity": "pm2_5", "unit": "ug/m3", "at": [-3272.0, 2194.5], "high": 2.6, "inside": false},
+{"id": "dust-stadium", "n": "DustBoy สนามกีฬากลาง มช.", "en": "DustBoy, CMU Central Stadium", "kind": "dust", "quantity": "pm2_5", "unit": "ug/m3", "at": [-3096.0, 985.0], "high": 2.6, "inside": false}
+]
+}
