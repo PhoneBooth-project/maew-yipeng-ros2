@@ -51,6 +51,11 @@ def test_nowhere_says_so(town, planner):
     with pytest.raises(NoWay): planner.plan(SQUARE, tuple(np.mean(np.reshape(town.town['houses'][4000][2], (-1, 2)), 0)))
 
 
+def test_where_it_stands_already(planner):
+    """Asked to go where it is: it says so, and nothing breaks."""
+    with pytest.raises(NoWay): planner.plan(SQUARE, SQUARE[:2])
+
+
 def test_waits_at_red(town, planner):
     k = town.places['siphum']['kerb']; w = planner.plan(SQUARE, k[:2], k[2]); assert w.stops
     s, key = w.stops[0]; i = max(0, int(np.searchsorted(w.s, s)) - 80); start = (w.p[i][0] + AXLE * math.cos(w.yaw[i]), w.p[i][1] + AXLE * math.sin(w.yaw[i]), w.yaw[i]); clock = [0.]; far = []

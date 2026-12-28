@@ -79,7 +79,9 @@ class Guide(Node):
 
     def begin(self, at, yaw, name):
         self.goal = (at, yaw, name); self.began, self.way, self.least, self.before, self.at, self.detours = time.monotonic(), 0., 99., self.contacts, self.me, 0
-        self.tell(f'looking for the way to {name}'); self.cmd.publish(Twist()); self.go()
+        self.tell(f'looking for the way to {name}'); self.cmd.publish(Twist())
+        if math.hypot(at[0] - self.me[0], at[1] - self.me[1]) < .9: self.finish(True, f'already at {name}')   # an empty way once stopped the whole node
+        else: self.go()
 
     def go(self, extra=None):
         try: self.driver = Driver(self.planner.plan(self.me, self.goal[0], self.goal[1]), self.planner.heading) if extra is None else again(self.planner, self.driver, self.me, self.goal[0], self.goal[1], extra)

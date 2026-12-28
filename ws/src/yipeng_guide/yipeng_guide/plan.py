@@ -270,6 +270,7 @@ class Planner:
             q = np.linspace(s[a], s[b], max(2, math.ceil((s[b] - s[a]) / .5) + 1)); line = np.stack([np.interp(q, s, p[:, k]) for k in (0, 1)], 1)
             for _ in range(6): line[1:-1] = (line[:-2] + 2 * line[1:-1] + line[2:]) / 4
             f = 1 if P else 0; P.append(line[f:]); T.append(np.interp(q, s, top)[f:]); D.append(np.full(len(q) - f, dirs[min(a + 1, len(dirs) - 1)]))
+        if not P: raise NoWay('it stands there already')
         way = Way(np.concatenate(P), np.concatenate(D), np.concatenate(T)); f = way.length / max(s[-1], 1e-9); way.stops = [(x * f, l) for x, l in stops]
         return way
 
