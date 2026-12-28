@@ -54,12 +54,12 @@ class Lidar:
 
 
 class Memory:
-    """What the LiDAR has seen so far, thinned out: one point for every little cube. That is the map it draws of the town."""
+    """What the LiDAR has seen so far, thinned out: one point for every little cube. That is the map it draws of the town; when it is full, the oldest goes."""
     def __init__(self, cube=.35, most=160000): self.cube, self.most, self.keys, self.points, self.wait = cube, most, np.zeros(0, np.int64), np.zeros((0, 4), np.float32), []
     def add(self, points): self.wait.append(points)
     def merge(self):
         """Takes in what has come since the last time; True when there was something new."""
-        if not self.wait or len(self.keys) >= self.most: self.wait = []; return False
+        if not self.wait: return False
         p = np.concatenate(self.wait); self.wait = []; q = np.floor(p[:, :3] / self.cube).astype(np.int64) + (1 << 15, 1 << 15, 1 << 9); key = q[:, 0] << 32 | q[:, 1] << 12 | q[:, 2]
         key, first = np.unique(key, return_index=True); new = ~np.isin(key, self.keys, assume_unique=True)
-        self.keys, self.points = np.concatenate([self.keys, key[new]])[:self.most], np.concatenate([self.points, p[first[new]]])[:self.most]; return bool(new.any())
+        self.keys, self.points = np.concatenate([self.keys, key[new]])[-self.most:], np.concatenate([self.points, p[first[new]]])[-self.most:]; return bool(new.any())

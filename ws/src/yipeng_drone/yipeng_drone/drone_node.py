@@ -1,6 +1,6 @@
 """The drone that scans the town. In: /drone/go (std_msgs/String: scan, follow, home) · /tuktuk/vehicle (whom it follows)
-Out: /tf map -> drone · /drone/body (MarkerArray, kept) · /drone/points (sensor_msgs/PointCloud2, map, 10 a second) · /drone/map (PointCloud2, map, kept, every 4 seconds:
-all it has seen, a point every 2.8 m) · /drone/state (String). It flies by numbers, not by propellers, and knows where it is."""
+Out: /tf map -> drone · /drone/body (MarkerArray, kept) · /drone/points (sensor_msgs/PointCloud2, map, 10 a second) · /drone/map (PointCloud2, map, kept, every 6 seconds:
+all it has seen, a point every 3.2 m) · /drone/state (String). It flies by numbers, not by propellers, and knows where it is."""
 import math
 import rclpy
 from geometry_msgs.msg import TransformStamped
@@ -20,11 +20,11 @@ from .drone import Drone
 
 class DroneNode(Node):
     def __init__(self):
-        super().__init__('drone'); self.drone = Drone(Town(self.declare_parameter('data', '').value or None)); self.drone.go(self.declare_parameter('mode', 'scan').value); self.memory, self.me, self.k, self.said = Memory(2.8, 450000), None, 0, None
+        super().__init__('drone'); self.drone = Drone(Town(self.declare_parameter('data', '').value or None)); self.drone.go(self.declare_parameter('mode', 'scan').value); self.memory, self.me, self.k, self.said = Memory(3.2, 600000), None, 0, None
         self.tf, self.points = self.create_publisher(TFMessage, '/tf', 20), self.create_publisher(PointCloud2, '/drone/points', 3); self.map, self.state, body = self.create_publisher(PointCloud2, '/drone/map', KEPT), self.create_publisher(String, '/drone/state', KEPT), self.create_publisher(MarkerArray, '/drone/body', KEPT)
         part = lambda i, kind, c, size, x=0., y=0., z=0.: marker('drone', i, kind, hexa(c), size, pose(x, y, z=z), 'drone', locked=True); arms = [(a, b) for a in (-1.1, 1.1) for b in (-1.1, 1.1)]   # three times as large as a real one, or nobody would see it
         body.publish(MarkerArray(markers=[part(0, Marker.CUBE, 0xf4ead5, (1.5, .9, .4)), part(1, Marker.SPHERE, 0x2fc0d8, (.5, .5, .5), .5, z=-.3)] + [part(2 + i, Marker.CYLINDER, 0x30343c, (1.3, 1.3, .07), x, y, .3) for i, (x, y) in enumerate(arms)] + [part(6 + i, Marker.SPHERE, 0xff3022 if x < 0 else 0x28e676, (.25, .25, .25), x, y, .1) for i, (x, y) in enumerate(arms)]))
-        self.create_subscription(String, '/drone/go', self.told, 5); self.create_subscription(VehicleArray, '/tuktuk/vehicle', self.seen, 1); self.last = self.now(); self.create_timer(.05, self.tick); self.create_timer(4., self.draw)
+        self.create_subscription(String, '/drone/go', self.told, 5); self.create_subscription(VehicleArray, '/tuktuk/vehicle', self.seen, 1); self.last = self.now(); self.create_timer(.05, self.tick); self.create_timer(6., self.draw)
 
     def now(self): return self.get_clock().now().nanoseconds / 1e9
     def told(self, m):

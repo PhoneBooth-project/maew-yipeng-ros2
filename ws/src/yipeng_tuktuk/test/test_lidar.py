@@ -52,3 +52,7 @@ def test_the_town(town):
 def test_memory_keeps_one_point_a_cube():
     m = Memory(.5); rng = np.random.default_rng(1); p = np.concatenate([rng.uniform(-5, 5, (20000, 3)), np.ones((20000, 1))], 1).astype(np.float32); m.add(p); assert m.merge() and not m.merge()
     assert 7000 < len(m.points) <= 20 ** 3; m.add(p); assert not m.merge()
+
+
+def test_memory_forgets_the_oldest():
+    m = Memory(1., 100); line = lambda a, b: np.array([[x + .5, 0, 0, 1] for x in range(a, b)], np.float32); m.add(line(0, 80)); m.merge(); m.add(line(80, 150)); assert m.merge() and len(m.points) == 100 and m.points[:, 0].min() > 49

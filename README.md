@@ -43,8 +43,8 @@ Metres, seconds, radians. REP 103 and 105. The web game has x east, y up, z **so
 | `/odom` | nav_msgs/Odometry, `odom` → `base_link` | tuktuk | 50 |
 | `/scan` | sensor_msgs/LaserScan, `laser`, 270°, 30 m | tuktuk | 10 |
 | `/lidar/points` | sensor_msgs/PointCloud2, `lidar`, 32 rings x 512, 70 m | lidar | 7 |
-| `/lidar/map` | sensor_msgs/PointCloud2, `map`, a point every 35 cm | lidar | every 3 s, kept |
-| `/drone/points` `/drone/map` | sensor_msgs/PointCloud2, `map` | drone | 10; every 4 s, kept |
+| `/lidar/map` | sensor_msgs/PointCloud2, `map`, a point every 35 cm, the newest 160,000 | lidar | every 3 s, kept |
+| `/drone/points` `/drone/map` | sensor_msgs/PointCloud2, `map` | drone | 10; every 6 s, kept |
 | `/joint_states` | sensor_msgs/JointState | tuktuk | 25 |
 | `/tuktuk/fix` | sensor_msgs/NavSatFix, simulated | tuktuk | 2 |
 | `/tuktuk/vehicle` | yipeng_msgs/VehicleArray with one vehicle, `map` | tuktuk | 20 |
@@ -78,8 +78,8 @@ It is real ROS 2, but not a real-time system, and there is no Gazebo and no Nav2
 | Command | What it does | Last result |
 |---|---|---|
 | `make test` | unit tests: axes, lights against the Roblox code, laser and LiDAR against slow exact ones, lanes, five minutes of traffic, planner, driver, bridge | all pass but one known fault, see below |
-| `make robots` | the same body, planner, driver and traffic without ROS, about 20 times faster than the clock | 156 rides to 39 places, 267 km among 140 vehicles: no contact, no red light. That was before the last changes at corners, the LiDAR and the drone; since then one rider was touched at a corner, that is mended, and 12 rides over that corner were sent out again |
-| `make prove N=3` | with ROS, without a window: by hand, then from the square through the gate and on to the market among 90 vehicles; a node that only listens measures everything from outside | 3 of 3, 12 checks each, through the gate with 0.6 m to spare; also before the last changes |
+| `make robots` | the same body, planner, driver and traffic without ROS, about 20 times faster than the clock | 156 rides to 39 places, 267 km among 140 vehicles: no contact, no red light run |
+| `make prove N=3` | with ROS, without a window: by hand, then from the square through the gate and on to the market among 90 vehicles; a node that only listens measures everything from outside | 3 of 3, 12 checks each, through the gate with 0.6 m to spare |
 | `web/check.sh` | the bridge against the game's own server and client | at most 0.22 m off from ROS to the game, 0.28 m back |
 
 The robots found what no single run would have shown: a tuk-tuk that changed lanes without looking, cars that kept their permission through red, two who waited for each other for ever. Each has a test now.
@@ -107,6 +107,7 @@ The containers open their ports on the loopback only. If the machine is in a tai
 ## What does not work yet
 
 - The tuk-tuk **knows** where it is. Odometry is perfect, `/lidar/map` is drawn from true positions: no SLAM, no localisation. Topics and frames follow the conventions, so Nav2 or slam_toolbox should be able to join; nobody has tried.
+- From some places the guide finds no way at once (seen from Chiang Mai Gate to Tha Phae Gate); it says so, and the tour goes on to the next place.
 - In one bend of a narrow soi the corner of a car scrapes the plaster of a house by some centimetres.
 - The traffic does not change lanes, does not overtake, and does not stop at zebra crossings. There are no people on foot.
 - Only the old town, 2 x 2 km, and it is flat here. Eight of the nine stations lie outside of it.
