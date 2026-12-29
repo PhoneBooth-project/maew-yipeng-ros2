@@ -10,7 +10,7 @@ slam_toolbox:
     use_map_saver: true
     resolution: 0.2                  # the wings of Tha Phae Gate stand 4.2 m apart, a tuk-tuk is 1.5 m wide
     max_laser_range: 29.5            # the scanner ends at 30 m and says inf beyond
-    minimum_time_interval: 0.1       # every scan may count: at 5 m/s half a second is 2.5 m
+    minimum_time_interval: 0.1       # every scan may count: at 9 m/s half a second is 4.5 m
     minimum_travel_distance: 1.0
     minimum_travel_heading: 0.1
     transform_publish_period: 0.05

@@ -9,10 +9,9 @@ import numpy as np
 rings = json.loads(Path(sys.argv[4] if len(sys.argv) > 4 else '/ws/src/yipeng_city/data/water.json').read_text())['rings']
 src, out = Path(sys.argv[1]), Path(sys.argv[2]); margin = float(sys.argv[3]) if len(sys.argv) > 3 else .3
 info = dict(l.split(':', 1) for l in src.read_text().splitlines() if ':' in l); res = float(info['resolution']); x0, y0, _ = json.loads(info['origin'])
-with open(src.with_name(info['image'].strip()), 'rb') as f:
-    assert f.readline().strip() == b'P5'; line = f.readline()
-    while line.startswith(b'#'): line = f.readline()
-    w, h = map(int, line.split())
+b = src.with_name(info['image'].strip()).read_bytes()   # only its size is wanted, png or pgm
+if b[:4] == b'\x89PNG': w, h = int.from_bytes(b[16:20], 'big'), int.from_bytes(b[20:24], 'big')
+else: w, h = map(int, [l for l in b[:200].split(b'\n') if not l.startswith(b'#')][1].split()[:2])
 X = x0 + (np.arange(w) + .5) * res; wet = np.zeros((h, w), bool)
 for ring in rings:
     p = np.asarray(ring, float).reshape(-1, 2); q = np.roll(p, -1, 0)
