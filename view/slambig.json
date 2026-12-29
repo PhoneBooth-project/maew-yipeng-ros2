@@ -3,12 +3,12 @@
   "3D!slam": {
    "cameraState": {
     "perspective": true,
-    "distance": 1050,
+    "distance": 760,
     "phi": 0,
-    "thetaOffset": 90,
+    "thetaOffset": 0,
     "targetOffset": [
-     500,
-     80,
+     620,
+     190,
      0
     ],
     "target": [

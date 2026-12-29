@@ -130,6 +130,20 @@
       "#28e676ff",
       "#28e676ff"
      ]
+    },
+    "/transformed_global_plan": {
+     "visible": true,
+     "showOutlines": false,
+     "type": "line",
+     "lineWidth": 0.45,
+     "gradient": [
+      "#ff9d3bff",
+      "#ff9d3bff"
+     ]
+    },
+    "/route_graph": {
+     "visible": true,
+     "showOutlines": false
     }
    },
    "layers": {},
