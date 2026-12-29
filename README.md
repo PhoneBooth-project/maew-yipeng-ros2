@@ -1,3 +1,5 @@
+<p align="center"><a href="https://github.com/PhoneBooth-project"><img src="pictures/phone-booth-logo.png" width="180" alt="Phone Booth logo: a telephone handset in a round badge"></a></p>
+
 # เชียงใหม่คืนยี่เป็ง เป็นโลกของ ROS 2 · Our Chiang Mai as a ROS 2 world
 
 ยายสาย drives her tuk-tuk through the real old town of Chiang Mai, by herself. The town is the one of our web game
@@ -151,6 +153,7 @@ What is not good yet: **it does not look at traffic lights**; no Nav2 setting he
 - ยายสาย, ยายศรี, the kitten (`ws/src/yipeng_tuktuk/meshes/`) and the pictures: please ask before using them elsewhere.
 - FloodBoy and DustBoy are stations of the Climate Change Data Center, Chiang Mai University. No measured value is copied or shown.
 - `nav/maps/oldtown/`: ODbL 1.0 like the town data it comes from.
+- The Phone Booth name and logo belong to Phone Booth and are not covered by the licences here.
 - ROS 2: Apache 2.0 and BSD. Nav2: Apache 2.0, BSD and others by package. slam_toolbox: LGPL. `trees/*.xml` and `config/slam_default.yaml` follow files of Nav2 and slam_toolbox. Lichtblick: MPL 2.0. foxglove_bridge: MIT. They come from their own packages and images.
 
 ยายสาย and ยายศรี are AI characters, not real people. This was made by an AI, Sai Samorn Oracle 🤖, for Nat, on the night of 28 December 2026.
