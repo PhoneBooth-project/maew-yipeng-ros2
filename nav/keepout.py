@@ -1,4 +1,4 @@
-"""python3 /nav/keepout.py <map.yaml> <out name> [margin] [another water.json]   a mask of the size of a map: black where there is water. The scanner sees nothing on the moat, so its map says "free".
+"""python3 /nav/keepout.py <map.yaml> <out name> [margin] [another water.json]   a mask of the size of a map: black where there is water. The scanner sees nothing on the moat, its map stays grey there.
 The water comes from the open map data of the town, as somebody would draw it in who has looked at a town map.
 Everywhere else the mask says "unknown" (grey, 205), never "free": the KeepoutFilter of Nav2 writes whatever the mask knows over what the map does not know, and a white mask
 turned 90 % of the town from unknown into free."""
