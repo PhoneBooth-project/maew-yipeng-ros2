@@ -21,7 +21,7 @@ def nodes(context):
     n = lambda package, name, extra={}, exe=None, **k: Node(package=package, executable=exe or name, name=name, output='screen', parameters=[config, extra], **k)
     managed = ['map_server', 'amcl', 'planner_server', 'controller_server', 'behavior_server', 'bt_navigator']
     town = IncludeLaunchDescription(PythonLaunchDescriptionSource(str(Path(get_package_share_directory('yipeng_bringup')) / 'launch/town.launch.py')),
-                                    launch_arguments=dict(knows='false', lidar=a['lidar'], drone='home', tour=a['tour'], **{k: a[k] for k in ('vehicles', 'view', 'seed', 'wheel_seed', 'book_size', 'book_fork', 'start')}).items())
+                                    launch_arguments=dict(knows='false', lidar=a['lidar'], drone='home', tour=a['tour'], guide='true' if a['tour'] else 'false', **{k: a[k] for k in ('vehicles', 'view', 'seed', 'wheel_seed', 'book_size', 'book_fork', 'start')}).items())
     out = [town, n('nav2_map_server', 'map_server', dict(yaml_filename=a['map'])),
            n('nav2_amcl', 'amcl', {'initial_pose.x': x - r * math.cos(yaw), 'initial_pose.y': y - r * math.sin(yaw), 'initial_pose.yaw': yaw}),
            n('nav2_planner', 'planner_server'), n('nav2_controller', 'controller_server'), n('nav2_behaviors', 'behavior_server'), n('nav2_bt_navigator', 'bt_navigator', dict(default_nav_to_pose_bt_xml=tree))]

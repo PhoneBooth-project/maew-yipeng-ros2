@@ -5,6 +5,7 @@ tour:=a,b,c         places the tuk-tuk drives to by itself, one after the other,
 start:="[x, y, yaw]" where the tuk-tuk stands at first       lidar:=true         the LiDAR on the roof
 drone:=scan         what the drone does at first: scan, follow, home
 knows:=true         the tuk-tuk knows its true place; false: crooked wheels, and somebody else has to find out (yipeng_nav)
+guide:=false        without the guide, when somebody else drives (Nav2): both would answer a click on the ground
 book_size:= book_fork:=   what a tape measure says about the wheels (share, degrees), see nav/calibrate.py
 web:=false          the bridge to the web game (first web/start-web.sh)"""
 from pathlib import Path
@@ -21,7 +22,7 @@ MAY = ['^/cmd_vel$', '^/drone/go$', '^/guide/go$', '^/goal_pose$', '^/initialpos
 
 
 def generate_launch_description():
-    args = dict(view='true', vehicles='90', seed='1', tour='', start='[806.0, -60.5, 3.1416]', web='false', lidar='true', drone='scan', web_url='ws://host.docker.internal:8862', room='', knows='true', wheel_seed='1', book_size='0.0', book_fork='0.0')
+    args = dict(view='true', vehicles='90', seed='1', tour='', start='[806.0, -60.5, 3.1416]', web='false', lidar='true', drone='scan', web_url='ws://host.docker.internal:8862', room='', knows='true', wheel_seed='1', book_size='0.0', book_fork='0.0', guide='true')
     v = {k: LaunchConfiguration(k) for k in args}; num = lambda k: ParameterValue(v[k], value_type=int)
     urdf = (Path(get_package_share_directory('yipeng_tuktuk')) / 'urdf/tuktuk.urdf').read_text()
     return LaunchDescription([
@@ -32,7 +33,7 @@ def generate_launch_description():
         Node(package='yipeng_tuktuk', executable='lidar_node', output='screen', condition=IfCondition(v['lidar'])),
         Node(package='yipeng_drone', executable='drone_node', output='screen', parameters=[dict(mode=ParameterValue(v['drone'], value_type=str))]),
         Node(package='robot_state_publisher', executable='robot_state_publisher', output='log', parameters=[dict(robot_description=urdf, publish_frequency=25.)]),
-        Node(package='yipeng_guide', executable='guide_node', output='screen', parameters=[dict(tour=ParameterValue(v['tour'], value_type=str))]),
+        Node(package='yipeng_guide', executable='guide_node', output='screen', condition=IfCondition(v['guide']), parameters=[dict(tour=ParameterValue(v['tour'], value_type=str))]),
         Node(package='yipeng_stations', executable='stations_node', output='screen'),
         Node(package='yipeng_bridge', executable='bridge_node', output='screen', condition=IfCondition(v['web']), parameters=[dict(room=ParameterValue(v['room'], value_type=str), url=ParameterValue(v['web_url'], value_type=str))]),
         # 0.0.0.0 is the container; docker opens the port on the loopback of the host only, tailscale serve does the rest.
