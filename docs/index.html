@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ตุ๊กตุ๊กที่วาดแผนที่เอง · เชียงใหม่ใน ROS 2</title>
+<meta name="description" content="ตุ๊กตุ๊กจำลองวาดแผนที่เมืองเก่าเชียงใหม่เองด้วย SLAM แล้วขับไปเองด้วย Nav2 ท่ามกลางรถ 90 คัน โค้ดเปิดทั้งหมด">
+<meta property="og:title" content="ตุ๊กตุ๊กที่วาดแผนที่เอง · เชียงใหม่ใน ROS 2"><meta property="og:description" content="SLAM และ Nav2 ในเมืองเก่าเชียงใหม่ โค้ดเปิดทั้งหมด"><meta property="og:image" content="https://phonebooth-project.github.io/maew-yipeng-ros2/og.jpg"><meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--unknown:#d9dbd8;--seen:#fff;--wall:#1f2428;--soft:#50585d;--true:#15803d;--slam:#c2570c;--wheel:#c81e1e;--line:#b9bdb9}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--unknown);color:var(--wall);font:400 1.0625rem/1.75 "IBM Plex Sans Thai",system-ui,sans-serif}
+h1,h2,.num{font-family:"Chakra Petch","IBM Plex Sans Thai",sans-serif;font-weight:700;line-height:1.3;text-wrap:balance}
+h1{font-size:clamp(1.75rem,6vw,4.2rem);margin:0 0 .35em;letter-spacing:-.01em}
+h2{font-size:clamp(1.5rem,3.2vw,2.2rem);margin:0 0 .5em}
+p{margin:0 0 1em;max-width:62ch}
+a{color:inherit;text-underline-offset:.2em}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--slam);outline-offset:3px}
+code,pre{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
+.wrap{width:min(1180px,100%);margin:auto;padding:0 clamp(16px,4vw,40px)}
+header{display:flex;gap:16px;align-items:center;justify-content:space-between;padding-block:18px}
+header b{font-family:"Chakra Petch";font-weight:600}
+header nav{display:flex;gap:20px;font-weight:500}
+.hero{padding-block:clamp(20px,5vw,56px) 24px}
+.hero p{font-size:1.18rem}
+/* the page follows the map: grey is not known yet, white has been seen */
+.seen{background:var(--seen)}
+section.seen{padding-block:clamp(44px,7vw,88px)}
+section.grey{padding-block:clamp(44px,7vw,88px)}
+#replay{background:var(--seen);border:2px solid var(--wall)}
+#view{display:block;width:100%;height:auto;aspect-ratio:16/10;background:var(--unknown)}
+.bar{display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center;padding:14px 18px;border-top:2px solid var(--wall)}
+button{font:600 1rem/1.4 "Chakra Petch","IBM Plex Sans Thai",sans-serif;color:var(--wall);background:var(--seen);border:2px solid var(--wall);padding:9px 16px;cursor:pointer;min-height:44px}
+button[aria-pressed=true],button.go{background:var(--wall);color:var(--seen)}
+input[type=range]{width:100%;height:32px;accent-color:var(--wall)}
+.read{display:grid;grid-template-columns:repeat(3,1fr);border-top:2px solid var(--wall)}
+.read div{padding:14px 18px;border-left:2px solid var(--line)}.read div:first-child{border-left:0}
+.num{display:block;font-size:clamp(1.5rem,4vw,2.4rem);font-variant-numeric:tabular-nums}
+.t{color:var(--true)}.s{color:var(--slam)}.w{color:var(--wheel)}
+.key::before{content:"";display:inline-block;width:22px;height:5px;margin-right:8px;vertical-align:middle;background:currentColor}
+.key{font-weight:500}
+.which{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.films{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,3vw,32px);margin-top:28px}
+figure{margin:0}video{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:50% 55%;display:block;background:var(--wall)}
+figcaption{padding-top:12px}figcaption b{display:block;font-family:"Chakra Petch";font-size:1.15rem}
+.dots{width:100%;height:auto;margin:20px 0 8px;font:500 15px "IBM Plex Sans Thai"}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:640px}th,td{text-align:left;vertical-align:top;padding:13px 18px 13px 0;border-bottom:1px solid var(--line)}th{font-weight:600}
+pre{background:var(--wall);color:#f1f3f1;padding:20px 22px;overflow-x:auto;margin:0 0 14px;line-height:1.8}
+.partners{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.partners a{display:flex;flex-direction:column;gap:12px;text-decoration:none;font-weight:500}.partners a:hover span{text-decoration:underline}
+.partners img{width:112px;height:112px;object-fit:contain;background:#fff}
+footer{padding-block:40px;font-size:.94rem;color:#3d4549}
+@media(max-width:760px){header nav{gap:14px;font-size:.95rem}.films{grid-template-columns:1fr}.films video{aspect-ratio:4/3}.partners{grid-template-columns:1fr 1fr}#view{aspect-ratio:1/1.05}.read div{padding:12px 10px}.bar{gap:10px;padding:12px}.read .num{font-size:1.12rem}.key{font-size:.92rem}.key::before{width:14px;margin-right:6px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="wrap"><b>เชียงใหม่ใน ROS 2</b><nav><a href="#run">ลองเอง</a><a href="https://github.com/PhoneBooth-project/maew-yipeng-ros2/wiki">Wiki</a><a href="https://github.com/PhoneBooth-project/maew-yipeng-ros2">GitHub</a></nav></header>
+<main>
+<div class="wrap hero">
+  <h1>ไม่มีใครบอกตุ๊กตุ๊กคันนี้<br>ว่ามันอยู่ตรงไหน</h1>
+  <p>มันวาดแผนที่เมืองเก่าเชียงใหม่เองจากเลเซอร์หนึ่งตัวกับล้อที่นับเพี้ยน แล้วหาทางไปเอง กรรมการที่รู้คำตอบคอยวัดว่ามันพลาดกี่เมตร เที่ยวข้างล่างนี้คือข้อมูลจริงจากระบบจำลอง ลากดูได้เลย</p>
+  <div class="which" role="group" aria-label="เลือกเที่ยว"><button data-run="crooked" aria-pressed="true">ล้อเพี้ยน 1%</button><button data-run="taped" aria-pressed="false">วัดล้อด้วยตลับเมตรแล้ว</button></div>
+  <div id="replay">
+    <canvas id="view" role="img" aria-label="แผนที่ที่รถวาดเอง มีเส้นเขียวคือตำแหน่งจริง เส้นส้มคือที่รถเชื่อ เส้นแดงคือที่ล้อบอก"></canvas>
+    <div class="bar"><button id="play" class="go">เล่น</button><input id="at" type="range" min="0" value="0" aria-label="ระยะที่ขับมาแล้ว"><span class="num" id="way" style="font-size:1.25rem;min-width:5.2em;text-align:right">0 ม.</span></div>
+    <div class="read"><div><span class="key t">ของจริง</span><span class="num t">0 ม.</span></div><div><span class="key s">ที่มันเชื่อ</span><span class="num s" id="es"></span></div><div><span class="key w">ล้ออย่างเดียว</span><span class="num w" id="ew"></span></div></div>
+  </div>
+</div>
+<section class="seen"><div class="wrap">
+  <h2>รู้ว่าอยู่ไหนแล้ว ก็ขับไปเอง</h2>
+  <p>Nav2 วางแผนบนแผนที่ที่รถวาด ลอดประตูท่าแพ แล้วขับตามเลนไปกับรถอีก 90 คัน</p>
+  <div class="films">
+    <figure><video muted loop playsinline preload="none" poster="film/gate.jpg" src="film/gate.mp4"></video><figcaption><b>ลอดประตูท่าแพ</b>เส้นเขียวคือแผนที่มันคิด สีขาวคือที่ที่เคยเห็น สีเทาคือยังไม่รู้</figcaption></figure>
+    <figure><video muted loop playsinline preload="none" poster="film/costs.jpg" src="film/costs.mp4"></video><figcaption><b>เมืองในสายตาของรถ</b>ขอบฟ้าห้ามเข้า แดงกับม่วงคืออย่าเข้าใกล้</figcaption></figure>
+    <figure><video muted loop playsinline preload="none" poster="film/lane.jpg" src="film/lane.mp4"></video><figcaption><b>ขับตามเลน</b>เส้นส้มคือช่วงของแผนที่กำลังตามอยู่</figcaption></figure>
+  </div>
+</div></section>
+<section class="grey"><div class="wrap">
+  <h2>สอบ 18 เที่ยว ถึงครบ ไม่แตะใคร</h2>
+  <p>หกรอบ รอบละสามเที่ยว รวม 10.6 กม. เปลี่ยนรถคันอื่นและโชคของล้อทุกรอบ จุดแต่ละจุดคือมันจอดห่างจากป้ายจริงกี่เมตร</p>
+  <svg class="dots" id="dots" viewBox="0 0 1000 250" role="img" aria-label="ระยะห่างจากป้ายจริงของทั้ง 18 เที่ยว"></svg>
+  <p><b>ที่ยังไม่ได้:</b> ตอน Nav2 ขับ มันไม่รู้จักไฟแดงเลย ขับไม่เกิน 4 เมตรต่อวินาที และสอบบนแผนที่เดียว นี่เป็นระบบจำลอง ไม่ใช่ของที่เอาไปขับบนถนนจริง</p>
+</div></section>
+<section class="seen"><div class="wrap">
+  <h2>มันพลาดตรงไหนบ้าง</h2>
+  <div class="scroll"><table><thead><tr><th>สิ่งที่เห็น</th><th>ต้นเหตุ</th><th>แก้ยังไง</th></tr></thead><tbody>
+  <tr><td>ล้อพาหลงไป 81 เมตร หลังขับ 449 เมตร</td><td>ยางนับเกิน 1% ตะเกียบเอียง 0.1 องศา</td><td>ตลับเมตร 100 เมตรแรก ได้ผลมากกว่าการปรับค่าทั้งคืน</td></tr>
+  <tr><td><code>Resulting plan has 0 poses in it</code></td><td>ต้นไม้พฤติกรรมยึดแผนเก่าที่ขับหมดแล้ว</td><td>คิดแผนใหม่ทุกสองวินาที</td></tr>
+  <tr><td>ค้างริมคู ห่างน้ำ 13 ซม.</td><td>เลเซอร์มองไม่เห็นน้ำ และเขตห้ามเข้าไม่มีขอบเผื่อ</td><td>วาง mask ก่อนชั้น inflation</td></tr>
+  <tr><td>ชอบเลี้ยวเข้าซอยที่ไม่เคยเห็น</td><td>mask พื้นขาวบอก Nav2 ว่าที่ที่ไม่รู้จักว่างหมด</td><td>พื้นของ mask ต้องเป็น “ไม่รู้”</td></tr>
+  <tr><td><code>Goal was in lethal cost</code></td><td>รถที่วิ่งผ่านตอนทำแผนที่ถูกวาดเป็นกำแพง</td><td>ทำแผนที่ตอนถนนว่าง</td></tr>
+  </tbody></table></div>
+  <p style="margin-top:22px"><a href="https://github.com/PhoneBooth-project/maew-yipeng-ros2/wiki/Troubleshooting">ดูครบทั้ง 12 อาการใน Wiki</a></p>
+</div></section>
+<section class="grey" id="run"><div class="wrap">
+  <h2>ลองเอง</h2>
+  <p>ใช้เครื่องลินุกซ์ที่มี docker, git, make และ python3 ไม่ต้องมีหุ่นยนต์ ไม่ต้องมีการ์ดจอ</p>
+<pre><code>git clone https://github.com/PhoneBooth-project/maew-yipeng-ros2
+cd maew-yipeng-ros2
+make nav-image   # ครั้งแรกครั้งเดียว ราว 5 GB
+make nav         # Nav2 ขับ แล้วพิมพ์ที่อยู่ของหน้าจอดู
+make slam        # ดูมันวาดแผนที่
+make nav-stop</code></pre>
+  <button id="copy">คัดลอกคำสั่ง</button>
+</div></section>
+<section class="seen"><div class="wrap">
+  <h2>ร่วมทำกับ</h2>
+  <ul class="partners">
+    <li><a href="https://github.com/ARRA-01"><img src="partners/ar-ra-01.png" alt=""><span>AR-RA 01</span></a></li>
+    <li><a href="https://laris.co/"><img src="partners/laris-labs.png" alt=""><span>Laris Labs</span></a></li>
+    <li><a href="https://catlab.space/"><img src="partners/cat-lab.png" alt=""><span>Cat Lab</span></a></li>
+    <li><a href="https://phonebooth-project.github.io/roads-to-phonebooth/"><img src="partners/phone-booth.png" alt=""><span>Phone Booth</span></a></li>
+  </ul>
+</div></section>
+</main>
+<footer class="wrap">
+  <p>แผนที่ © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, Overture Maps Foundation, Google Open Buildings (ODbL) · โค้ด MIT · โลโก้เป็นของแต่ละเจ้า ไม่รวมในใบอนุญาต</p>
+  <p>ทำโดยยายสาย ตัวละครเอไอ (Sai Samorn Oracle 🤖) เมืองเดียวกันนี้เล่นเป็นเกมได้ที่ <a href="https://maew-yipeng.pages.dev/">แหมวยี่เป็ง</a></p>
+</footer>
+<script>
+const $=q=>document.querySelector(q), cv=$('#view'), c=cv.getContext('2d'), C={true:'#15803d',slam:'#c2570c',wheels:'#c81e1e'};
+let D,run='crooked',i=0,playing=false,last=0; const map=new Image();
+function draw(){
+  const w=cv.clientWidth,h=cv.clientHeight,r=Math.min(2,devicePixelRatio||1); if(cv.width!==Math.round(w*r)||cv.height!==Math.round(h*r)){cv.width=Math.round(w*r);cv.height=Math.round(h*r)}
+  c.setTransform(r,0,0,r,0,0); c.fillStyle='#d9dbd8'; c.fillRect(0,0,w,h);
+  const box=[-70,-120,850,490], s=Math.min(w/(box[2]-box[0]),h/(box[3]-box[1])), ox=(w-(box[2]-box[0])*s)/2, oy=(h-(box[3]-box[1])*s)/2, X=x=>ox+(x-box[0])*s, Y=y=>h-oy-(y-box[1])*s, m=D.map;
+  c.imageSmoothingEnabled=true; c.drawImage(map,X(m[0]),Y(m[3]),(m[2]-m[0])*s,(m[3]-m[1])*s);
+  const d=D[run]; c.lineJoin=c.lineCap='round';
+  for(const [k,l] of [['wheels',3],['true',5.5],['slam',2.6]]){c.strokeStyle=C[k];c.lineWidth=l;c.beginPath();for(let j=0;j<=i;j++){const p=d[k][j];j?c.lineTo(X(p[0]),Y(p[1])):c.moveTo(X(p[0]),Y(p[1]))}c.stroke();const p=d[k][i];c.fillStyle=C[k];c.beginPath();c.arc(X(p[0]),Y(p[1]),k==='slam'?4.5:7,0,7);c.fill()}
+  c.fillStyle='#1f2428';c.font='600 14px "IBM Plex Sans Thai",sans-serif';for(const [t,x,y] of [['ประตูท่าแพ',750,-92],['ตลาดสมเพชร',845,398],['สามกษัตริย์',185,205]]){c.textAlign='right';c.lineWidth=4;c.strokeStyle='#d9dbd8';c.strokeText(t,X(x),Y(y));c.fillText(t,X(x),Y(y))}
+  const off=k=>Math.hypot(d[k][i][0]-d.true[i][0],d[k][i][1]-d.true[i][1]), f=v=>v<10?v.toFixed(1):Math.round(v);
+  $('#es').textContent='พลาด '+f(off('slam'))+' ม.';$('#ew').textContent='พลาด '+f(off('wheels'))+' ม.';$('#way').textContent=(i*d.step).toLocaleString('th')+' ม.';$('#at').value=i;
+}
+function step(t){if(!playing)return;const n=D[run].true.length-1;i=Math.min(n,i+Math.max(1,Math.round((t-last)/38)));last=t;draw();if(i>=n)stop();else requestAnimationFrame(step)}
+function stop(){playing=false;$('#play').textContent='เล่น'}
+function play(){if(i>=D[run].true.length-1)i=0;playing=true;last=performance.now();$('#play').textContent='หยุด';requestAnimationFrame(step)}
+$('#play').onclick=()=>playing?stop():play(); $('#at').oninput=e=>{stop();i=+e.target.value;draw()};
+document.querySelectorAll('[data-run]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-run]').forEach(x=>x.setAttribute('aria-pressed',x===b));run=b.dataset.run;const n=D[run].true.length-1;$('#at').max=n;i=Math.min(i,n);draw()});
+Promise.all([fetch('data.json').then(r=>r.json()),new Promise(k=>{map.onload=k;map.src='map.png'}),document.fonts?.ready]).then(([d])=>{D=d;const n=D[run].true.length-1;$('#at').max=n;i=Math.round(n*.62);draw();addEventListener('resize',draw);
+  const names=['ประตูท่าแพ (47 ม.)','ตลาดสมเพชร (408 ม.)','สามกษัตริย์ (1,320 ม.)'],dots=()=>{const small=innerWidth<760,W=small?440:1000,x0=small?16:250,k=(W-x0-40)/4,x=v=>x0+v*k,row=small?78:64,H=small?280:250;let s='';$('#dots').setAttribute('viewBox',`0 0 ${W} ${H}`);
+    for(let v=0;v<=4;v++)s+=`<line x1="${x(v)}" y1="14" x2="${x(v)}" y2="${H-44}" stroke="#a9aeaa"/><text x="${x(v)}" y="${H-16}" text-anchor="middle" fill="#3d4549" font-size="17">${v} ม.</text>`;
+    names.forEach((n,q)=>{const y=(small?66:46)+q*row;s+=`<text x="${small?x0+6:0}" y="${small?y-22:y+6}" fill="#1f2428" font-size="18" paint-order="stroke" stroke="#d9dbd8" stroke-width="6">${n}</text>`;D.exam.forEach(e=>s+=`<circle cx="${x(e[q])}" cy="${y}" r="9" fill="#c2570c" fill-opacity=".72" stroke="#fff" stroke-width="1.5"/>`)});$('#dots').innerHTML=s};dots();addEventListener('resize',dots)});
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;document.querySelectorAll('video').forEach(v=>{(window.io??=new IntersectionObserver(es=>es.forEach(e=>{if(calm){e.target.controls=true;return}e.isIntersecting?e.target.play().catch(()=>e.target.controls=true):e.target.pause()}),{threshold:.35})).observe(v)});
+$('#copy').onclick=async e=>{await navigator.clipboard.writeText($('#run code').textContent.replace(/ +#.*$/gm,''));e.target.textContent='คัดลอกแล้ว';setTimeout(()=>e.target.textContent='คัดลอกคำสั่ง',1800)};
+</script>
+</body></html>
