@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ตุ๊กตุ๊กที่วาดแผนที่เอง · เชียงใหม่ใน ROS 2</title>
 <meta name="description" content="ตุ๊กตุ๊กจำลองวาดแผนที่เมืองเก่าเชียงใหม่เองด้วย SLAM แล้วขับไปเองด้วย Nav2 ท่ามกลางรถ 90 คัน โค้ดเปิดทั้งหมด">
-<meta property="og:title" content="ตุ๊กตุ๊กที่วาดแผนที่เอง · เชียงใหม่ใน ROS 2"><meta property="og:description" content="SLAM และ Nav2 ในเมืองเก่าเชียงใหม่ โค้ดเปิดทั้งหมด"><meta property="og:image" content="https://phonebooth-project.github.io/maew-yipeng-ros2/og.jpg"><meta property="og:type" content="website">
+<meta property="og:title" content="ตุ๊กตุ๊กที่วาดแผนที่เอง · เชียงใหม่ใน ROS 2"><meta property="og:description" content="SLAM และ Nav2 ในเมืองเก่าเชียงใหม่ โค้ดเปิดทั้งหมด"><meta property="og:image" content="https://phonebooth-project.github.io/maew-yipeng-ros2/og.jpg?v=2"><meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -25,6 +25,7 @@ header{display:flex;gap:16px;align-items:center;justify-content:space-between;pa
 header nav{display:flex;gap:20px;font-weight:500}
 .hero{padding-block:clamp(20px,5vw,56px) 24px}
 .hero p{font-size:1.18rem}
+.granny{margin:0 0 28px}.granny img{display:block;width:100%;height:auto;border-radius:14px}.granny figcaption{font-size:.9rem;color:var(--soft);margin-top:8px}
 /* the page follows the map: grey is not known yet, white has been seen */
 .seen{background:var(--seen)}
 section.seen{padding-block:clamp(44px,7vw,88px)}
@@ -64,6 +65,7 @@ footer{padding-block:40px;font-size:.94rem;color:#3d4549}
 <div class="wrap hero">
   <h1>ไม่มีใครบอกตุ๊กตุ๊กคันนี้<br>ว่ามันอยู่ตรงไหน</h1>
   <p>มันวาดแผนที่เมืองเก่าเชียงใหม่เองจากเลเซอร์หนึ่งตัวกับล้อที่นับเพี้ยน แล้วหาทางไปเอง กรรมการที่รู้คำตอบคอยวัดว่ามันพลาดกี่เมตร เที่ยวข้างล่างนี้คือข้อมูลจริงจากระบบจำลอง ลากดูได้เลย</p>
+  <figure class="granny"><img src="og.jpg" width="1200" height="630" alt="ยายสายนั่งเบาะหลังตุ๊กตุ๊กสีฟ้า ยกมือถือถ่ายคลิป ที่นั่งคนขับว่าง แหมววิเชียรมาศถือดินสออยู่บนหลังคา รถวิ่งบนแผนที่ไปประตูท่าแพ"><figcaption>ยายสายนั่งหลัง ไม่มีใครจับแฮนด์ · ภาพวาดโดย AI</figcaption></figure>
   <div class="which" role="group" aria-label="เลือกเที่ยว"><button data-run="crooked" aria-pressed="true">ล้อเพี้ยน 1%</button><button data-run="taped" aria-pressed="false">วัดล้อด้วยตลับเมตรแล้ว</button></div>
   <div id="replay">
     <canvas id="view" role="img" aria-label="แผนที่ที่รถวาดเอง มีเส้นเขียวคือตำแหน่งจริง เส้นส้มคือที่รถเชื่อ เส้นแดงคือที่ล้อบอก"></canvas>

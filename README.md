@@ -5,6 +5,8 @@
 
 # เชียงใหม่คืนยี่เป็ง เป็นโลกของ ROS 2 · Our Chiang Mai as a ROS 2 world
 
+![ยายสาย on the back bench films, nobody at the handlebar, the kitten draws the map (picture drawn by AI)](pictures/yaisai-ros2.jpg)
+
 **[See it drive](https://phonebooth-project.github.io/maew-yipeng-ros2/)** (a real ride to replay in the browser, in Thai) · **[Wiki](https://github.com/PhoneBooth-project/maew-yipeng-ros2/wiki)** · [the same town as a game](https://maew-yipeng.pages.dev/) · **[our Page on Facebook: ยายสายสมร](https://www.facebook.com/yaisaisamorn)**
 
 ยายสาย drives her tuk-tuk through the real old town of Chiang Mai, by herself. The town is the one of our web game
