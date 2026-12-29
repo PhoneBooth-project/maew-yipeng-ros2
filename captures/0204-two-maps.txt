@@ -1,0 +1,5 @@
+$ python3 nav/table.py maps first loop-ours
+map              metres     rms   worst     end   wheels alone, end
+first               449     2.7     5.2     5.2                81.0
+loop-ours          2500    13.5    31.7     5.5               637.7
+(exit 0 · 0.8 s)

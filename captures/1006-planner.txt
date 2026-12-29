@@ -1,0 +1,8 @@
+$ for p in plugin motion_model_for_search minimum_turning_radius allow_unknown
+do echo "$p: $(TOWN=yipeng2-live docker/in.sh ros2 param get /planner_server GridBased.$p)"
+done
+plugin: String value is: nav2_smac_planner::SmacPlannerHybrid
+motion_model_for_search: String value is: REEDS_SHEPP
+minimum_turning_radius: Double value is: 3.2
+allow_unknown: Boolean value is: False
+(exit 0 · 8.9 s)

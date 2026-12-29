@@ -1,0 +1,12 @@
+$ TOWN=yipeng2-live docker/in.sh ros2 topic info -v /goal_pose --no-daemon --spin-time 5 | grep -E 'count|Node name'
+Publisher count: 2
+Node name: foxglove_bridge
+Node namespace: /
+Node name: foxglove_bridge
+Node namespace: /
+Subscription count: 2
+Node name: guide
+Node namespace: /
+Node name: bt_navigator
+Node namespace: /
+(exit 0 · 9.2 s)

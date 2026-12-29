@@ -1,0 +1,5 @@
+$ docker/ros.sh python3 /out/book/17-seeds.py
+run      metres   believed rms / most   wheels alone, most
+exam21    1775     4.97 /  6.72 m         36.7 m
+exam22    1774     5.03 /  6.68 m         30.8 m
+(exit 0 · 2.0 s)

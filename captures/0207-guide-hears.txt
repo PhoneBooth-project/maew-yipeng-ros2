@@ -1,0 +1,4 @@
+$ sed -n '52,53p' ws/src/yipeng_guide/yipeng_guide/guide_node.py | cut -c1-92
+    def clicked(self, m):
+        self.finish(False, 'somebody clicked on another place'); self.begin((m.pose.position
+(exit 0 · 0.7 s)

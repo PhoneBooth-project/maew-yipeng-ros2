@@ -1,0 +1,12 @@
+$ for m in 10 30 100 400; do echo "$m m:"
+  docker/ros.sh python3 /nav/calibrate.py /nav/results/first.csv $m | tail -1
+done
+10 m:
+book_size:=0.0072 book_fork:=0.0831
+30 m:
+book_size:=0.0083 book_fork:=0.0932
+100 m:
+book_size:=0.0099 book_fork:=0.1054
+400 m:
+book_size:=0.0100 book_fork:=0.0863
+(exit 0 · 4.0 s)

@@ -1,0 +1,5 @@
+$ docker/ros.sh python3 /out/book/06-grid.py
+our map: 4264 x 2795 cells of 0.2 m = 853 x 559 m
+cell 0.20 m:   11.9 million cells, a .pgm of   11.9 MB, the 4.2 m gate is 21 cells
+cell 0.05 m:  190.7 million cells, a .pgm of  190.7 MB, the 4.2 m gate is 84 cells
+(exit 0 · 1.9 s)

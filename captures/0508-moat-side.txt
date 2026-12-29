@@ -1,0 +1,14 @@
+$ docker/ros.sh python3 /out/book/05-moat-side.py
+the first ride: beams that came back on each side, one look every 16 lines, after the start
+      x       y  left  right  water within
+    806     -60    68     69             -
+    801     -59    94     78             -
+    776     -59   143     78             -
+    770     -25   131    155        41.9 m
+    775      43   136      0         7.4 m
+    779     108   102      0         7.9 m
+    783     180   141      0         7.3 m
+    785     259   135      0        22.5 m
+    790     330   163      0        11.8 m
+    788     352   180     18        14.1 m
+(exit 0 · 2.2 s)

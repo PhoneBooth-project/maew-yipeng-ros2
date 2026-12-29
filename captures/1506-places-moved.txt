@@ -1,0 +1,8 @@
+$ python3 -c "import json; [print(f'{k:12} moved {v[\"off\"]:5.2f} m') for k, v in json.load(open('nav/maps/oldtown/places.json')).items()]"
+thaphae      moved  0.03 m
+threekings   moved  4.82 m
+artcentre    moved  5.10 m
+folklife     moved  5.28 m
+somphet      moved  3.11 m
+yupparaj     moved  5.92 m
+(exit 0 · 0.7 s)

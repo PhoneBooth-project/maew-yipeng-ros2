@@ -1,0 +1,5 @@
+$ f=ws/src/yipeng_nav/launch/nav.launch.py
+sed -n '22p' $f | cut -c1-98; grep -o 'dict(autostart[^]]*' $f
+    managed = ['map_server', 'amcl', 'planner_server', 'controller_server', 'behavior_server', 'bt
+dict(autostart=True, node_names=managed, bond_timeout=20.)
+(exit 0 · 0.7 s)

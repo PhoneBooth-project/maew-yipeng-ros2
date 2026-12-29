@@ -1,0 +1,20 @@
+$ sed -n '/^amcl:/,/update_min_a/p' ws/src/yipeng_nav/config/nav.yaml | sed -n '3,4p;8,23p'
+    base_frame_id: rear_axle
+    odom_frame_id: odom
+    robot_model_type: nav2_amcl::DifferentialMotionModel
+    alpha1: 0.05                   # turning adds this much doubt about the turn
+    alpha2: 0.002                  # driving, about the turn (radians^2 for a metre^2)
+    alpha3: 0.03                   # driving, about the way
+    alpha4: 0.01                   # turning, about the way
+    laser_model_type: likelihood_field
+    laser_likelihood_max_dist: 4.0
+    laser_max_range: 29.5
+    max_beams: 120
+    max_particles: 4000
+    min_particles: 800
+    sigma_hit: 0.3
+    z_hit: 0.8
+    z_rand: 0.2
+    update_min_d: 0.5
+    update_min_a: 0.05
+(exit 0 · 0.7 s)

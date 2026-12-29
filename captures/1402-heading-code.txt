@@ -1,0 +1,7 @@
+$ sed -n '120,123p' ws/src/yipeng_guide/yipeng_guide/plan.py | sed 's/; return/\n        return/' | cut -c1-100
+    def heading(self, x, y):
+        """Which way the traffic goes at a spot, None beside the lanes."""
+        i, j = int((x - self.origin[0]) / self.res), int((y - self.origin[1]) / self.res)
+        f = self.flow[j, i] if 0 <= j < self.flow.shape[0] and 0 <= i < self.flow.shape[1] else 9.
+        return float(f) if f < 9 else None
+(exit 0 · 0.7 s)

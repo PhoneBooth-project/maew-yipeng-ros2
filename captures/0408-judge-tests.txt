@@ -1,0 +1,4 @@
+$ docker/ros.sh python3 -m pytest -q -p no:cacheprovider src/yipeng_nav/test/test_judge.py
+......                                                                   [100%]
+6 passed in 5.89s
+(exit 0 · 8.2 s)

@@ -1,0 +1,12 @@
+$ sed -n '7,16p' ws/src/yipeng_nav/trees/old_plan.xml | cut -c9-108
+<RateController hz="1.0">
+  <RecoveryNode number_of_retries="1" name="ComputePathToPose">
+    <Fallback>
+      <ReactiveSequence name="TheOldPlanIsGood">
+        <Inverter><GlobalUpdatedGoal/></Inverter>
+        <TruncatePathLocal input_path="{path}" output_path="{remaining_path}" distance_forward="-1"
+        <ValidatePath path="{remaining_path}"/>
+      </ReactiveSequence>
+      <ComputePathToPose goal="{goal}" path="{path}" planner_id="GridBased" error_code_id="{compute_
+    </Fallback>
+(exit 0 · 0.7 s)

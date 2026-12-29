@@ -1,0 +1,6 @@
+$ docker/ros.sh python3 /out/book/05-scan-match.py
+points: 204 before, 210 after, 4225 guesses tried
+wheels   ahead  1.40 m  left  0.00 m  turn  2.0 deg   misfit 0.142 m
+matched  ahead  1.00 m  left -0.00 m  turn  0.0 deg   misfit 0.042 m
+truth    ahead  1.00 m  left  0.00 m  turn  0.0 deg   misfit 0.042 m
+(exit 0 · 6.7 s)

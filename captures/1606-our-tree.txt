@@ -1,0 +1,14 @@
+$ sed -n '70,81p' ws/src/yipeng_nav/trees/lanes.xml | cut -c1-96
+           reads the wrong error code there (that of the route, not that of the path) and gives
+      <ReactiveFallback name="Recovery">
+        <GoalUpdated/>
+        <RoundRobin name="RecoveryActions">
+          <Wait wait_duration="3.0"/>
+          <Sequence name="ClearingActions">
+            <ClearEntireCostmap name="ClearLocalCostmap-Subtree" service_name="local_costmap/cle
+            <ClearEntireCostmap name="ClearGlobalCostmap-Subtree" service_name="global_costmap/c
+            <Wait wait_duration="3.0"/>
+          </Sequence>
+          <BackUp backup_dist="2.0" backup_speed="0.6"/>
+        </RoundRobin>
+(exit 0 · 0.7 s)

@@ -1,0 +1,10 @@
+$ sed -n '11,18p' nav/manners.py | cut -c1-92
+    a = np.array([[float(v) for v in r] for r in list(csv.reader(open(f)))[1:]]); right = wr
+    for p, q in zip(a, a[1:]):
+        d = math.hypot(q[1] - p[1], q[2] - p[2])
+        if d < .02: continue
+        h = plan.heading(q[1], q[2])
+        if h is None: off += d
+        elif math.cos(q[3] - h) < -.25: wrong += d
+        else: right += d
+(exit 0 · 0.7 s)

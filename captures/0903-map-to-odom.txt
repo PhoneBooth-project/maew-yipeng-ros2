@@ -1,0 +1,5 @@
+$ docker/in.sh ros2 run tf2_ros tf2_echo map odom
+At time 1798505138.395555606
+- Translation: [-2.150, 34.463, -0.120]
+- Rotation: in RPY (degree) [0.000, 0.000, -2.653]
+(exit 0 · 4.2 s)

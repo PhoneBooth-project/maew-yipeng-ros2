@@ -1,0 +1,4 @@
+$ TOWN=yipeng2-live docker/in.sh ros2 topic echo --once /judge/error
+data: 3.1870548725128174
+---
+(exit 0 · 2.9 s)

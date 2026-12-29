@@ -1,0 +1,4 @@
+$ docker/ros.sh python3 -m pytest -q src/yipeng_tuktuk/test/test_wheels.py
+.........                                                                [100%]
+9 passed in 0.12s
+(exit 0 · 2.3 s)

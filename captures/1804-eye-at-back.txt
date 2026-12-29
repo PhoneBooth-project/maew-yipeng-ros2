@@ -1,0 +1,4 @@
+$ (cd ws/src/yipeng_nav/config; grep -c 'sources: scan roof' nav_blind.yaml nav.yaml)
+nav_blind.yaml:0
+nav.yaml:2
+(exit 0 · 0.7 s)

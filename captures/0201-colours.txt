@@ -1,0 +1,10 @@
+$ python3 out/book/02-colours.py
+view/slam.json
+    /judge/truth                 #28e676
+    /judge/believed              #ff9d3b
+    /judge/wheels                #ff3022
+view/nav.json
+    /scan                        #ff3022
+    /plan                        #28e676
+    /transformed_global_plan     #ff9d3b
+(exit 0 · 1.0 s)

@@ -1,0 +1,12 @@
+$ docker/ros.sh python3 /nav/manners.py /nav/results/l1.csv /nav/results/b1.csv
+l1.csv: with the traffic 152 m
+    against it 0 m
+    beside the lanes 301 m
+    closest to the water 9.07 m
+    to a wall 0.70 m
+b1.csv: with the traffic 339 m
+    against it 0 m
+    beside the lanes 115 m
+    closest to the water 10.61 m
+    to a wall 0.75 m
+(exit 0 · 8.2 s)

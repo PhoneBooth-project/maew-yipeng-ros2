@@ -1,0 +1,6 @@
+$ grep -o 'K = 5$\|speck = grey.*254;\|WIDE = 1.9 .*\|m\[track & (m < 250)\] = 254' nav/tidy.py
+K = 5
+speck = grey & ~large; m[speck] = 254;
+WIDE = 1.9   # metres to each side of the middle of the tuk-tuk
+m[track & (m < 250)] = 254
+(exit 0 · 0.7 s)

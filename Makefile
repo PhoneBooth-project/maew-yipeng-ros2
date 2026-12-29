@@ -1,44 +1,77 @@
-# Our Chiang Mai of the Yi Peng night as a ROS 2 world. Every target works on Linux with docker; on a Mac it uses a colima VM of its own.
-TOUR ?= thaphae,somphet,threekings,chiangmaigate
-N ?= 3
-RIDES ?= thaphae,somphet+lanes
-VEHICLES ?= 90
-TAPE := book_size:=0.0099 book_fork:=0.1051
-M := /nav/maps/oldtown
-MAP := map:=$(M)/map.yaml keepout:=$(M)/keepout.yaml places:=$(M)/places.json graph:=$(M)/lanes.geojson $(TAPE)
-.PHONY: demo start stop build test robots prove record link keys data nav-image nav slam nav-stop nav-test
-demo:            ## the town, and ยายสาย drives her round by herself: through the gate, to the market, to the three kings
-	./start.sh -d tour:=$(TOUR)
-start:           ## the town; the tuk-tuk waits until somebody drives it or asks it to go somewhere
-	./start.sh -d
-stop:
-	./start.sh stop
-build:
-	docker/ros.sh colcon build --symlink-install
-test: build      ## unit tests, about a minute
-	docker/ros.sh python3 -m pytest -q -p no:cacheprovider src/yipeng_city/test src/yipeng_traffic/test src/yipeng_tuktuk/test src/yipeng_guide/test src/yipeng_drone/test src/yipeng_stations/test src/yipeng_bridge/test src/yipeng_nav/test
-robots: build    ## robots drive to 12 places through the traffic, many times faster than the clock
-	docker/ros.sh python3 /tools/robots.py --trips 12 --chain
-prove: build     ## the proof with ROS, N times in a row, without a window
-	./prove.sh $(N)
-record:          ## one minute of the running town as out/minute.mcap
-	./record.sh 60
-link:            ## the address of the viewer
-	@cat out/link.txt
-nav-image:       ## volume 2: the image with SLAM and Nav2 on top (about 5 GB)
-	docker image inspect yipeng-ros2 >/dev/null 2>&1 || docker build -t yipeng-ros2 docker
-	docker build -t yipeng-ros2-nav -f docker/Dockerfile.nav docker
-nav: build       ## volume 2: Nav2 drives, on a map the tuk-tuk drew itself; RIDES=thaphae,somphet+lanes; RIDES=none: it waits for your click
-	nav/live.sh nav rides:=$(RIDES) vehicles:=$(VEHICLES) $(MAP)
-slam: build      ## volume 2: watch it draw a map; the guide drives
-	nav/live.sh slam tour:=somphet,threekings vehicles:=$(VEHICLES) $(TAPE)
-nav-stop:
-	nav/live.sh stop
-nav-test: build  ## volume 2: three rides without a window, one after the other
-	nav/battery.sh oldtown 1 560 "test|thaphae,somphet+lanes,threekings+lanes|vehicles:=90 $(MAP)"
-keys:            ## drive by hand with the keyboard: i , j l k
-	docker exec -it yipeng-town bash -c 'source /opt/ros/lyrical/setup.bash; ros2 run teleop_twist_keyboard teleop_twist_keyboard --ros-args -p speed:=4.0 -p turn:=0.9'
-data:            ## town, streets and vehicles out of the web game and the Roblox version (YIPENG_WEB and YIPENG_ROBLOX say where they lie)
-	uv run --no-project --with shapely --with numpy --with mapbox-earcut --with pillow python -I tools/make_data.py
-	uv run --no-project --with numpy python -I tools/make_meshes.py
-	uv run --no-project --with numpy python -I tools/check_front.py
+# Proof book — build.  (from /oracle-write-proof-book)
+#
+# make images  captures/*.txt + diagrams/*.txt -> images/*.png   (/ascii-diagram --png)
+# make pdf     Thai word-break -> pandoc -> fixdash -> imgwidth -> typst -> book.pdf
+# make check   the gates: a clean compile is NOT enough
+# make verify  mechanical review in 0.1 s (REVIEW-auto.md) — run BEFORE any LLM reviewer
+# make sheet   contact sheet of pages A..A+15 (A=1 by default) -> build/sheet.png, then LOOK
+#
+# typst >= 0.15.1 REQUIRED (0.14.x mis-stacks Thai tone marks). Fonts are vendored in ./fonts
+# and passed with --font-path: pandoc emits no font directive, so typst would silently fall
+# back to a face with no Thai.
+
+CHAPTERS := $(sort $(wildcard [0-9][0-9]-*.md))
+BUILD := build
+PDF   := book.pdf
+RENDER := uv run --quiet --with pillow python $(HOME)/.claude/skills/ascii-diagram/render_png.py
+A ?= 1
+
+.PHONY: pdf images check sheet clean verify
+
+pdf: $(PDF)
+
+images:
+	python3 cards.py 42
+	@for d in diagrams/*.txt; do [ -f "$$d" ] && $(RENDER) $$d images/$$(basename $$d .txt).png; done; true
+
+$(BUILD):
+	mkdir -p $(BUILD)
+
+$(BUILD)/zwsp.md: $(CHAPTERS) thai-wordbreak.py | $(BUILD)
+	uvx --quiet --from pythainlp python3 thai-wordbreak.py $(CHAPTERS) > $@
+
+# pandoc writes image("images/x.png", alt: …) resolved relative to build/full.typ; with
+# --root . a leading "/" makes it root-relative, so the same .md still renders on GitHub.
+# fixdash: typst turns -- into an en dash in markup, so every CLI flag outside code broke.
+# imgwidth: size each image by its pixel width so terminal text prints at ONE size.
+$(BUILD)/body.typ: $(BUILD)/zwsp.md fixdash.py imgwidth.py
+	pandoc $< -o $@ -f markdown-smart -t typst-smart   # -smart: keep — as —; else pandoc writes --- and fixdash escapes it to literal ---
+	sed -i.bak -e 's/#horizontalrule/#line(length: 100%)/g' -e 's#image("images/#image("/images/#g' $@ && rm -f $@.bak
+	python3 fixdash.py $@
+	python3 -c "import re,sys;p=sys.argv[1];s=open(p).read();open(p,'w').write(re.sub(r'(?m)^(<[^>\\n]+>)\\n(?!\\n)',r'\\1\\n\\n',s))" $@   # label-gap: blank line after a heading label
+	uv run --quiet --with pillow python imgwidth.py $@
+
+$(PDF): book.typ $(BUILD)/body.typ
+	cat book.typ $(BUILD)/body.typ > $(BUILD)/full.typ
+	typst compile --font-path fonts --root . $(BUILD)/full.typ $@
+
+check: $(PDF)
+	@typst compile --font-path fonts --root . $(BUILD)/full.typ /dev/null 2>&1 \
+	  | grep -i "unknown font" && { echo "FAIL: font fallback"; exit 1; } || echo "ok: no font fallback"
+	@python3 -c "import re,sys; \
+d=open('$(BUILD)/zwsp.md',encoding='utf-8').read(); \
+n=0; f=False; \
+exec(\"for l in d.split(chr(10)):\\n if l.strip().startswith(chr(96)*3): f=not f; continue\\n n+=l.count(chr(0x200b)) if f else 0\"); \
+print('ok: no ZWSP in code' if n==0 else 'FAIL: %d ZWSP inside code blocks'%n); sys.exit(0 if n==0 else 1)"
+	@missing=0; for f in $(CHAPTERS); do test -s $$f || { echo "FAIL: $$f empty"; missing=1; }; done; \
+	  for p in $$(awk '/^[ \t]*```/{f=!f; next} !f && /^!\[/' $(CHAPTERS) | grep -oh '](images/[A-Za-z0-9_.-]*\.png' | cut -c3- | sort -u); do \
+	    test -f $$p || { echo "FAIL: referenced $$p not on disk"; missing=1; }; done; \
+	  test $$missing = 0 && echo "ok: $(words $(CHAPTERS)) chapters, every referenced image exists"
+	@n=$$(pdftotext $(PDF) - | grep -cE '[–—][a-z][a-z0-9-]*[a-z0-9]'); \
+	  test $$n = 0 && echo 'ok: no CLI flag printed as a dash' || { echo "FAIL: $$n flags mangled into dashes"; exit 1; }
+	@{ test -s images/cover-art.jpg || test -s images/cover-frames.jpg; } && echo "ok: cover image present (cover-art = AI-drawn, cover-frames = real reel frames)" || { echo "FAIL: images/cover-art.jpg missing"; echo "  zsh ~/.claude/skills/oracle-write-proof-book/scripts/make-cover-art.sh $(CURDIR) \"<one quiet object tied to the story>\""; exit 1; }
+	@grep -q -e 'ยกเว้นภาพปก' -e 'เฟรมจากรีลจริง' -e 'เฟรมจากคลิปสั้นจริง' book.typ && echo "ok: tagline discloses the generated cover art" || { echo "FAIL: book-tagline must say ยกเว้นภาพปกที่ AI วาด (cover art is generated, not a capture)"; exit 1; }
+	@pdfinfo $(PDF) | grep Pages
+	@python3 page_images.py $(PDF) --code-pages-ok $(if $(WARN),--warn,)   # every content page: 1-2 images, 3 if small; WARN=1 = report only
+
+verify:
+	@python3 verify.py   # 0.1 s, 0 tokens: code vs captures, every id/time/size vs captures, steps, images -> REVIEW-auto.md
+
+sheet: $(PDF)
+	@rm -f $(BUILD)/th-*.png
+	pdftoppm -r 28 -png -f $(A) -l $$(( $(A) + 15 )) $(PDF) $(BUILD)/th
+	uv run --quiet --with pillow python $(HOME)/.claude/skills/oracle-write-proof-book/scripts/contact_sheet.py $(BUILD) $(BUILD)/sheet.png
+	@echo "-> LOOK at $(BUILD)/sheet.png"
+
+clean:
+	rm -rf $(BUILD) $(PDF)

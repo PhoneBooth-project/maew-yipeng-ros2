@@ -1,0 +1,5 @@
+$ docker/ros.sh python3 /out/book/06-between-scans.py
+the usual speed of the first ride: 9.0 m/s
+as it comes  minimum_time_interval 0.5 s = 4.5 m of road; minimum_travel_distance 0.5 m
+ours         minimum_time_interval 0.1 s = 0.9 m of road; minimum_travel_distance 1.0 m
+(exit 0 · 2.0 s)

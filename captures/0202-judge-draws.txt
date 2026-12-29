@@ -1,0 +1,7 @@
+$ sed -n '55,59p' ws/src/yipeng_nav/yipeng_nav/judge.py | cut -c1-92
+    def draw(self):
+        for n, k in (('truth', 1), ('believed', 4), ('wheels', 7)):
+            m = Path(); m.header.frame_id = 'map'; m.header.stamp = self.get_clock().now().t
+            for r in self.rows[::max(1, len(self.rows) // 1500)]: q = PoseStamped(pose=pose(
+            self.lines[n].publish(m)
+(exit 0 · 0.8 s)

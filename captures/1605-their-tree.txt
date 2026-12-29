@@ -1,0 +1,9 @@
+$ T=/opt/ros/lyrical/share/nav2_bt_navigator/behavior_trees
+IMAGE=yipeng-ros2-nav docker/ros.sh sed -n '75,79p;87p' $T/navigate_on_route_graph_w_recovery.xml | cut -c1-96
+      <Sequence>
+        <Fallback>
+          <WouldAControllerRecoveryHelp error_code="{follow_path_error_code}"/>
+          <WouldAPlannerRecoveryHelp error_code="{compute_route_error_code}"/>
+        </Fallback>
+            <Wait wait_duration="5.0" error_code_id="{wait_error_code}" error_msg="{wait_error_m
+(exit 0 · 1.7 s)

@@ -1,0 +1,9 @@
+$ sed -n '20,26p' ws/src/yipeng_tuktuk/yipeng_tuktuk/wheels.py | cut -c1-92
+        x0, y0, a0 = self.true; self.true = (x, y, yaw); da = math.remainder(yaw - a0, 2 * m
+        dx, dy = (x - AXLE * math.cos(yaw)) - (x0 - AXLE * math.cos(a0)), (y - AXLE * math.s
+        ds = dx * math.cos(a0 + da / 2) + dy * math.sin(a0 + da / 2)
+        if ds == 0. and da == 0.: return self.x, self.y, self.yaw
+        root = math.sqrt(abs(ds)); self.way += abs(ds)
+        ds = ds * (1 + self.size) + self.rng.normal(0, self.slip) * root; da = da + ds * mat
+        ds /= 1 + self.book_size; da -= ds * math.tan(self.book_fork) / BASE
+(exit 0 · 1.1 s)

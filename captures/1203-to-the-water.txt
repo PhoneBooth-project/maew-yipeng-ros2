@@ -1,0 +1,4 @@
+$ docker/ros.sh python3 /out/book/12-to-the-water.py
+n2 (mask after the inflation): body 0.13 m from the water at x 787, y 113
+n4 (mask before the inflation): body 1.15 m from the water at x 789, y 166
+(exit 0 · 1.7 s)

@@ -1,0 +1,9 @@
+$ sed -n '12p;74,79p' ws/src/yipeng_tuktuk/yipeng_tuktuk/body.py | cut -c1-100
+SCAN_N, SCAN_WIDE, SCAN_FAR, SCAN_X, SCAN_Z = 361, math.radians(270), 30., 1.62, .55   # the scanner
+    def scan(self):
+        """Metres along each of the beams, inf where nothing is; about 1 cm of noise."""
+        x, y = self.x + SCAN_X * math.cos(self.yaw), self.y + SCAN_X * math.sin(self.yaw)
+        r = scan(into(self._solid(), x, y, self.yaw), self.angles, SCAN_FAR)
+        return np.where(np.isfinite(r), np.maximum(.05, r + self.rng.normal(0, .01, SCAN_N)), r)
+
+(exit 0 · 0.7 s)

@@ -1,0 +1,5 @@
+$ docker/ros.sh python3 /out/book/06-loop-search.py
+run              more than 3 m off   more than 25 m off
+loop-default           after 237 m          after 735 m
+loop-ours              after 360 m         after 1362 m
+(exit 0 · 1.9 s)

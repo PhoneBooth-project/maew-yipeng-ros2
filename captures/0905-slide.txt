@@ -1,0 +1,9 @@
+$ docker/ros.sh python3 /out/book/09-slide.py
+score of a wrong guess (1.00 = every beam ends on a wall)
+  driven  right  1 m ahead  1 m to the side
+    40 m   1.00       0.26             0.73
+   100 m   1.00       0.48             0.02
+   200 m   1.00       0.69             0.30
+   300 m   1.00       0.82             0.22
+   400 m   1.00       0.85             0.16
+(exit 0 · 4.5 s)

@@ -1,0 +1,6 @@
+$ sed -n '8,9p' ws/src/yipeng_tuktuk/yipeng_tuktuk/tuktuk_node.py | fold -s -w 92
+knows:=false takes the true place away from it: /odom is what crooked wheels believe
+(wheels.py), nobody here says map -> odom any more, and /initialpose belongs to
+whoever finds out (SLAM, AMCL). /tuktuk/vehicle and /tuktuk/fix stay true: the traffic must
+see the real tuk-tuk, and a judge needs something to measure against."""
+(exit 0 · 0.8 s)

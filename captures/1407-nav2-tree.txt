@@ -1,0 +1,8 @@
+$ docker/ros.sh sed -n '37,42p' /opt/ros/lyrical/share/nav2_bt_navigator/behavior_trees/navigate_on_route_graph_w_recovery.xml | cut -c19-112
+  <Inverter>
+    <ArePosesNear ref_pose="{current_pose}" target_pose="{route_start_pose}" tolerance="0.3"/>
+  </Inverter>
+  <ComputePathToPose goal="{route_start_pose}" path="{first_mile_path}" planner_id="{selected_
+  <ConcatenatePaths input_path1="{first_mile_path}" input_path2="{route_path}" output_path="{r
+</ReactiveSequence>
+(exit 0 · 1.6 s)

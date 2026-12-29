@@ -1,0 +1,5 @@
+$ docker/ros.sh python3 /nav/calibrate.py /nav/results/first.csv 100 | fold -s -w 96
+97.4 m by tape, 98.3 m by the wheels: they count +0.99%. The wheels also claim a turn of +5.0
+degrees that never was: the fork stands +0.105 degrees off.
+book_size:=0.0099 book_fork:=0.1054
+(exit 0 · 1.5 s)

@@ -1,0 +1,6 @@
+$ sed -n '1,4p' nav/keepout.py | cut -c1-98
+"""python3 /nav/keepout.py <map.yaml> <out name> [margin] [another water.json]   a mask of the siz
+The water comes from the open map data of the town, as somebody would draw it in who has looked at
+Everywhere else the mask says "unknown" (grey, 205), never "free": the KeepoutFilter of Nav2 write
+turned 90 % of the town from unknown into free."""
+(exit 0 · 0.7 s)

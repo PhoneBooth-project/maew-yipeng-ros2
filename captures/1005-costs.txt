@@ -1,0 +1,15 @@
+$ docker/ros.sh python3 /out/book/10-costs.py
+cost of a cell by its distance from a wall (254 wall, 253 the body would touch it)
+ metres   global   local
+    0.0      254     254
+    0.5      253     253
+    0.8      253     253
+    1.0      186     168
+    1.5       88      62
+    2.0       41      22
+    2.5       19       0
+    3.0        9       0
+    3.5        0       0
+global: inflation_radius 3.0, cost_scaling_factor 1.5
+local: inflation_radius 2.0, cost_scaling_factor 2.0
+(exit 0 · 1.5 s)

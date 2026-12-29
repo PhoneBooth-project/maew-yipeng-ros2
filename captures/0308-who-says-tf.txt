@@ -1,0 +1,14 @@
+$ TOWN=yipeng2-live docker/in.sh ros2 topic info -v /tf --no-daemon --spin-time 5 | sed '/Subscription/q' | grep -E 'count|Node name'
+Publisher count: 5
+Node name: traffic
+Node namespace: /
+Node name: tuktuk
+Node namespace: /
+Node name: drone
+Node namespace: /
+Node name: robot_state_publisher
+Node namespace: /
+Node name: amcl
+Node namespace: /
+Subscription count: 9
+(exit 0 · 8.2 s)

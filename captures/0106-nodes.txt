@@ -1,0 +1,25 @@
+$ TOWN=yipeng2-live docker/in.sh ros2 node list --no-daemon --spin-time 5 | grep -v transform
+/amcl
+/behavior_server
+/bt_navigator
+/bt_navigator_navigate_to_pose_rclcpp_node
+/city
+/controller_server
+/drone
+/foxglove_bridge
+/global_costmap/global_costmap
+/guide
+/judge
+/keepout_info_server
+/keepout_mask_server
+/lidar
+/lifecycle_manager
+/local_costmap/local_costmap
+/map_server
+/planner_server
+/robot_state_publisher
+/route_server
+/stations
+/traffic
+/tuktuk
+(exit 0 · 8.3 s)

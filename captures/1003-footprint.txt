@@ -1,0 +1,11 @@
+$ docker/ros.sh python3 /out/book/10-footprint.py
+body 3.3 x 1.5 m, rear axle 0.88 m behind the middle
+footprint seen from the rear axle (x ahead, y left):
+  [ 2.53,  0.75]
+  [ 2.53, -0.75]
+  [-0.77, -0.75]
+  [-0.77,  0.75]
+nearest edge from the axle, with padding: 0.80 m  (inscribed radius)
+farthest corner from the axle:            2.70 m
+tightest turn: 2.08 / tan(0.7) = 2.47 m, the planner is told 3.2 m
+(exit 0 · 1.5 s)

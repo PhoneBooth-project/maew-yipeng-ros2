@@ -1,0 +1,11 @@
+$ sed -n '2,10p' ws/src/yipeng_nav/config/slam.yaml
+slam_toolbox:
+  ros__parameters:
+    mode: mapping
+    odom_frame: odom
+    map_frame: map
+    base_frame: base_link
+    scan_topic: /scan
+    map_name: /slam/map              # /map is the true town of yipeng_city
+    use_map_saver: true
+(exit 0 · 1.0 s)

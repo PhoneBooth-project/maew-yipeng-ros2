@@ -1,0 +1,5 @@
+$ python3 nav/table.py rides n1 n2 | head -3
+run       ride              arrived       m    s   off m  turned  touched  room m  recoveries
+n1        thaphae           NO           53   49     4.0      23        0    0.52          18
+n2        thaphae           yes          47   17     0.4      20        0    0.72           0
+(exit 0 · 0.7 s)

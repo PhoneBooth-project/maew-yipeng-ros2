@@ -1,0 +1,6 @@
+$ sed -n '1,2p' ws/src/yipeng_nav/trees/old_plan.xml | fold -s -w 96
+<!-- Kept because it teaches something: this tree holds on to a plan as long as nothing stands
+on it. Standing at the goal with the nose turned the wrong way,
+     the plan is still free and already used up: "Resulting plan has 0 poses in it", for ever.
+tuktuk.xml plans again instead. -->
+(exit 0 · 0.8 s)

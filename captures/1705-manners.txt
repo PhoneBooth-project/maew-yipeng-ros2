@@ -1,0 +1,9 @@
+$ R=/nav/results
+docker/ros.sh python3 /nav/manners.py $R/exam21.csv $R/exam22.csv | sed 's/[:;] /\n    /g'
+/nav/results/exam21.csv
+    with the traffic 1596 m, against it 0 m, beside the lanes 179 m
+    closest to the water 10.64 m, to a wall 0.55 m
+/nav/results/exam22.csv
+    with the traffic 1589 m, against it 0 m, beside the lanes 186 m
+    closest to the water 10.62 m, to a wall 0.54 m
+(exit 0 · 8.3 s)

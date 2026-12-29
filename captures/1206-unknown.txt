@@ -1,0 +1,6 @@
+$ docker/ros.sh python3 /out/book/12-unknown.py
+the map alone                 91% of 11,917,880 cells stay unknown
+grey mask (keepout.py now)    89% of 11,917,880 cells stay unknown
+white mask (the first one)     0% of 11,917,880 cells stay unknown
+water in the mask: 6,298 m2
+(exit 0 · 4.3 s)

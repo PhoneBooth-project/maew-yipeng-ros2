@@ -1,0 +1,6 @@
+$ sed -n '7,10p' nav/calibrate.py | cut -c1-92
+way = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(a[:, 1:3], axis=0).T))]); a = a[way <
+says = np.hypot(*np.diff(a[:, 7:9], axis=0).T).sum(); size = says / real - 1
+turn = np.unwrap(a[:, 9] - a[:, 3]); turn = turn[-1] - turn[0]; fork = math.degrees(math.ata
+print(f'{real:.1f} m by tape, {says:.1f} m by the wheels: they count {size:+.2%}. The wheels
+(exit 0 · 0.7 s)

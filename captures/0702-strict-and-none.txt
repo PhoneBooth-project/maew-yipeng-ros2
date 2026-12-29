@@ -1,0 +1,16 @@
+$ cd ws/src/yipeng_nav/config; diff slam.yaml slam_strict.yaml; diff slam.yaml slam_noloop.yaml
+30c30
+<     loop_match_minimum_chain_size: 10
+---
+>     loop_match_minimum_chain_size: 25
+32,33c32,33
+<     loop_match_minimum_response_coarse: 0.35
+<     loop_match_minimum_response_fine: 0.45
+---
+>     loop_match_minimum_response_coarse: 0.5
+>     loop_match_minimum_response_fine: 0.65
+28c28
+<     do_loop_closing: true
+---
+>     do_loop_closing: false
+(exit 0 · 0.8 s)

@@ -1,0 +1,3 @@
+$ docker/in.sh ros2 param get /local_costmap/local_costmap obstacle_layer.observation_sources
+String value is: scan roof
+(exit 0 · 4.2 s)

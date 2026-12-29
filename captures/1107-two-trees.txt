@@ -1,0 +1,14 @@
+$ docker/ros.sh python3 /out/book/11-two-trees.py
+== old_plan.xml: how it gets a plan
+  RecoveryNode ComputePathToPose
+    Fallback
+      ReactiveSequence TheOldPlanIsGood
+        Inverter
+          GlobalUpdatedGoal
+        TruncatePathLocal
+        ValidatePath
+      ComputePathToPose
+== tuktuk.xml: how it gets a plan
+  RecoveryNode ComputePathToPose
+    ComputePathToPose
+(exit 0 · 1.5 s)

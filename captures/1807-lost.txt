@@ -1,0 +1,7 @@
+$ python3 nav/table.py maps first loop-traffic town-ours cal-empty
+map              metres     rms   worst     end   wheels alone, end
+first               449     2.7     5.2     5.2                81.0
+loop-traffic       2505    27.4    87.5    87.2               641.4
+town-ours          2471    21.8    46.8     7.9               620.9
+cal-empty          2509     5.0     7.2     2.0                17.2
+(exit 0 · 0.7 s)

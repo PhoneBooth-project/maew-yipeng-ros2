@@ -1,0 +1,6 @@
+$ python3 -c "
+import json
+q = json.load(open(\"nav/results/runs.json\"))[\"rides\"][\"n1\"][0]
+print(q[\"says\"], \"| recoveries\", q[\"recoveries\"], \"| backwards\", round(q[\"backwards\"], 1), \"m\")"
+Resulting plan has 0 poses in it. | recoveries 18 | backwards 5.3 m
+(exit 0 · 0.7 s)
