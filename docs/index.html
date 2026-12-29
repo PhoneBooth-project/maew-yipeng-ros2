@@ -21,7 +21,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 code,pre{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
 .wrap{width:min(1180px,100%);margin:auto;padding:0 clamp(16px,4vw,40px)}
 header{display:flex;gap:16px;align-items:center;justify-content:space-between;padding-block:18px}
-header b{font-family:"Chakra Petch";font-weight:600}
+.by{display:flex;gap:14px;align-items:center}.by a{display:block}.by img{display:block;width:72px;height:72px;object-fit:contain}.by a+a img{background:#fff;border-radius:50%;padding:6px}
 header nav{display:flex;gap:20px;font-weight:500}
 .hero{padding-block:clamp(20px,5vw,56px) 24px}
 .hero p{font-size:1.18rem}
@@ -33,6 +33,7 @@ section.grey{padding-block:clamp(44px,7vw,88px)}
 #view{display:block;width:100%;height:auto;aspect-ratio:16/10;background:var(--unknown)}
 .bar{display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center;padding:14px 18px;border-top:2px solid var(--wall)}
 button{font:600 1rem/1.4 "Chakra Petch","IBM Plex Sans Thai",sans-serif;color:var(--wall);background:var(--seen);border:2px solid var(--wall);padding:9px 16px;cursor:pointer;min-height:44px}
+.btn{display:inline-block;font:600 1rem/1.4 "Chakra Petch","IBM Plex Sans Thai",sans-serif;background:var(--wall);color:var(--seen);padding:12px 20px;text-decoration:none}
 button[aria-pressed=true],button.go{background:var(--wall);color:var(--seen)}
 input[type=range]{width:100%;height:32px;accent-color:var(--wall)}
 .read{display:grid;grid-template-columns:repeat(3,1fr);border-top:2px solid var(--wall)}
@@ -49,16 +50,16 @@ figcaption{padding-top:12px}figcaption b{display:block;font-family:"Chakra Petch
 .scroll{overflow-x:auto}
 table{border-collapse:collapse;width:100%;min-width:640px}th,td{text-align:left;vertical-align:top;padding:13px 18px 13px 0;border-bottom:1px solid var(--line)}th{font-weight:600}
 pre{background:var(--wall);color:#f1f3f1;padding:20px 22px;overflow-x:auto;margin:0 0 14px;line-height:1.8}
-.partners{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.partners{list-style:none;margin:28px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:24px 64px}
 .partners a{display:flex;flex-direction:column;gap:12px;text-decoration:none;font-weight:500}.partners a:hover span{text-decoration:underline}
 .partners img{width:112px;height:112px;object-fit:contain;background:#fff}
 footer{padding-block:40px;font-size:.94rem;color:#3d4549}
-@media(max-width:760px){header nav{gap:14px;font-size:.95rem}.films{grid-template-columns:1fr}.films video{aspect-ratio:4/3}.partners{grid-template-columns:1fr 1fr}#view{aspect-ratio:1/1.05}.read div{padding:12px 10px}.bar{gap:10px;padding:12px}.read .num{font-size:1.12rem}.key{font-size:.92rem}.key::before{width:14px;margin-right:6px}}
+@media(max-width:760px){header nav{gap:14px;font-size:.95rem}.films{grid-template-columns:1fr}.films video{aspect-ratio:4/3}.by img{width:54px;height:54px}#view{aspect-ratio:1/1.05}.read div{padding:12px 10px}.bar{gap:10px;padding:12px}.read .num{font-size:1.12rem}.key{font-size:.92rem}.key::before{width:14px;margin-right:6px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<header class="wrap"><b>เชียงใหม่ใน ROS 2</b><nav><a href="#run">ลองเอง</a><a href="https://github.com/PhoneBooth-project/maew-yipeng-ros2/wiki">Wiki</a><a href="https://github.com/PhoneBooth-project/maew-yipeng-ros2">GitHub</a></nav></header>
+<header class="wrap"><div class="by"><a href="https://phonebooth-project.github.io/roads-to-phonebooth/"><img src="partners/phone-booth.png" alt="Phone Booth"></a><a href="https://catlab.space/"><img src="partners/cat-lab.png" alt="Cat Lab"></a></div><nav><a href="#run">ลองเอง</a><a href="https://github.com/PhoneBooth-project/maew-yipeng-ros2/wiki">Wiki</a><a href="https://github.com/PhoneBooth-project/maew-yipeng-ros2">GitHub</a><a href="https://www.facebook.com/yaisaisamorn">เพจ</a></nav></header>
 <main>
 <div class="wrap hero">
   <h1>ไม่มีใครบอกตุ๊กตุ๊กคันนี้<br>ว่ามันอยู่ตรงไหน</h1>
@@ -108,12 +109,12 @@ make nav-stop</code></pre>
   <button id="copy">คัดลอกคำสั่ง</button>
 </div></section>
 <section class="seen"><div class="wrap">
-  <h2>ร่วมทำกับ</h2>
+  <h2>ตามเรื่องต่อที่เพจ</h2>
+  <p>ยายสายเล่าเบื้องหลังเมืองนี้ ทั้งตอนที่ได้และตอนที่พัง</p>
+  <p><a class="btn" href="https://www.facebook.com/yaisaisamorn">ยายสายสมร บน Facebook</a></p>
   <ul class="partners">
     <li><a href="https://github.com/ARRA-01"><img src="partners/ar-ra-01.png" alt=""><span>AR-RA 01</span></a></li>
     <li><a href="https://laris.co/"><img src="partners/laris-labs.png" alt=""><span>Laris Labs</span></a></li>
-    <li><a href="https://catlab.space/"><img src="partners/cat-lab.png" alt=""><span>Cat Lab</span></a></li>
-    <li><a href="https://phonebooth-project.github.io/roads-to-phonebooth/"><img src="partners/phone-booth.png" alt=""><span>Phone Booth</span></a></li>
   </ul>
 </div></section>
 </main>
