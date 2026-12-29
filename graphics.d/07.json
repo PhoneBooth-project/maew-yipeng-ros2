@@ -1,5 +1,0 @@
-[
- {"id": "G07a-loop-closure", "kind": "flow", "title": "ปิดวง: จำได้ว่าเคยมาที่นี่", "steps": [{"t": "กลับมาที่เดิม", "s": "ค้นในรัศมี 25 m"}, {"t": "เทียบ scan", "s": "คล้ายพอไหม"}, {"t": "ดัดทั้งเส้นทาง", "s": "ให้สองรอบทับกัน"}], "src": "capture 0701"},
- {"id": "G07b-four-runs", "kind": "proof", "title": "สี่รอบ รถ 90 คัน คลาดตอนจบ", "metrics": [{"v": "7.9 m", "k": "town-ours"}, {"v": "67.7 m", "k": "town-noloop"}, {"v": "84.8 m", "k": "town-strict"}, {"v": "87.2 m", "k": "loop-traffic"}], "note": "ขับราว 2.5 km รอบเดียวต่อชื่อ", "src": "capture 0703"},
- {"id": "G07c-same-place", "kind": "compare", "title": "ที่เดียวกัน ผ่านสองครั้ง วาดห่างกันเท่าไร", "left": {"h": "ปิดวงได้", "items": ["town-ours", "ห่าง 0.4 m"]}, "right": {"h": "ไม่ปิด", "items": ["town-strict 37.1 m", "loop-traffic 36.2 m", "town-noloop 26.9 m"]}, "note": "จุดจริงแถว (450, 273) ที่ราว 984 m กับ 2,065 m", "src": "capture 0706"}
-]

@@ -1,9 +1,0 @@
-$ docker/ros.sh python3 /out/book/14-graph.py
-© OpenStreetMap contributors (ODbL)
-297 nodes, 396 edges
-properties {'id': 0, 'frame': 'map'}
-geometry   {'type': 'Point', 'coordinates': [444.72, 273.39]}
-properties {'id': 297, 'startid': 0, 'endid': 1, 'overridable': True}
-geometry   {'type': 'MultiLineString', 'coordinates': [[[444.72, 273.39], [431.8, 274.21]]]}
-edges that may also be driven the other way: 0
-(exit 0 · 1.5 s)

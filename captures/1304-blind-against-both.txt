@@ -1,9 +1,0 @@
-$ diff ws/src/yipeng_nav/config/nav_blind.yaml ws/src/yipeng_nav/config/nav.yaml | grep -E 'sources|roof' | cut -c1-92
-< # nav.yaml as it was before the LiDAR on the roof became the eye at the back: the scanner
-<         observation_sources: scan
->         observation_sources: scan roof
->         roof: {topic: /lidar/points, data_type: PointCloud2, marking: true, clearing: true
-<         observation_sources: scan
->         observation_sources: scan roof
->         roof: {topic: /lidar/points, data_type: PointCloud2, marking: true, clearing: true
-(exit 0 · 0.7 s)

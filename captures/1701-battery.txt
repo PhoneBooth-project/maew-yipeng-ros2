@@ -1,5 +1,0 @@
-$ sed -n '2,4p' nav/battery.sh | cut -c1-96
-# nav/battery.sh <map folder> <runs at the same time> <seconds each> <name|rides|launch argument
-cd "$(dirname "$0")/.." || exit 1; map=$1; at=$2; secs=$3; shift 3
-printf '%s\n' "$@" | xargs -P "$at" -I{} bash -c 'IFS="|" read -r n r a <<< "{}"; nav/ride.sh "$
-(exit 0 · 0.8 s)

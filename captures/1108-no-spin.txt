@@ -1,7 +1,0 @@
-$ grep -o 'behavior_plugins: .*' ws/src/yipeng_nav/config/nav.yaml
-grep -c '<Spin' ws/src/yipeng_nav/trees/*.xml || true
-behavior_plugins: [backup, wait]         # no spin: three wheels cannot
-ws/src/yipeng_nav/trees/lanes.xml:0
-ws/src/yipeng_nav/trees/old_plan.xml:0
-ws/src/yipeng_nav/trees/tuktuk.xml:0
-(exit 0 · 0.7 s)

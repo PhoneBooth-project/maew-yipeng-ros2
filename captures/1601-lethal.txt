@@ -1,4 +1,0 @@
-$ grep -m1 -o 'GridBased[^}]*lethal cost..' nav/results/runs.json | tr -d '\\' | fold -s -w 96
-GridBasedplugin failed to plan from (786.47, 349.37) [q: 0.00, 0.00, 0.70, 0.72] (yaw: 1.54) to
-(787.19, 357.58) [q: 0.00, 0.00, 0.71, 0.71] (yaw: 1.57): "Goal was in lethal cost"
-(exit 0 · 0.7 s)

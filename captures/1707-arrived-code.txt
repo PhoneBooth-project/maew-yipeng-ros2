@@ -1,5 +1,0 @@
-$ cd ws/src/yipeng_nav; grep -o 'arrived=bool([^)]*)\|off = math[^;]*\|int(not all.*))' */ride.py
-off = math.hypot(self.me[0] - x, self.me[1] - y)
-arrived=bool(r and r.status == GoalStatus.STATUS_SUCCEEDED)
-int(not all(o['arrived'] and not o['contacts'] for o in out))
-(exit 0 · 0.7 s)

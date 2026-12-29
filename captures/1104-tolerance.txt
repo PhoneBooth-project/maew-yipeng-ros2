@@ -1,4 +1,0 @@
-$ grep -o '[a-z]*_goal_tolerance: [0-9.]*' ws/src/yipeng_nav/config/nav.yaml
-xy_goal_tolerance: 0.8
-yaw_goal_tolerance: 0.35
-(exit 0 · 0.7 s)

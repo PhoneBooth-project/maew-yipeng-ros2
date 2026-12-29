@@ -1,7 +1,0 @@
-$ grep -A4 'def wish' ws/src/yipeng_tuktuk/yipeng_tuktuk/tuktuk_node.py | cut -c1-92
-    def wish(self, now):
-        for t, v, w in (self.hand, self.guide):
-            if now - t < HOLD: return (v, w) if v or not w else (self.creep, math.copysign(m
-            if now - t < RELEASE: return 0., 0.
-        return 0., 0.
-(exit 0 · 0.7 s)

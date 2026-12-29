@@ -1,5 +1,0 @@
-$ grep -n -E '<BackUp|local_costmap_topic|behavior_plugins' ws/src/yipeng_nav/trees/tuktuk.xml ws/src/yipeng_nav/config/nav.yaml | sed 's#ws/src/yipeng_nav/##' | cut -c1-92
-trees/tuktuk.xml:21:          <BackUp backup_dist="2.0" backup_speed="0.6"/>
-config/nav.yaml:162:    local_costmap_topic: local_costmap/costmap_raw
-config/nav.yaml:166:    behavior_plugins: [backup, wait]         # no spin: three wheels can
-(exit 0 · 0.8 s)

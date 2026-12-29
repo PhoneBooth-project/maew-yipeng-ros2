@@ -1,4 +1,0 @@
-$ make nav
-nav/live.sh nav rides:=thaphae,somphet+lanes vehicles:=90 map:=/nav/maps/oldtown/map.yaml keepou
-https://<host>.<tailnet>.ts.net:8798/?ds=...
-(exit 0 · 10.2 s)

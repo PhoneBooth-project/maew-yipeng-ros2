@@ -1,4 +1,0 @@
-$ sed -n '/^# What the viewer may/,/^MAY/p' ws/src/yipeng_bringup/launch/town.launch.py | cut -c1-92
-# What the viewer may do: read everything, and write only what one can click there.
-MAY = ['^/cmd_vel$', '^/drone/go$', '^/guide/go$', '^/goal_pose$', '^/initialpose$', '^/clic
-(exit 0 · 0.7 s)

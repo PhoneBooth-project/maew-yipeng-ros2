@@ -1,4 +1,0 @@
-$ docker/ros.sh python3 /out/book/01-map-size.py
-the picture of the map: 4264 x 2795 cells of 0.2 m
-on the ground: 853 m x 559 m
-(exit 0 · 1.8 s)

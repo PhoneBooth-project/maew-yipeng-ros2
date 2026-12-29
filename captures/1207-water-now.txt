@@ -1,8 +1,0 @@
-$ TOWN=yipeng2-live docker/in.sh python3 /out/book/12-water-now.py
-water on the mask: 6,298 m2; the whole grid: 476,715 m2
-  water cells 254 forbidden (lethal)     6,298 m2
-  water cells 255 unknown                    0 m2
-  water cells 0..253 it may look at          0 m2
-unknown share of the whole costmap: 87%
-dry ground with a margin cost: 24,986 m2
-(exit 0 · 3.3 s)

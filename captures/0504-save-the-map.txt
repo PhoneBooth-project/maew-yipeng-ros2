@@ -1,6 +1,0 @@
-$ (grep -o 'ros2 run nav2_map_server[^;]*' nav/slam.sh; grep -o 'ros2 service call[^"]*' nav/slam.sh) | fold -s -w 96
-ros2 run nav2_map_server map_saver_cli -t /slam/map -f /out/nav/$name/map --ros-args -p
-save_map_timeout:=20.0
-ros2 service call /slam_toolbox/serialize_map slam_toolbox/srv/SerializePoseGraph '{filename:
-/out/nav/$name/graph}'
-(exit 0 · 0.9 s)

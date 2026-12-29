@@ -1,5 +1,0 @@
-$ sed -n '4,7p' nav/survey.sh | cut -c1-92
-timeout -s INT "$secs" "$here/docker/ros.sh" ros2 launch yipeng_nav nav.launch.py view:=fals
-"$here/docker/ros.sh" python3 /nav/tidy.py /out/nav/$map /out/nav/$name/nav-judge.csv
-"$here/docker/ros.sh" python3 /nav/bend.py /out/nav/$name/nav-judge.csv /out/nav/$map /out/n
-(exit 0 · 0.7 s)

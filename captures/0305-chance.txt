@@ -1,9 +1,0 @@
-$ docker/ros.sh python3 /out/book/03-chance.py
-seed   faults and chance   chance alone   (449 m, straight)
-   1           77.6 m            8.3 m
-   2           91.5 m            5.9 m
-   3           82.9 m            3.1 m
-   4           83.5 m            2.3 m
-   5           99.9 m           14.2 m
-   6           91.9 m            6.1 m
-(exit 0 · 2.3 s)

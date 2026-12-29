@@ -1,6 +1,0 @@
-$ docker/ros.sh python3 /out/book/04-three-numbers.py
-run            samples    rms  median    p95  worst    end
-first              175    2.7     0.6    5.2    5.2    5.2
-loop-ours          839   13.5     6.9   28.9   31.7    5.5
-loop-traffic       841   27.5    11.6   76.3   87.4   87.2
-(exit 0 · 2.1 s)

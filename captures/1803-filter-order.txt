@@ -1,4 +1,0 @@
-$ grep -ho 'plugins: \[static_layer[^]]*\]' ws/src/yipeng_nav/config/nav{_edge,}.yaml
-plugins: [static_layer, obstacle_layer, inflation_layer]
-plugins: [static_layer, obstacle_layer, keepout_filter, inflation_layer]
-(exit 0 · 0.7 s)

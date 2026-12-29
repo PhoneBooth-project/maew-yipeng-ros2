@@ -1,4 +1,0 @@
-$ grep -A1 '^nav-test:' Makefile | cut -c1-96
-nav-test: build  ## volume 2: three rides without a window, one after the other
-	nav/battery.sh oldtown 1 560 "test|thaphae,somphet+lanes,threekings+lanes|vehicles:=90 $(MAP)"
-(exit 0 · 0.7 s)

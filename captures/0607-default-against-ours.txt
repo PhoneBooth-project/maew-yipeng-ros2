@@ -1,5 +1,0 @@
-$ python3 nav/table.py maps loop-default loop-ours
-map              metres     rms   worst     end   wheels alone, end
-loop-ours          2500    13.5    31.7     5.5               637.7
-loop-default       2517    39.6    94.1    11.8               651.7
-(exit 0 · 0.9 s)

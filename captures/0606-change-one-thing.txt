@@ -1,6 +1,0 @@
-$ sed 's/resolution: 0.2 /resolution: 0.1 /' ws/src/yipeng_nav/config/slam.yaml > out/one.yaml; diff ws/src/yipeng_nav/config/slam.yaml out/one.yaml | cut -c1-92
-11c11
-<     resolution: 0.2                  # the wings of Tha Phae Gate stand 4.2 m apart, a tuk
----
->     resolution: 0.1                  # the wings of Tha Phae Gate stand 4.2 m apart, a tuk
-(exit 0 · 0.9 s)

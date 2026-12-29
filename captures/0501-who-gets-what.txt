@@ -1,5 +1,0 @@
-$ sed -n '23,25p' ws/src/yipeng_nav/launch/slam.launch.py | cut -c1-92
-        IncludeLaunchDescription(PathJoinSubstitution([FindPackageShare('slam_toolbox'), 'la
-                                 launch_arguments=dict(slam_params_file=v['config'], use_sim
-        Node(package='yipeng_nav', executable='judge', output='screen', parameters=[dict(out
-(exit 0 · 0.9 s)

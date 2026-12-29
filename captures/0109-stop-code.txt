@@ -1,3 +1,0 @@
-$ grep -n 'docker stop' nav/live.sh | cut -c1-92
-4:docker stop -t 5 yipeng2-live yipeng2-view >/dev/null 2>&1; [ "$what" = stop ] && exit; sl
-(exit 0 · 0.8 s)

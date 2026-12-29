@@ -1,3 +1,0 @@
-$ python3 -c 'import math; print(500*math.sin(math.radians(10)), "m off")'
-86.82408883346517 m off
-(exit 0 · 0.8 s)

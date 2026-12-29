@@ -1,7 +1,0 @@
-$ docker/ros.sh python3 /out/book/07-twice.py
-one true place passed twice: how far apart does each map draw it?
-town-ours     at  984 m and 2065 m, near (449, 273): drawn   0.4 m apart
-town-strict   at  984 m and 2067 m, near (450, 273): drawn  37.1 m apart
-town-noloop   at  984 m and 2067 m, near (450, 273): drawn  26.9 m apart
-loop-traffic  at  984 m and 2067 m, near (450, 273): drawn  36.2 m apart
-(exit 0 · 2.2 s)

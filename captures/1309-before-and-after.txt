@@ -1,9 +1,0 @@
-$ python3 nav/table.py rides far2 far4
-run       ride              arrived       m    s   off m  turned  touched  room m  recoveries
-far2      thaphae           yes          47   18     0.5      19        0    0.72           0
-far2      somphet           yes         412  107     1.5       4        0    1.79           0
-far2      threekings        NO          101  169   567.6      56        1    0.00          18
-far4      thaphae           yes          47   19     0.6      19        0    0.67           0
-far4      somphet           yes         411  105     1.5       5        0    0.76           0
-far4      threekings        NO          101  105   573.1      38        0    0.21          18
-(exit 0 · 0.8 s)

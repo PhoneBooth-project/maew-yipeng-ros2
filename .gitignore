@@ -1,4 +1,6 @@
-build/
-*.before-inline
-.DS_Store
-REVIEW-*.md
+ws/build/
+ws/install/
+ws/log/
+__pycache__/
+.pytest_cache/
+out/

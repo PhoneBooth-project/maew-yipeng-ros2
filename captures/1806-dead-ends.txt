@@ -1,5 +1,0 @@
-$ docker/ros.sh python3 /out/book/18-dead-ends.py
-a box cut out of the town:  490 nodes, 622 edges
-after alive():              198 nodes, 244 edges
-nodes with no way out of them at all: 10
-(exit 0 · 7.0 s)

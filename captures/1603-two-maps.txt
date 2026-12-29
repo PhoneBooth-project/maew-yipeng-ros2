@@ -1,5 +1,0 @@
-$ python3 nav/table.py maps cal-empty cal-cars
-map              metres     rms   worst     end   wheels alone, end
-cal-empty          2509     5.0     7.2     2.0                17.2
-cal-cars           2506     4.1     6.8     4.5                26.3
-(exit 0 · 0.7 s)

@@ -1,4 +1,0 @@
-$ docker/ros.sh python3 /out/book/09-how-sure.py
-variance of x 0.008 m2, of y 0.629 m2
-AMCL doubts its place by 0.09 m east-west, 0.79 m north-south
-(exit 0 · 5.5 s)

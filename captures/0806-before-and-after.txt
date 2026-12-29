@@ -1,7 +1,0 @@
-$ python3 nav/table.py maps loop-ours cal-empty cal-cars cal-cars-strict
-map              metres     rms   worst     end   wheels alone, end
-loop-ours          2500    13.5    31.7     5.5               637.7
-cal-empty          2509     5.0     7.2     2.0                17.2
-cal-cars           2506     4.1     6.8     4.5                26.3
-cal-cars-strict    2509     5.5     8.9     1.3                21.9
-(exit 0 · 0.7 s)

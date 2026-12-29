@@ -1,5 +1,0 @@
-$ grep -o '<Wait[^>]*>\|<BackUp[^>]*>' ws/src/yipeng_nav/trees/lanes.xml
-<Wait wait_duration="3.0"/>
-<Wait wait_duration="3.0"/>
-<BackUp backup_dist="2.0" backup_speed="0.6"/>
-(exit 0 · 0.7 s)

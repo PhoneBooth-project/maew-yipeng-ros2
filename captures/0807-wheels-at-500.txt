@@ -1,8 +1,0 @@
-$ docker/ros.sh python3 /out/book/08-wheels-at-500.py
-wheels alone, metres off after so many metres driven
-run            500 m   1000 m   2500 m
-loop-ours       91.0    150.1    637.7
-cal-empty        9.1     19.0     17.2
-cal-cars         9.2     18.9     26.3
-cal-cars-strict     9.1     19.0     21.9
-(exit 0 · 1.5 s)

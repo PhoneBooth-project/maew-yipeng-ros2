@@ -1,5 +1,0 @@
-$ sed -n '23,25p' nav/keepout.py | cut -c1-98
-for _ in range(round(margin / res)): wet = wet | np.roll(wet, 1, 0) | np.roll(wet, -1, 0) | np.rol
-out.with_suffix('.pgm').write_bytes(b'P5\n%d %d\n255\n' % (w, h) + np.where(wet[::-1], 0, 205).ast
-out.with_suffix('.yaml').write_text(f'image: {out.name}.pgm\nmode: trinary\nresolution: {res}\nori
-(exit 0 · 0.7 s)

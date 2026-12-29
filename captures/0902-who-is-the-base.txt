@@ -1,4 +1,0 @@
-$ sed -n '20p;26p' ws/src/yipeng_nav/launch/nav.launch.py | cut -c1-100
-    x, y, yaw = eval(a['start'], {}); import math; r = .88   # where the rear axle stands when the m
-           n('nav2_amcl', 'amcl', {'initial_pose.x': x - r * math.cos(yaw), 'initial_pose.y': y - r
-(exit 0 · 0.7 s)

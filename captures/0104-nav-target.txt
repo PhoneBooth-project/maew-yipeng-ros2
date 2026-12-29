@@ -1,7 +1,0 @@
-$ sed -n '6,8p;/^nav:/,+1p' Makefile | cut -c1-92
-TAPE := book_size:=0.0099 book_fork:=0.1051
-M := /nav/maps/oldtown
-MAP := map:=$(M)/map.yaml keepout:=$(M)/keepout.yaml places:=$(M)/places.json graph:=$(M)/la
-nav: build       ## volume 2: Nav2 drives, on a map the tuk-tuk drew itself; RIDES=thaphae,s
-	nav/live.sh nav rides:=$(RIDES) vehicles:=$(VEHICLES) $(MAP)
-(exit 0 · 0.8 s)

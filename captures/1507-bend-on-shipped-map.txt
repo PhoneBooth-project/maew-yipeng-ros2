@@ -1,6 +1,0 @@
-$ grep image nav/maps/oldtown/map.yaml; docker/ros.sh python3 /nav/bend.py /nav/results/exam21.csv /nav/maps/oldtown /out/book/bent 2>&1 | grep -E 'nodes|assert|Error:' | cut -c1-92
-image: map.png
-297 nodes, 396 edges
-    assert f.readline().strip() == b'P5'; line = f.readline()
-subprocess.CalledProcessError: Command '['/usr/bin/python3', '/nav/keepout.py', '/nav/maps/o
-(exit 0 · 7.4 s)

@@ -1,4 +1,0 @@
-$ sed -n '25,26p' ws/src/yipeng_tuktuk/yipeng_tuktuk/wheels.py | cut -c1-92
-        ds = ds * (1 + self.size) + self.rng.normal(0, self.slip) * root; da = da + ds * mat
-        ds /= 1 + self.book_size; da -= ds * math.tan(self.book_fork) / BASE
-(exit 0 · 0.7 s)

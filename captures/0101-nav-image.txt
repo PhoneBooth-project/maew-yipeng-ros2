@@ -1,4 +1,0 @@
-$ make nav-image 2>&1 | tail -2
-#6 naming to docker.io/library/yipeng-ros2-nav done
-#6 DONE 0.0s
-(exit 0 · 0.9 s)

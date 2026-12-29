@@ -1,6 +1,0 @@
-$ docker/ros.sh python3 /out/book/14-no-lane.py
-start on the square        nearest node of a lane:   38.8 m
-kerb at Tha Phae Gate      nearest node of a lane:    2.0 m
-kerb at the market         nearest node of a lane:    6.3 m
-kerb at the Three Kings    nearest node of a lane:    2.0 m
-(exit 0 · 1.6 s)

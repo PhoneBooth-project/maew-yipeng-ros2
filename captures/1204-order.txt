@@ -1,8 +1,0 @@
-$ docker/ros.sh python3 /out/book/12-order.py
-inflate, then mask (nav_edge)
-  metres before the water  1.6  1.4  1.2  1.0  0.8  0.6  0.4  0.2 | water
-  cost                       0    0    0    0    0    0    0    0 | 254
-mask, then inflate (nav)
-  metres before the water  1.6  1.4  1.2  1.0  0.8  0.6  0.4  0.2 | water
-  cost                      75  102  138  186  253  253  253  253 | 254
-(exit 0 · 1.5 s)

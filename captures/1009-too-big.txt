@@ -1,5 +1,0 @@
-$ IMAGE=yipeng-ros2-nav docker/ros.sh bash /out/book/10-too-big.sh
-lookup_table_size: 40.0
-Transitioning failed
-Exception: lookup_table_size must be in [0.0, 20.0]
-(exit 0 · 11.3 s)

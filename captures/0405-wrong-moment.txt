@@ -1,5 +1,0 @@
-$ docker/ros.sh python3 /out/book/04-wrong-moment.py
-time between two lines of the file: 0.5 s
-metres it moved in that time, while moving: median 4.50, most 5.78
-fastest: 11.6 m/s
-(exit 0 · 1.8 s)
