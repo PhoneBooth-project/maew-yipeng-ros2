@@ -1,0 +1,379 @@
+{
+ "configById": {
+  "3D!slam": {
+   "cameraState": {
+    "perspective": true,
+    "distance": 1050,
+    "phi": 0,
+    "thetaOffset": 90,
+    "targetOffset": [
+     500,
+     80,
+     0
+    ],
+    "target": [
+     0,
+     0,
+     0
+    ],
+    "targetOrientation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "fovy": 45,
+    "near": 0.3,
+    "far": 9000
+   },
+   "followTf": "map",
+   "followMode": "follow-none",
+   "topics": {
+    "/city/ground": {
+     "visible": false
+    },
+    "/city/houses": {
+     "visible": false
+    },
+    "/city/lights": {
+     "visible": false
+    },
+    "/city/lanterns": {
+     "visible": false
+    },
+    "/city/places": {
+     "visible": false
+    },
+    "/traffic/bodies": {
+     "visible": true,
+     "showOutlines": false
+    },
+    "/traffic/boxes": {
+     "visible": false
+    },
+    "/tuktuk/box": {
+     "visible": false
+    },
+    "/robot_description": {
+     "visible": false
+    },
+    "/tuktuk/body": {
+     "visible": true,
+     "showOutlines": false
+    },
+    "/stations/marks": {
+     "visible": false
+    },
+    "/web/players": {
+     "visible": true,
+     "showOutlines": false
+    },
+    "/guide/path": {
+     "visible": false
+    },
+    "/tuktuk/scan": {
+     "visible": false
+    },
+    "/scan": {
+     "visible": false
+    },
+    "/map": {
+     "visible": false
+    },
+    "/goal_pose": {
+     "visible": false
+    },
+    "/clicked_point": {
+     "visible": false
+    },
+    "/lidar/points": {
+     "visible": false
+    },
+    "/lidar/map": {
+     "visible": false
+    },
+    "/drone/body": {
+     "visible": true,
+     "showOutlines": false
+    },
+    "/drone/points": {
+     "visible": false
+    },
+    "/drone/map": {
+     "visible": false
+    },
+    "/slam/map": {
+     "visible": true,
+     "showOutlines": false
+    },
+    "/judge/truth": {
+     "visible": true,
+     "showOutlines": false,
+     "type": "line",
+     "lineWidth": 1.6,
+     "gradient": [
+      "#28e676ff",
+      "#28e676ff"
+     ]
+    },
+    "/judge/believed": {
+     "visible": true,
+     "showOutlines": false,
+     "type": "line",
+     "lineWidth": 1.6,
+     "gradient": [
+      "#ff9d3bff",
+      "#ff9d3bff"
+     ]
+    },
+    "/judge/wheels": {
+     "visible": true,
+     "showOutlines": false,
+     "type": "line",
+     "lineWidth": 1.6,
+     "gradient": [
+      "#ff3022ff",
+      "#ff3022ff"
+     ]
+    }
+   },
+   "layers": {},
+   "imageMode": {},
+   "transforms": {},
+   "scene": {
+    "backgroundColor": "#0b1026",
+    "enableStats": false,
+    "labelScaleFactor": 1,
+    "ignoreColladaUpAxis": false,
+    "syncCamera": false,
+    "transforms": {
+     "showLabel": false,
+     "axisScale": 0,
+     "lineWidth": 0,
+     "editable": false,
+     "enablePreloading": false
+    }
+   },
+   "publish": {
+    "type": "pose",
+    "poseTopic": "/goal_pose",
+    "pointTopic": "/clicked_point",
+    "poseEstimateTopic": "/initialpose",
+    "poseEstimateXDeviation": 0.5,
+    "poseEstimateYDeviation": 0.5,
+    "poseEstimateThetaDeviation": 0.26
+   }
+  },
+  "3D!near": {
+   "cameraState": {
+    "perspective": true,
+    "distance": 75,
+    "phi": 25,
+    "thetaOffset": 90,
+    "targetOffset": [
+     8,
+     0,
+     0
+    ],
+    "target": [
+     0,
+     0,
+     0
+    ],
+    "targetOrientation": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "fovy": 45,
+    "near": 0.3,
+    "far": 9000
+   },
+   "followTf": "base_link",
+   "followMode": "follow-pose",
+   "topics": {
+    "/city/ground": {
+     "visible": false
+    },
+    "/city/houses": {
+     "visible": false
+    },
+    "/city/lights": {
+     "visible": false
+    },
+    "/city/lanterns": {
+     "visible": false
+    },
+    "/city/places": {
+     "visible": false
+    },
+    "/traffic/bodies": {
+     "visible": true,
+     "showOutlines": false
+    },
+    "/traffic/boxes": {
+     "visible": false
+    },
+    "/tuktuk/box": {
+     "visible": false
+    },
+    "/robot_description": {
+     "visible": false
+    },
+    "/tuktuk/body": {
+     "visible": true,
+     "showOutlines": false
+    },
+    "/stations/marks": {
+     "visible": false
+    },
+    "/web/players": {
+     "visible": true,
+     "showOutlines": false
+    },
+    "/guide/path": {
+     "visible": false
+    },
+    "/tuktuk/scan": {
+     "visible": false
+    },
+    "/scan": {
+     "visible": true,
+     "showOutlines": false,
+     "pointSize": 5.0,
+     "pointShape": "circle",
+     "colorMode": "flat",
+     "colorField": "z",
+     "colorMap": "turbo",
+     "minValue": -2.2,
+     "maxValue": 9.0,
+     "flatColor": "#ff3022ff"
+    },
+    "/map": {
+     "visible": false
+    },
+    "/goal_pose": {
+     "visible": false
+    },
+    "/clicked_point": {
+     "visible": false
+    },
+    "/lidar/points": {
+     "visible": false
+    },
+    "/lidar/map": {
+     "visible": false
+    },
+    "/drone/body": {
+     "visible": true,
+     "showOutlines": false
+    },
+    "/drone/points": {
+     "visible": false
+    },
+    "/drone/map": {
+     "visible": false
+    },
+    "/slam/map": {
+     "visible": true,
+     "showOutlines": false
+    },
+    "/judge/truth": {
+     "visible": true,
+     "showOutlines": false,
+     "type": "line",
+     "lineWidth": 1.6,
+     "gradient": [
+      "#28e676ff",
+      "#28e676ff"
+     ]
+    },
+    "/judge/believed": {
+     "visible": true,
+     "showOutlines": false,
+     "type": "line",
+     "lineWidth": 1.6,
+     "gradient": [
+      "#ff9d3bff",
+      "#ff9d3bff"
+     ]
+    },
+    "/judge/wheels": {
+     "visible": true,
+     "showOutlines": false,
+     "type": "line",
+     "lineWidth": 1.6,
+     "gradient": [
+      "#ff3022ff",
+      "#ff3022ff"
+     ]
+    }
+   },
+   "layers": {},
+   "imageMode": {},
+   "transforms": {},
+   "scene": {
+    "backgroundColor": "#0b1026",
+    "enableStats": false,
+    "labelScaleFactor": 1,
+    "ignoreColladaUpAxis": false,
+    "syncCamera": false,
+    "transforms": {
+     "showLabel": false,
+     "axisScale": 0,
+     "lineWidth": 0,
+     "editable": false,
+     "enablePreloading": false
+    }
+   },
+   "publish": {
+    "type": "pose",
+    "poseTopic": "/goal_pose",
+    "pointTopic": "/clicked_point",
+    "poseEstimateTopic": "/initialpose",
+    "poseEstimateXDeviation": 0.5,
+    "poseEstimateYDeviation": 0.5,
+    "poseEstimateThetaDeviation": 0.26
+   }
+  },
+  "Plot!error": {
+   "title": "\u0e2b\u0e48\u0e32\u0e07\u0e08\u0e32\u0e01\u0e02\u0e2d\u0e07\u0e08\u0e23\u0e34\u0e07\u0e01\u0e35\u0e48\u0e40\u0e21\u0e15\u0e23",
+   "paths": [
+    {
+     "value": "/judge/error.data",
+     "enabled": true,
+     "timestampMethod": "receiveTime",
+     "label": "metres"
+    }
+   ],
+   "minYValue": 0,
+   "maxYValue": null,
+   "showXAxisLabels": true,
+   "showYAxisLabels": true,
+   "showLegend": true,
+   "legendDisplay": "floating",
+   "showPlotValuesInLegend": false,
+   "isSynced": true,
+   "xAxisVal": "timestamp",
+   "sidebarDimension": 240,
+   "followingViewWidth": 60
+  }
+ },
+ "globalVariables": {},
+ "userNodes": {},
+ "playbackConfig": {
+  "speed": 1
+ },
+ "layout": {
+  "direction": "row",
+  "first": "3D!slam",
+  "second": {
+   "direction": "column",
+   "first": "3D!near",
+   "second": "Plot!error",
+   "splitPercentage": 60
+  },
+  "splitPercentage": 60
+ }
+}

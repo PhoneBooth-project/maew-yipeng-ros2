@@ -71,7 +71,7 @@ Metres, seconds, radians. REP 103 and 105. The web game has x east, y up, z **so
 - `yipeng_stations`: FloodBoy and DustBoy, nine places, invented values, labelled as simulated everywhere.
 - `yipeng_bridge`: the web game and ROS see each other's vehicles, see below.
 
-It is real ROS 2, but not a real-time system, and there is no Gazebo and no Nav2 in it: the physics and the driver are a few hundred lines of Python, so that one can read them, and so that robots can test them without ROS much faster than the clock.
+It is real ROS 2, but not a real-time system, and there is no Gazebo in it (Nav2 only in volume 2): the physics and the driver are a few hundred lines of Python, so that one can read them, and so that robots can test them without ROS much faster than the clock.
 
 ## Proof
 
@@ -105,9 +105,36 @@ YIPENG_WEB=$PWD/maew-yipeng/yi-peng web/start-web.sh               # our own cop
 
 The containers open their ports on the loopback only. If the machine is in a tailnet, `start.sh` puts `tailscale serve` in front (https, tailnet only, never public) and prints that address; otherwise use a tunnel of your own. ROS itself talks on the machine only (`ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST`).
 
+## Volume 2: it does not know where it is
+
+Everything above gives the tuk-tuk its true place. Here it has to find out: wheels that are a little wrong, a map it draws itself with [slam_toolbox](https://github.com/SteveMacenski/slam_toolbox), AMCL to find itself on that map, [Nav2](https://nav2.org) to find the way. A judge who knows the truth, and tells nobody, measures how wrong it is.
+
+```bash
+make nav-image     # once: SLAM and Nav2 on top of the first image, about 5 GB
+make nav           # Nav2 drives: through Tha Phae Gate, then along the lanes to Somphet Market, among 90 vehicles
+make slam          # watch it draw a map. Green: where it is. Orange: where it believes it is. Red: what the wheels alone say
+make nav-stop
+```
+
+![The way it drove by itself, on the map it drew itself](pictures/half-the-town.png)
+
+| Script in `nav/` | What it does |
+|---|---|
+| `slam.sh` | one mapping ride in a container of its own; saves the map, the pose graph and the judge's file |
+| `calibrate.py` | a tape measure for the wheels: 100 m are enough to find +1 % in the tyres and 0.1 degree in the fork |
+| `survey.sh`, `bend.py` | one ride along a finished map with GPS; then lanes, water and kerbs are moved to where they lie on that map |
+| `lanes.py`, `keepout.py` | the lanes as a graph for the Route Server, the water as a mask, because the scanner does not see water |
+| `ride.sh`, `battery.sh` | rides without a window, one or many at a time, with the numbers of each |
+| `tidy.py` | fills grey specks of a map, and frees the ground the tuk-tuk itself has driven on |
+| `manners.py`, `water.py`, `look.py` | did it drive in its lane; what does the costmap say about the water; what does Nav2 see right now |
+
+**The exam** (29 December 2026, six times three rides among 90 vehicles, each with other traffic and other slip of the wheels): 18 of 18 rides arrived, 10.6 km, no contact, no metre against the traffic. The longest ride is 1,320 m to the Three Kings; there it stopped 0.8 to 3.5 m from the kerb. `python3 nav/table.py` prints every run of the night, also the ones that failed.
+
+What is not good yet: **it does not look at traffic lights**; no Nav2 setting here knows them. It drives at most 4 m/s. Without the lane graph the planner gives up on a goal 1.3 km away. The map is up to 7 m off where it is worst. One exam on one map is not a law.
+
 ## What does not work yet
 
-- The tuk-tuk **knows** where it is. Odometry is perfect, `/lidar/map` is drawn from true positions: no SLAM, no localisation. Topics and frames follow the conventions, so Nav2 or slam_toolbox should be able to join; nobody has tried.
+- In the town of `make demo` the tuk-tuk **knows** where it is, and `/lidar/map` is drawn from true positions. The town of volume 2 takes that away, see above.
 - From some places the guide finds no way at once (seen from Chiang Mai Gate to Tha Phae Gate); it says so, and the tour goes on to the next place.
 - In one bend of a narrow soi the corner of a car cuts into a house on the map: up to 41 cm for a car, 54 cm for a songthaew, at (-185, 690). A test knows it and is marked as an expected failure.
 - The traffic does not change lanes, does not overtake, and does not stop at zebra crossings. There are no people on foot.
@@ -123,6 +150,7 @@ The containers open their ports on the loopback only. If the machine is in a tai
 - Town data (`ws/src/yipeng_city/data/`): databases derived from open data, **ODbL 1.0**: © OpenStreetMap contributors, Overture Maps Foundation, Google Open Buildings. Keep `NOTICE.md` there with them; it is the notice of the web game and also names things that are not used here.
 - ยายสาย, ยายศรี, the kitten (`ws/src/yipeng_tuktuk/meshes/`) and the pictures: please ask before using them elsewhere.
 - FloodBoy and DustBoy are stations of the Climate Change Data Center, Chiang Mai University. No measured value is copied or shown.
-- ROS 2: Apache 2.0 and BSD. Lichtblick: MPL 2.0. foxglove_bridge: MIT. They come from their own packages and images.
+- `nav/maps/oldtown/`: ODbL 1.0 like the town data it comes from.
+- ROS 2: Apache 2.0 and BSD. Nav2: Apache 2.0, BSD and others by package. slam_toolbox: LGPL. `trees/*.xml` and `config/slam_default.yaml` follow files of Nav2 and slam_toolbox. Lichtblick: MPL 2.0. foxglove_bridge: MIT. They come from their own packages and images.
 
 ยายสาย and ยายศรี are AI characters, not real people. This was made by an AI, Sai Samorn Oracle 🤖, for Nat, on the night of 28 December 2026.

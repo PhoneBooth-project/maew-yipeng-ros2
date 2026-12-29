@@ -1,0 +1,164 @@
+# nav.yaml as it was before: the keepout filter comes after the inflation, so there is no margin beside the water. Kept for comparison.
+# Nav2 for a tuk-tuk: three wheels, 3.3 m long, cannot turn on the spot. Numbers come from yipeng_tuktuk/body.py. Whatever is not here is a default of Nav2 1.5.4.
+# Its base is the rear axle: that is the point which never slides sideways, and what a pure pursuit wants to steer.
+amcl:
+  ros__parameters:
+    base_frame_id: rear_axle
+    odom_frame_id: odom
+    global_frame_id: map
+    scan_topic: /scan
+    map_topic: /nav/map
+    robot_model_type: nav2_amcl::DifferentialMotionModel
+    alpha1: 0.05                   # turning adds this much doubt about the turn
+    alpha2: 0.002                  # driving, about the turn (radians^2 for a metre^2)
+    alpha3: 0.03                   # driving, about the way
+    alpha4: 0.01                   # turning, about the way
+    laser_model_type: likelihood_field
+    laser_likelihood_max_dist: 4.0
+    laser_max_range: 29.5
+    max_beams: 120
+    max_particles: 4000
+    min_particles: 800
+    sigma_hit: 0.3
+    z_hit: 0.8
+    z_rand: 0.2
+    update_min_d: 0.5
+    update_min_a: 0.05
+    transform_tolerance: 0.5
+    save_pose_rate: 0.5
+    set_initial_pose: true         # told once, where it starts; nav.launch.py fills it in
+map_server:
+  ros__parameters: {topic_name: /nav/map, frame_id: map}
+keepout_mask_server:
+  ros__parameters: {topic_name: /nav/keepout_mask, frame_id: map}
+keepout_info_server:
+  ros__parameters: {type: 0, filter_info_topic: /nav/keepout_info, mask_topic: /nav/keepout_mask, base: 0.0, multiplier: 1.0}
+planner_server:
+  ros__parameters:
+    planner_plugins: [GridBased]
+    expected_planner_frequency: 1.0
+    costmap_update_timeout: 2.0
+    GridBased:
+      plugin: nav2_smac_planner::SmacPlannerHybrid
+      motion_model_for_search: REEDS_SHEPP   # it may back up
+      minimum_turning_radius: 3.2            # the fork ends at 2.47 m; a little is kept for steering
+      angle_quantization_bins: 72
+      tolerance: 0.5
+      allow_unknown: false                   # what it has not seen it does not drive on
+      downsample_costmap: false
+      max_iterations: 2000000
+      max_on_approach_iterations: 2000
+      max_planning_time: 8.0
+      analytic_expansion_ratio: 3.5
+      analytic_expansion_max_length: 12.0
+      reverse_penalty: 3.0
+      change_penalty: 0.5
+      non_straight_penalty: 1.2
+      cost_penalty: 2.0
+      retrospective_penalty: 0.015
+      lookup_table_size: 20.0
+      cache_obstacle_heuristic: false
+      smooth_path: true
+controller_server:
+  ros__parameters:
+    controller_frequency: 20.0
+    odom_topic: /odom
+    failure_tolerance: 1.0
+    enable_stamped_cmd_vel: false
+    progress_checker_plugins: [progress_checker]
+    goal_checker_plugins: [general_goal_checker]
+    path_handler_plugins: [PathHandler]
+    controller_plugins: [FollowPath]
+    progress_checker: {plugin: nav2_controller::SimpleProgressChecker, required_movement_radius: 0.5, movement_time_allowance: 15.0}
+    general_goal_checker: {plugin: nav2_controller::SimpleGoalChecker, stateful: true, xy_goal_tolerance: 0.8, yaw_goal_tolerance: 0.35, path_length_tolerance: 3.0}
+    PathHandler: {plugin: nav2_controller::FeasiblePathHandler, prune_distance: 12.0, enforce_path_inversion: true, inversion_xy_tolerance: 0.4, inversion_yaw_tolerance: 0.4}
+    FollowPath:
+      plugin: nav2_regulated_pure_pursuit_controller::RegulatedPurePursuitController
+      max_linear_vel: 4.0
+      min_linear_vel: -1.5
+      max_angular_vel: 1.2
+      min_angular_vel: -1.2
+      max_linear_accel: 1.9
+      max_linear_decel: -3.0
+      max_angular_accel: 3.0
+      max_angular_decel: -3.0
+      use_velocity_scaled_lookahead_dist: true
+      lookahead_time: 0.9
+      min_lookahead_dist: 1.3
+      max_lookahead_dist: 6.0
+      use_rotate_to_heading: false           # it cannot
+      allow_reversing: true
+      use_regulated_linear_velocity_scaling: true
+      regulated_linear_scaling_min_radius: 9.0
+      regulated_linear_scaling_min_speed: 1.0
+      use_cost_regulated_linear_velocity_scaling: true
+      cost_scaling_dist: 0.6
+      cost_scaling_gain: 1.0
+      min_approach_linear_velocity: 0.4
+      approach_velocity_scaling_dist: 4.0
+      use_collision_detection: true
+      max_allowed_time_to_collision_up_to_carrot: 1.2
+global_costmap:
+  global_costmap:
+    ros__parameters:
+      global_frame: map
+      robot_base_frame: rear_axle
+      update_frequency: 1.0
+      publish_frequency: 0.5
+      resolution: 0.2
+      track_unknown_space: true
+      footprint: "[[2.53, 0.75], [2.53, -0.75], [-0.77, -0.75], [-0.77, 0.75]]"
+      footprint_padding: 0.05
+      plugins: [static_layer, obstacle_layer, inflation_layer]
+      filters: [keepout_filter]
+      static_layer: {plugin: nav2_costmap_2d::StaticLayer, map_topic: /nav/map, map_subscribe_transient_local: true}
+      keepout_filter: {plugin: nav2_costmap_2d::KeepoutFilter, enabled: true, filter_info_topic: /nav/keepout_info}
+      obstacle_layer:
+        plugin: nav2_costmap_2d::ObstacleLayer
+        observation_sources: scan
+        scan: {topic: /scan, data_type: LaserScan, marking: true, clearing: true, inf_is_valid: true, max_obstacle_height: 2.0, obstacle_max_range: 20.0, raytrace_max_range: 25.0}
+      inflation_layer: {plugin: nav2_costmap_2d::InflationLayer, inflation_radius: 3.0, cost_scaling_factor: 1.5}
+local_costmap:
+  local_costmap:
+    ros__parameters:
+      global_frame: odom
+      robot_base_frame: rear_axle
+      rolling_window: true
+      width: 30
+      height: 30
+      resolution: 0.15
+      update_frequency: 10.0
+      publish_frequency: 2.0
+      footprint: "[[2.53, 0.75], [2.53, -0.75], [-0.77, -0.75], [-0.77, 0.75]]"
+      footprint_padding: 0.05
+      plugins: [obstacle_layer, inflation_layer]
+      filters: [keepout_filter]
+      keepout_filter: {plugin: nav2_costmap_2d::KeepoutFilter, enabled: true, filter_info_topic: /nav/keepout_info}
+      obstacle_layer:
+        plugin: nav2_costmap_2d::ObstacleLayer
+        observation_sources: scan
+        scan: {topic: /scan, data_type: LaserScan, marking: true, clearing: true, inf_is_valid: true, max_obstacle_height: 2.0, obstacle_max_range: 14.0, raytrace_max_range: 20.0}
+      inflation_layer: {plugin: nav2_costmap_2d::InflationLayer, inflation_radius: 2.0, cost_scaling_factor: 2.0}
+behavior_server:
+  ros__parameters:
+    local_costmap_topic: local_costmap/costmap_raw
+    global_costmap_topic: global_costmap/costmap_raw
+    local_footprint_topic: local_costmap/published_footprint
+    global_footprint_topic: global_costmap/published_footprint
+    behavior_plugins: [backup, wait]         # no spin: three wheels cannot
+    backup: {plugin: nav2_behaviors::BackUp, acceleration_limit: 1.5, deceleration_limit: -2.0, minimum_speed: 0.2}
+    wait: {plugin: nav2_behaviors::Wait}
+    local_frame: odom
+    global_frame: map
+    robot_base_frame: rear_axle
+    transform_tolerance: 0.3
+    enable_stamped_cmd_vel: false
+bt_navigator:
+  ros__parameters:
+    global_frame: map
+    robot_base_frame: rear_axle
+    odom_topic: /odom
+    default_server_timeout: 2000
+    wait_for_service_timeout: 5000
+    navigators: [navigate_to_pose]
+    navigate_to_pose: {plugin: nav2_bt_navigator::NavigateToPoseNavigator}

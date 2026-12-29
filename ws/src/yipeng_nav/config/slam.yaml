@@ -1,0 +1,46 @@
+# slam_toolbox for a tuk-tuk in a town, not for a vacuum cleaner in a living room. What differs from the defaults says why.
+slam_toolbox:
+  ros__parameters:
+    mode: mapping
+    odom_frame: odom
+    map_frame: map
+    base_frame: base_link
+    scan_topic: /scan
+    map_name: /slam/map              # /map is the true town of yipeng_city
+    use_map_saver: true
+    resolution: 0.2                  # the wings of Tha Phae Gate stand 4.2 m apart, a tuk-tuk is 1.5 m wide
+    max_laser_range: 29.5            # the scanner ends at 30 m and says inf beyond
+    minimum_time_interval: 0.1       # every scan may count: at 5 m/s half a second is 2.5 m
+    minimum_travel_distance: 1.0
+    minimum_travel_heading: 0.1
+    transform_publish_period: 0.05
+    transform_timeout: 0.2
+    map_update_interval: 5.0
+    tf_buffer_duration: 30.0
+    throttle_scans: 1
+    scan_buffer_size: 40
+    scan_buffer_maximum_scan_distance: 40.0
+    link_match_minimum_response_fine: 0.1
+    link_scan_maximum_distance: 4.0
+    correlation_search_space_dimension: 0.8
+    correlation_search_space_resolution: 0.02
+    correlation_search_space_smear_deviation: 0.06
+    do_loop_closing: true
+    loop_search_maximum_distance: 25.0   # after a kilometre the wheels are far off
+    loop_match_minimum_chain_size: 10
+    loop_match_maximum_variance_coarse: 3.0
+    loop_match_minimum_response_coarse: 0.35
+    loop_match_minimum_response_fine: 0.45
+    loop_search_space_dimension: 30.0
+    loop_search_space_resolution: 0.1
+    loop_search_space_smear_deviation: 0.1
+    distance_variance_penalty: 0.5
+    angle_variance_penalty: 1.0
+    use_scan_matching: true
+    use_scan_barycenter: true
+    solver_plugin: solver_plugins::CeresSolver
+    ceres_linear_solver: SPARSE_NORMAL_CHOLESKY
+    ceres_preconditioner: SCHUR_JACOBI
+    ceres_trust_strategy: LEVENBERG_MARQUARDT
+    ceres_dogleg_type: TRADITIONAL_DOGLEG
+    ceres_loss_function: None

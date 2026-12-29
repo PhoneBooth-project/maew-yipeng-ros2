@@ -1,0 +1,85 @@
+<!-- Nav2's navigate_on_route_graph_w_recovery.xml: along the lanes (Route Server), with the Hybrid-A* only for the first and the last metres.
+     Changed: which places count as near enough for a tuk-tuk of 3.3 m, and how far it backs up. -->
+
+<root BTCPP_format="4" main_tree_to_execute="TuktukOnLanes">
+  <BehaviorTree ID="TuktukOnLanes">
+    <RecoveryNode number_of_retries="15" name="NavigateRecovery">
+      <PipelineSequence name="NavigateWithReplanning">
+        <ControllerSelector selected_controller="{selected_controller}" default_controller="FollowPath" topic_name="controller_selector"/>
+        <PlannerSelector selected_planner="{selected_planner}" default_planner="GridBased" topic_name="planner_selector"/>
+        <RecoveryNode number_of_retries="1" name="ComputeRoute">
+          <RateController hz="0.5" name="ComputeRouteRateController">
+              <Fallback>
+                <!-- Compute a new route if a new goal is found or the path is no longer valid -->
+                <ReactiveSequence>
+                  <Inverter>
+                    <GlobalUpdatedGoal/>
+                  </Inverter>
+                  <ValidatePath path="{path}"/> <!-- Base it on the complete connected 'path', not simply the 'route_path' -->
+                </ReactiveSequence>
+                <Sequence name="ComputeAndSmoothRoute">
+                  <!-- Compute the route -->
+                  <ComputeRoute goal="{goal}" path="{route_path}" route="{route}" use_poses="true" error_code_id="{compute_route_error_code}" error_msg="{compute_route_error_msg}"/>
+
+                  <!-- First metres: onto the lane. Near enough already is fine, not a failure (in the tree it comes from, it ends the ride). -->
+                  <Fallback>
+                    <Sequence>
+                      <GetCurrentPose current_pose="{current_pose}"/>
+                      <GetPoseFromPath path="{route_path}" index="0" pose="{route_start_pose}"/>
+                      <ArePosesNear ref_pose="{current_pose}" target_pose="{route_start_pose}" tolerance="0.6"/>
+                    </Sequence>
+                    <Sequence>
+                      <ComputePathToPose goal="{route_start_pose}" path="{first_mile_path}" planner_id="{selected_planner}" error_code_id="{compute_path_error_code}" error_msg="{compute_path_error_msg}"/>
+                      <ConcatenatePaths input_path1="{first_mile_path}" input_path2="{route_path}" output_path="{route_path}"/>
+                    </Sequence>
+                  </Fallback>
+                  <!-- Last metres: from the lane to the kerb. -->
+                  <Fallback>
+                    <Sequence>
+                      <GetPoseFromPath path="{route_path}" index="-1" pose="{route_end_pose}"/>
+                      <ArePosesNear ref_pose="{goal}" target_pose="{route_end_pose}" tolerance="0.6"/>
+                    </Sequence>
+                    <Sequence>
+                      <ComputePathToPose start="{route_end_pose}" goal="{goal}" path="{last_mile_path}" planner_id="{selected_planner}" error_code_id="{compute_path_error_code}" error_msg="{compute_path_error_msg}"/>
+                      <ConcatenatePaths input_path1="{route_path}" input_path2="{last_mile_path}" output_path="{route_path}"/>
+                    </Sequence>
+                  </Fallback>
+
+                  <!-- Nothing smooths it any more: the smoother server of Nav2 1.5.4 crashed on a route of 147 nodes. The lanes are round already. -->
+                  <TruncatePath distance="0.05" input_path="{route_path}" output_path="{path}"/>
+                </Sequence>
+              </Fallback>
+            </RateController>
+          <Sequence>
+            <Fallback>
+              <WouldARouteRecoveryHelp error_code="{compute_route_error_code}"/>
+              <WouldAPlannerRecoveryHelp error_code="{compute_path_error_code}"/>
+            </Fallback>
+            <ClearEntireCostmap name="ClearGlobalCostmap-Context" service_name="global_costmap/clear_entirely_global_costmap"/>
+          </Sequence>
+        </RecoveryNode>
+        <RecoveryNode number_of_retries="1" name="FollowPath">
+          <FollowPath path="{path}" controller_id="{selected_controller}" error_code_id="{follow_path_error_code}" error_msg="{follow_path_error_msg}" tracking_feedback="{tracking_feedback}"/>
+          <Sequence>
+            <WouldAControllerRecoveryHelp error_code="{follow_path_error_code}"/>
+            <ClearEntireCostmap name="ClearLocalCostmap-Context" service_name="local_costmap/clear_entirely_local_costmap"/>
+          </Sequence>
+        </RecoveryNode>
+      </PipelineSequence>
+      <!-- Somebody stands where it wants to go, or there is no way just now: wait and look again. The tree this comes from asks first whether a recovery would help,
+           reads the wrong error code there (that of the route, not that of the path) and gives the ride up. -->
+      <ReactiveFallback name="Recovery">
+        <GoalUpdated/>
+        <RoundRobin name="RecoveryActions">
+          <Wait wait_duration="3.0"/>
+          <Sequence name="ClearingActions">
+            <ClearEntireCostmap name="ClearLocalCostmap-Subtree" service_name="local_costmap/clear_entirely_local_costmap"/>
+            <ClearEntireCostmap name="ClearGlobalCostmap-Subtree" service_name="global_costmap/clear_entirely_global_costmap"/>
+            <Wait wait_duration="3.0"/>
+          </Sequence>
+          <BackUp backup_dist="2.0" backup_speed="0.6"/>
+        </RoundRobin>
+      </ReactiveFallback>
+    </RecoveryNode>
+  </BehaviorTree>
+</root>

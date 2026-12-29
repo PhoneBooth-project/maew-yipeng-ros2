@@ -1,0 +1,1443 @@
+{
+ "maps": {
+  "first": {
+   "samples": 870,
+   "seconds": 86.959881067276,
+   "way": 448.786972192675,
+   "believed": {
+    "rms": 2.6814571199364408,
+    "median": 0.6103115426758465,
+    "p95": 5.212712093389681,
+    "most": 5.2244575800580835,
+    "end": 5.212712093389681,
+    "turn_rms": 0.8478575460084561,
+    "turn_most": 1.6831325511992505
+   },
+   "wheels": {
+    "rms": 41.666023126754396,
+    "median": 11.670074327757337,
+    "p95": 81.02870028679871,
+    "most": 81.02870028679871,
+    "end": 81.02870028679871,
+    "turn_rms": 11.46766572209856,
+    "turn_most": 19.48940810782913
+   },
+   "missed": 3
+  },
+  "loop-ours": {
+   "samples": 4189,
+   "seconds": 418.80101919174194,
+   "way": 2500.2323548629765,
+   "believed": {
+    "rms": 13.485049316571397,
+    "median": 6.876689732303971,
+    "p95": 28.93867992212029,
+    "most": 31.67373747432045,
+    "end": 5.4964630329825,
+    "turn_rms": 3.3890677700625313,
+    "turn_most": 9.141894072340774
+   },
+   "wheels": {
+    "rms": 291.6772759028616,
+    "median": 200.44591192218695,
+    "p95": 534.4091260362824,
+    "most": 637.6808055157456,
+    "end": 637.6808055157456,
+    "turn_rms": 60.54537607816546,
+    "turn_most": 106.95638943328886
+   },
+   "missed": 3
+  },
+  "loop-default": {
+   "samples": 4257,
+   "seconds": 434.84035301208496,
+   "way": 2517.156914529133,
+   "believed": {
+    "rms": 39.61336801803834,
+    "median": 24.304300754517964,
+    "p95": 86.1864090035212,
+    "most": 94.05179001915045,
+    "end": 11.835912284662129,
+    "turn_rms": 6.663926460488637,
+    "turn_most": 14.683271499216184
+   },
+   "wheels": {
+    "rms": 308.15951009002805,
+    "median": 209.40208553626817,
+    "p95": 604.1370543173455,
+    "most": 651.7018147995896,
+    "end": 651.7018147995896,
+    "turn_rms": 62.39583251830006,
+    "turn_most": 108.25551038762798
+   },
+   "missed": 94
+  },
+  "loop-traffic": {
+   "samples": 4198,
+   "seconds": 419.7006824016571,
+   "way": 2504.844356755639,
+   "believed": {
+    "rms": 27.39096137871683,
+    "median": 11.544605187842931,
+    "p95": 75.82953488434508,
+    "most": 87.45871287436027,
+    "end": 87.16203816870598,
+    "turn_rms": 5.4261379006673005,
+    "turn_most": 10.979374001997716
+   },
+   "wheels": {
+    "rms": 292.6834804147025,
+    "median": 201.48893051732855,
+    "p95": 534.7304124115581,
+    "most": 641.3741188796637,
+    "end": 641.3741188796637,
+    "turn_rms": 60.68766662209059,
+    "turn_most": 107.43372605203714
+   },
+   "missed": 3
+  },
+  "town-ours": {
+   "samples": 4275,
+   "seconds": 427.6005036830902,
+   "way": 2471.3222123688465,
+   "believed": {
+    "rms": 21.789129712046257,
+    "median": 14.273026815109736,
+    "p95": 43.78746284974265,
+    "most": 46.758715040905784,
+    "end": 7.93147638384454,
+    "turn_rms": 4.0438558738214265,
+    "turn_most": 8.334633747073914
+   },
+   "wheels": {
+    "rms": 289.77528302911867,
+    "median": 197.038844164971,
+    "p95": 534.6885438319124,
+    "most": 620.8603239459696,
+    "end": 620.8603239459696,
+    "turn_rms": 60.400481071544924,
+    "turn_most": 106.03272351907505
+   },
+   "missed": 17
+  },
+  "town-strict": {
+   "samples": 4288,
+   "seconds": 428.8230473995209,
+   "way": 2505.0105751937713,
+   "believed": {
+    "rms": 25.284786490364056,
+    "median": 5.3932245618818335,
+    "p95": 73.13821381658967,
+    "most": 84.79666856093992,
+    "end": 84.79666856093992,
+    "turn_rms": 4.849874813561863,
+    "turn_most": 9.972316844062764
+   },
+   "wheels": {
+    "rms": 290.4733740047608,
+    "median": 191.6244074443199,
+    "p95": 534.1886653136912,
+    "most": 640.4774291763146,
+    "end": 640.4774291763146,
+    "turn_rms": 60.3027808491577,
+    "turn_most": 108.59889328169194
+   },
+   "missed": 3
+  },
+  "town-noloop": {
+   "samples": 4290,
+   "seconds": 428.92032265663147,
+   "way": 2505.831745809247,
+   "believed": {
+    "rms": 21.005344478450784,
+    "median": 8.779402735086181,
+    "p95": 57.82893381085632,
+    "most": 67.70277882845488,
+    "end": 67.70277882845488,
+    "turn_rms": 4.192502765687974,
+    "turn_most": 8.344017609478596
+   },
+   "wheels": {
+    "rms": 291.1584931404656,
+    "median": 191.5100484537216,
+    "p95": 534.7743646131479,
+    "most": 636.8494850843738,
+    "end": 636.8494850843738,
+    "turn_rms": 60.00422669274777,
+    "turn_most": 107.5803060111567
+   },
+   "missed": 3
+  },
+  "cal-empty": {
+   "samples": 4290,
+   "seconds": 428.92130517959595,
+   "way": 2508.8060414219244,
+   "believed": {
+    "rms": 4.969061007049434,
+    "median": 5.51723634653275,
+    "p95": 6.543057207587937,
+    "most": 7.242880955690841,
+    "end": 2.0252916811883392,
+    "turn_rms": 0.5001839926609222,
+    "turn_most": 1.547602353211782
+   },
+   "wheels": {
+    "rms": 21.165837242894103,
+    "median": 20.165115995798743,
+    "p95": 31.427186813413925,
+    "most": 32.38612604271556,
+    "end": 17.17555072312796,
+    "turn_rms": 1.817790167754393,
+    "turn_most": 4.077178347112087
+   },
+   "missed": 3
+  },
+  "cal-cars": {
+   "samples": 4290,
+   "seconds": 428.9801015853882,
+   "way": 2506.2418202706162,
+   "believed": {
+    "rms": 4.107862549954874,
+    "median": 3.467618947211396,
+    "p95": 6.603637166092046,
+    "most": 6.755795995231303,
+    "end": 4.499727001832356,
+    "turn_rms": 0.44129336636674066,
+    "turn_most": 1.3163312937880043
+   },
+   "wheels": {
+    "rms": 22.63429026455101,
+    "median": 24.039810821774736,
+    "p95": 31.277949610120306,
+    "most": 32.207447796897306,
+    "end": 26.277103188716218,
+    "turn_rms": 1.729843661915837,
+    "turn_most": 4.09776550263806
+   },
+   "missed": 3
+  },
+  "cal-cars-strict": {
+   "samples": 4276,
+   "seconds": 427.56054282188416,
+   "way": 2508.5457829702627,
+   "believed": {
+    "rms": 5.503703822440281,
+    "median": 3.8150023321601676,
+    "p95": 8.739481279462636,
+    "most": 8.932483914529648,
+    "end": 1.2722011590846727,
+    "turn_rms": 0.644803479826887,
+    "turn_most": 1.8641882503641873
+   },
+   "wheels": {
+    "rms": 22.211554916830423,
+    "median": 21.941216414942915,
+    "p95": 31.958341617112147,
+    "most": 32.95858204097739,
+    "end": 21.934913216447665,
+    "turn_rms": 1.7964736203812495,
+    "turn_most": 4.125645361739881
+   },
+   "missed": 17
+  }
+ },
+ "rides": {
+  "n1": [
+   {
+    "ride": "thaphae",
+    "arrived": false,
+    "says": "Resulting plan has 0 poses in it.",
+    "off": 3.9708123756379314,
+    "turned": 23.256372243690866,
+    "metres": 53.286994511071505,
+    "backwards": 5.263363880741352,
+    "seconds": 48.943431425024755,
+    "contacts": 0,
+    "least_room": 0.5246317386627197,
+    "recoveries": 18
+   }
+  ],
+  "n2": [
+   {
+    "ride": "thaphae",
+    "arrived": true,
+    "says": "",
+    "off": 0.4298592760487707,
+    "turned": 19.71555862754247,
+    "metres": 46.677630517872316,
+    "backwards": 0.0,
+    "seconds": 16.802929333993234,
+    "contacts": 0,
+    "least_room": 0.717512845993042,
+    "recoveries": 0
+   },
+   {
+    "ride": "somphet",
+    "arrived": false,
+    "says": "Controller patience exceeded",
+    "off": 237.98920279826447,
+    "turned": 6.574351986457878,
+    "metres": 180.81521729196618,
+    "backwards": 3.9904696702154463,
+    "seconds": 91.10131466499297,
+    "contacts": 0,
+    "least_room": 1.912535309791565,
+    "recoveries": 18
+   }
+  ],
+  "n4": [
+   {
+    "ride": "thaphae",
+    "arrived": true,
+    "says": "",
+    "off": 0.752738359219482,
+    "turned": 19.654690076841955,
+    "metres": 46.7752610487762,
+    "backwards": 0.0,
+    "seconds": 16.481719577976037,
+    "contacts": 0,
+    "least_room": 0.7356869578361511,
+    "recoveries": 0
+   },
+   {
+    "ride": "somphet",
+    "arrived": true,
+    "says": "",
+    "off": 5.763057150766758,
+    "turned": 1.3469301758676293,
+    "metres": 408.59990073643917,
+    "backwards": 0.0,
+    "seconds": 103.93109116802225,
+    "contacts": 0,
+    "least_room": 4.156763076782227,
+    "recoveries": 0
+   }
+  ],
+  "n5-cars": [
+   {
+    "ride": "thaphae",
+    "arrived": true,
+    "says": "",
+    "off": 0.399600740818622,
+    "turned": 19.682701686337776,
+    "metres": 46.68188294338188,
+    "backwards": 0.009359899327321276,
+    "seconds": 16.68168003403116,
+    "contacts": 0,
+    "least_room": 0.6651172637939453,
+    "recoveries": 0
+   },
+   {
+    "ride": "somphet",
+    "arrived": true,
+    "says": "",
+    "off": 5.835158402590939,
+    "turned": 1.93652529794713,
+    "metres": 407.2772622507841,
+    "backwards": 0.0,
+    "seconds": 103.09119370597182,
+    "contacts": 0,
+    "least_room": 2.8103396892547607,
+    "recoveries": 0
+   }
+  ],
+  "n6-lanes": [
+   {
+    "ride": "thaphae",
+    "arrived": true,
+    "says": "",
+    "off": 0.30237916448902186,
+    "turned": 19.809138865839632,
+    "metres": 46.76313820467273,
+    "backwards": 0.0,
+    "seconds": 17.15179935703054,
+    "contacts": 0,
+    "least_room": 0.6750749945640564,
+    "recoveries": 0
+   },
+   {
+    "ride": "somphet+lanes",
+    "arrived": true,
+    "says": "",
+    "off": 5.64101748085268,
+    "turned": 2.105290074323098,
+    "metres": 405.7252710837123,
+    "backwards": 0.0,
+    "seconds": 103.17636691499501,
+    "contacts": 0,
+    "least_room": 2.8465962409973145,
+    "recoveries": 0
+   }
+  ],
+  "f1": [
+   {
+    "ride": "thaphae",
+    "arrived": true,
+    "says": "",
+    "off": 0.8448258529127762,
+    "turned": 19.140087847967155,
+    "metres": 46.805218343465555,
+    "backwards": 0.0,
+    "seconds": 18.094129296019673,
+    "contacts": 0,
+    "least_room": 0.7440529465675354,
+    "recoveries": 0
+   },
+   {
+    "ride": "somphet",
+    "arrived": true,
+    "says": "",
+    "off": 1.6305644295352244,
+    "turned": 8.628269722378823,
+    "metres": 409.0424764985555,
+    "backwards": 0.0,
+    "seconds": 103.59182543103816,
+    "contacts": 0,
+    "least_room": 1.4372919797897339,
+    "recoveries": 0
+   }
+  ],
+  "l1": [
+   {
+    "ride": "thaphae",
+    "arrived": true,
+    "says": "",
+    "off": 0.6555729955975739,
+    "turned": 18.914213514642004,
+    "metres": 46.96102220764936,
+    "backwards": 0.1401013652479937,
+    "seconds": 18.73831412300933,
+    "contacts": 0,
+    "least_room": 0.680762767791748,
+    "recoveries": 0
+   },
+   {
+    "ride": "somphet+lanes",
+    "arrived": true,
+    "says": "",
+    "off": 1.657393046302976,
+    "turned": 2.6690663107003805,
+    "metres": 406.7659284497401,
+    "backwards": 0.011184632005004164,
+    "seconds": 103.79404966096627,
+    "contacts": 0,
+    "least_room": 0.39406245946884155,
+    "recoveries": 0
+   }
+  ],
+  "l2": [
+   {
+    "ride": "thaphae",
+    "arrived": true,
+    "says": "",
+    "off": 0.7779424353127729,
+    "turned": 19.26956065850858,
+    "metres": 46.7814038432675,
+    "backwards": 0.0,
+    "seconds": 18.18345364095876,
+    "contacts": 0,
+    "least_room": 0.7254438996315002,
+    "recoveries": 0
+   },
+   {
+    "ride": "somphet+lanes",
+    "arrived": true,
+    "says": "",
+    "off": 1.536960171922601,
+    "turned": 3.59391579375989,
+    "metres": 407.0090354700735,
+    "backwards": 0.005747105809805149,
+    "seconds": 103.95850078295916,
+    "contacts": 0,
+    "least_room": 0.34519293904304504,
+    "recoveries": 0
+   }
+  ],
+  "far1": [
+   {
+    "ride": "thaphae",
+    "arrived": true,
+    "says": "",
+    "off": 0.736618014773822,
+    "turned": 18.90238640561913,
+    "metres": 47.05426323373641,
+    "backwards": 0.001933835894894932,
+    "seconds": 19.521675869007595,
+    "contacts": 0,
+    "least_room": 0.46723276376724243,
+    "recoveries": 1
+   },
+   {
+    "ride": "somphet+lanes",
+    "arrived": true,
+    "says": "",
+    "off": 1.5461344537133408,
+    "turned": 2.978345853963501,
+    "metres": 406.90175173713067,
+    "backwards": 0.01149693534122942,
+    "seconds": 103.87449953804025,
+    "contacts": 0,
+    "least_room": 1.0515786409378052,
+    "recoveries": 0
+   },
+   {
+    "ride": "threekings+lanes",
+    "arrived": false,
+    "says": "",
+    "off": 603.3245610722123,
+    "turned": 1.0110692857141417,
+    "metres": 0.02741326716642334,
+    "backwards": 0.0,
+    "seconds": 0.04132312897127122,
+    "contacts": 0,
+    "least_room": 4.161277770996094,
+    "recoveries": 1
+   }
+  ],
+  "far2": [
+   {
+    "ride": "thaphae",
+    "arrived": true,
+    "says": "",
+    "off": 0.5397459855142537,
+    "turned": 18.906454354960314,
+    "metres": 46.996712320290385,
+    "backwards": 0.18602653644444445,
+    "seconds": 18.44164247799199,
+    "contacts": 0,
+    "least_room": 0.7186270356178284,
+    "recoveries": 0
+   },
+   {
+    "ride": "somphet",
+    "arrived": true,
+    "says": "",
+    "off": 1.4590083475369977,
+    "turned": 4.002569254071281,
+    "metres": 411.6331890224581,
+    "backwards": 0.0,
+    "seconds": 106.84104218700668,
+    "contacts": 0,
+    "least_room": 1.7882966995239258,
+    "recoveries": 0
+   },
+   {
+    "ride": "threekings",
+    "arrived": false,
+    "says": "Failed to make progress",
+    "off": 567.6006587330421,
+    "turned": 56.13830633271349,
+    "metres": 101.17167908936852,
+    "backwards": 17.507632264870317,
+    "seconds": 169.1049122030381,
+    "contacts": 1,
+    "least_room": 1.767805741792472e-07,
+    "recoveries": 18
+   }
+  ],
+  "far3": [
+   {
+    "ride": "thaphae",
+    "arrived": true,
+    "says": "",
+    "off": 0.6019632928305672,
+    "turned": 19.425650780628853,
+    "metres": 46.92612207574515,
+    "backwards": 0.12189531047925725,
+    "seconds": 18.41312313801609,
+    "contacts": 0,
+    "least_room": 0.6234246492385864,
+    "recoveries": 0
+   },
+   {
+    "ride": "somphet+lanes",
+    "arrived": true,
+    "says": "",
+    "off": 1.4347379376195344,
+    "turned": 2.738593805916353,
+    "metres": 407.49631462370974,
+    "backwards": 0.03420381249804677,
+    "seconds": 104.22467299300479,
+    "contacts": 0,
+    "least_room": 1.703810453414917,
+    "recoveries": 0
+   },
+   {
+    "ride": "threekings+lanes",
+    "arrived": false,
+    "says": "",
+    "off": 603.4322167555557,
+    "turned": 1.2358108643094716,
+    "metres": 0.051661494575796496,
+    "backwards": 0.0,
+    "seconds": 30.312490363023244,
+    "contacts": 0,
+    "least_room": 2.5622546672821045,
+    "recoveries": 1
+   }
+  ],
+  "far4": [
+   {
+    "ride": "thaphae",
+    "arrived": true,
+    "says": "",
+    "off": 0.6324412798664992,
+    "turned": 19.193226997938556,
+    "metres": 46.86055149886132,
+    "backwards": 0.060989457475762135,
+    "seconds": 18.68314228800591,
+    "contacts": 0,
+    "least_room": 0.668157696723938,
+    "recoveries": 0
+   },
+   {
+    "ride": "somphet",
+    "arrived": true,
+    "says": "",
+    "off": 1.4589550863667748,
+    "turned": 5.324144509302983,
+    "metres": 410.90135078082255,
+    "backwards": 0.021856542102516127,
+    "seconds": 104.89160024601733,
+    "contacts": 0,
+    "least_room": 0.7602521777153015,
+    "recoveries": 0
+   },
+   {
+    "ride": "threekings",
+    "arrived": false,
+    "says": "Controller patience exceeded",
+    "off": 573.1143455682708,
+    "turned": 38.358683816869075,
+    "metres": 101.48025434693267,
+    "backwards": 20.03959390835332,
+    "seconds": 105.41073994903127,
+    "contacts": 0,
+    "least_room": 0.21041333675384521,
+    "recoveries": 18
+   }
+  ],
+  "b1": [
+   {
+    "ride": "thaphae",
+    "arrived": true,
+    "says": "",
+    "off": 0.4210763594472043,
+    "turned": 19.24926973375929,
+    "metres": 47.05821154143237,
+    "backwards": 0.3012096585401287,
+    "seconds": 18.691642720019445,
+    "contacts": 0,
+    "least_room": 0.7495190501213074,
+    "recoveries": 1
+   },
+   {
+    "ride": "somphet+lanes",
+    "arrived": true,
+    "says": "",
+    "off": 0.6533419723952595,
+    "turned": 2.6627021274126994,
+    "metres": 407.1286646737773,
+    "backwards": 0.020865488131720178,
+    "seconds": 103.66469900100492,
+    "contacts": 0,
+    "least_room": 0.9460808634757996,
+    "recoveries": 0
+   },
+   {
+    "ride": "threekings+lanes",
+    "arrived": false,
+    "says": "GridBasedplugin failed to plan from (786.47, 349.37) [q: 0.00, 0.00, 0.70, 0.72] (yaw: 1.54) to (787.19, 357.58) [q: 0.00, 0.00, 0.71, 0.71] (yaw: 1.57): \"Goal was in lethal cost\"",
+    "off": 601.9539602373667,
+    "turned": 1.3622031013473956,
+    "metres": 0.03795908220848787,
+    "backwards": 0.0,
+    "seconds": 0.04184421000536531,
+    "contacts": 0,
+    "least_room": 2.7454614639282227,
+    "recoveries": 0
+   }
+  ],
+  "b2": [
+   {
+    "ride": "thaphae",
+    "arrived": true,
+    "says": "",
+    "off": 1.0557418625022856,
+    "turned": 18.973462064177603,
+    "metres": 49.416688125683834,
+    "backwards": 1.1952041335223142,
+    "seconds": 20.852193446015008,
+    "contacts": 0,
+    "least_room": 0.7387312650680542,
+    "recoveries": 0
+   },
+   {
+    "ride": "somphet+lanes",
+    "arrived": true,
+    "says": "",
+    "off": 0.6763757428249676,
+    "turned": 3.068553822035696,
+    "metres": 406.6299000299653,
+    "backwards": 0.026318435632101567,
+    "seconds": 103.87558381899726,
+    "contacts": 0,
+    "least_room": 1.1214319467544556,
+    "recoveries": 0
+   },
+   {
+    "ride": "threekings+lanes",
+    "arrived": false,
+    "says": "GridBasedplugin failed to plan from (786.50, 349.34) [q: 0.00, 0.00, 0.70, 0.71] (yaw: 1.56) to (787.19, 357.58) [q: 0.00, 0.00, 0.71, 0.71] (yaw: 1.57): \"Goal was in lethal cost\"",
+    "off": 601.9730225732458,
+    "turned": 0.9016216581943086,
+    "metres": 0.030246970287691965,
+    "backwards": 0.0,
+    "seconds": 0.04197921301238239,
+    "contacts": 0,
+    "least_room": 2.7612903118133545,
+    "recoveries": 0
+   }
+  ],
+  "b3": [
+   {
+    "ride": "thaphae",
+    "arrived": true,
+    "says": "",
+    "off": 0.7777122170465748,
+    "turned": 9.806922343208864,
+    "metres": 49.93737199220868,
+    "backwards": 1.9874998174963523,
+    "seconds": 25.062009248998947,
+    "contacts": 0,
+    "least_room": 0.7160999774932861,
+    "recoveries": 0
+   },
+   {
+    "ride": "somphet",
+    "arrived": true,
+    "says": "",
+    "off": 0.5979989720346972,
+    "turned": 2.1950773064155564,
+    "metres": 409.630988040212,
+    "backwards": 0.0,
+    "seconds": 104.84094868897228,
+    "contacts": 0,
+    "least_room": 1.142531394958496,
+    "recoveries": 0
+   },
+   {
+    "ride": "threekings",
+    "arrived": false,
+    "says": "Controller patience exceeded",
+    "off": 573.5010871082471,
+    "turned": 91.70271961931994,
+    "metres": 116.0812746972818,
+    "backwards": 27.18148838551488,
+    "seconds": 111.87310837302357,
+    "contacts": 0,
+    "least_room": 0.2825064957141876,
+    "recoveries": 18
+   }
+  ],
+  "c1": [
+   {
+    "ride": "thaphae",
+    "arrived": true,
+    "says": "",
+    "off": 0.49015868963329295,
+    "turned": 19.813353048902062,
+    "metres": 46.60607852701157,
+    "backwards": 0.0030405284667001115,
+    "seconds": 16.46176443400327,
+    "contacts": 0,
+    "least_room": 0.6453463435173035,
+    "recoveries": 0
+   },
+   {
+    "ride": "somphet+lanes",
+    "arrived": true,
+    "says": "",
+    "off": 0.6443621543736346,
+    "turned": 2.2292010431233695,
+    "metres": 407.97335455569987,
+    "backwards": 0.0,
+    "seconds": 103.62415873701684,
+    "contacts": 0,
+    "least_room": 1.022690773010254,
+    "recoveries": 0
+   },
+   {
+    "ride": "threekings+lanes",
+    "arrived": false,
+    "says": "GridBasedplugin failed to plan from (211.78, 268.33) [q: 0.00, 0.00, 1.00, -0.01] (yaw: -3.13) to (200.18, 268.26) [q: 0.00, 0.00, -1.00, 0.02] (yaw: -3.09): \"Goal was in lethal cost\"",
+    "off": 47.54332510722092,
+    "turned": 91.72579760641574,
+    "metres": 779.2257123078207,
+    "backwards": 0.0,
+    "seconds": 199.17674687999533,
+    "contacts": 0,
+    "least_room": 0.5485491156578064,
+    "recoveries": 0
+   }
+  ],
+  "c2": [
+   {
+    "ride": "thaphae",
+    "arrived": true,
+    "says": "",
+    "off": 0.7719863084987452,
+    "turned": 19.16232253648061,
+    "metres": 46.758663240043575,
+    "backwards": 0.0,
+    "seconds": 16.45237386302324,
+    "contacts": 0,
+    "least_room": 0.6618075370788574,
+    "recoveries": 0
+   },
+   {
+    "ride": "somphet+lanes",
+    "arrived": true,
+    "says": "",
+    "off": 0.8591056687844494,
+    "turned": 2.3850288983003565,
+    "metres": 408.0393938435209,
+    "backwards": 0.0,
+    "seconds": 103.63811192696448,
+    "contacts": 0,
+    "least_room": 1.2875467538833618,
+    "recoveries": 0
+   },
+   {
+    "ride": "threekings+lanes",
+    "arrived": false,
+    "says": "GridBasedplugin failed to plan from (202.75, 222.27) [q: 0.00, 0.00, 0.00, 1.00] (yaw: 0.00) to (202.99, 219.35) [q: 0.00, 0.00, 0.73, 0.69] (yaw: 1.63): \"Goal was in lethal cost\"",
+    "off": 2.4708706107834146,
+    "turned": 1.9711552049285748,
+    "metres": 1321.2541175241313,
+    "backwards": 0.13808805093902757,
+    "seconds": 345.07635857502464,
+    "contacts": 0,
+    "least_room": 0.5529677867889404,
+    "recoveries": 0
+   }
+  ],
+  "c3": [
+   {
+    "ride": "thaphae",
+    "arrived": true,
+    "says": "",
+    "off": 0.45094076695522317,
+    "turned": 19.61421657277736,
+    "metres": 46.630695408586696,
+    "backwards": 0.0,
+    "seconds": 16.51266215299256,
+    "contacts": 0,
+    "least_room": 0.667160153388977,
+    "recoveries": 0
+   },
+   {
+    "ride": "somphet",
+    "arrived": true,
+    "says": "",
+    "off": 0.7036925141059905,
+    "turned": 1.545794367981172,
+    "metres": 412.83975688821175,
+    "backwards": 0.0,
+    "seconds": 109.74106564803515,
+    "contacts": 0,
+    "least_room": 0.1690753698348999,
+    "recoveries": 0
+   },
+   {
+    "ride": "threekings",
+    "arrived": false,
+    "says": "Controller patience exceeded",
+    "off": 561.1331730862198,
+    "turned": 102.96495119084557,
+    "metres": 152.3115266588847,
+    "backwards": 39.290503334461455,
+    "seconds": 153.8842139969929,
+    "contacts": 1,
+    "least_room": 1.3002568266529124e-06,
+    "recoveries": 22
+   }
+  ],
+  "g1": [
+   {
+    "ride": "thaphae",
+    "arrived": true,
+    "says": "",
+    "off": 0.6301546642828751,
+    "turned": 19.910515173712746,
+    "metres": 46.71408504726142,
+    "backwards": 0.0,
+    "seconds": 16.571880552975927,
+    "contacts": 0,
+    "least_room": 0.6701770424842834,
+    "recoveries": 0
+   },
+   {
+    "ride": "somphet",
+    "arrived": true,
+    "says": "",
+    "off": 0.48218882794274504,
+    "turned": 3.17879335669196,
+    "metres": 410.3383891332828,
+    "backwards": 0.0,
+    "seconds": 104.28097384399734,
+    "contacts": 0,
+    "least_room": 1.262257695198059,
+    "recoveries": 0
+   },
+   {
+    "ride": "threekings",
+    "arrived": false,
+    "says": "GridBasedplugin failed to plan from (790.94, 346.68) [q: 0.00, 0.00, 0.70, 0.72] (yaw: 1.55) to (202.99, 219.35) [q: 0.00, 0.00, 0.73, 0.69] (yaw: 1.63): \"exceeded maximum iterations\"",
+    "off": 601.3667639791751,
+    "turned": 0.8352389475537626,
+    "metres": 2.683472150441787,
+    "backwards": 2.659212520385072,
+    "seconds": 150.87110334302997,
+    "contacts": 0,
+    "least_room": 0.5031319856643677,
+    "recoveries": 21
+   }
+  ],
+  "g2": [
+   {
+    "ride": "thaphae",
+    "arrived": true,
+    "says": "",
+    "off": 0.8255390999605827,
+    "turned": 19.388724616356964,
+    "metres": 46.77949482134251,
+    "backwards": 0.0,
+    "seconds": 16.361812716000713,
+    "contacts": 0,
+    "least_room": 0.6904515624046326,
+    "recoveries": 0
+   },
+   {
+    "ride": "somphet+lanes",
+    "arrived": true,
+    "says": "",
+    "off": 0.9482919824081402,
+    "turned": 3.450778915468213,
+    "metres": 408.0095194874162,
+    "backwards": 0.0,
+    "seconds": 103.62437529402087,
+    "contacts": 0,
+    "least_room": 1.1230566501617432,
+    "recoveries": 0
+   },
+   {
+    "ride": "threekings+lanes",
+    "arrived": true,
+    "says": "",
+    "off": 1.8227380502827375,
+    "turned": 5.874922530043141,
+    "metres": 1320.0403383442606,
+    "backwards": 0.0,
+    "seconds": 341.8542105910019,
+    "contacts": 0,
+    "least_room": 0.5554953813552856,
+    "recoveries": 0
+   }
+  ],
+  "exam21": [
+   {
+    "ride": "thaphae",
+    "arrived": true,
+    "says": "",
+    "off": 0.5984564275921335,
+    "turned": 19.42031341871144,
+    "metres": 46.74396558610069,
+    "backwards": 0.0,
+    "seconds": 16.632000418030657,
+    "contacts": 0,
+    "least_room": 0.6764757037162781,
+    "recoveries": 0
+   },
+   {
+    "ride": "somphet+lanes",
+    "arrived": true,
+    "says": "",
+    "off": 0.8189089762884252,
+    "turned": 2.9056548527842274,
+    "metres": 407.9021374574861,
+    "backwards": 0.0,
+    "seconds": 103.54667276795954,
+    "contacts": 0,
+    "least_room": 1.6717987060546875,
+    "recoveries": 0
+   },
+   {
+    "ride": "threekings+lanes",
+    "arrived": true,
+    "says": "",
+    "off": 0.7907835247904986,
+    "turned": 6.070187164268047,
+    "metres": 1320.3788618893486,
+    "backwards": 0.0,
+    "seconds": 342.14243171096314,
+    "contacts": 0,
+    "least_room": 0.5456173419952393,
+    "recoveries": 0
+   }
+  ],
+  "exam22": [
+   {
+    "ride": "thaphae",
+    "arrived": true,
+    "says": "",
+    "off": 0.6056918112325809,
+    "turned": 19.511459459101122,
+    "metres": 46.66639919017225,
+    "backwards": 0.0034386895497126465,
+    "seconds": 16.421725246997084,
+    "contacts": 0,
+    "least_room": 0.6492264866828918,
+    "recoveries": 0
+   },
+   {
+    "ride": "somphet+lanes",
+    "arrived": true,
+    "says": "",
+    "off": 0.7721851267793027,
+    "turned": 2.3275299739851865,
+    "metres": 407.9648277032288,
+    "backwards": 0.0,
+    "seconds": 103.5558723420254,
+    "contacts": 0,
+    "least_room": 1.4423216581344604,
+    "recoveries": 0
+   },
+   {
+    "ride": "threekings+lanes",
+    "arrived": true,
+    "says": "",
+    "off": 2.425276464679177,
+    "turned": 4.506228725021239,
+    "metres": 1319.8908269849662,
+    "backwards": 0.0,
+    "seconds": 350.3737643880304,
+    "contacts": 0,
+    "least_room": 0.538174033164978,
+    "recoveries": 2
+   }
+  ],
+  "exam23": [
+   {
+    "ride": "thaphae",
+    "arrived": true,
+    "says": "",
+    "off": 0.7985193369751299,
+    "turned": 19.56858027000259,
+    "metres": 46.788317137118554,
+    "backwards": 0.0,
+    "seconds": 16.291630883002654,
+    "contacts": 0,
+    "least_room": 0.7078273892402649,
+    "recoveries": 0
+   },
+   {
+    "ride": "somphet+lanes",
+    "arrived": true,
+    "says": "",
+    "off": 1.0505944188063454,
+    "turned": 2.9992778083348126,
+    "metres": 407.89095549066826,
+    "backwards": 0.0,
+    "seconds": 103.51023317198269,
+    "contacts": 0,
+    "least_room": 1.788102149963379,
+    "recoveries": 0
+   },
+   {
+    "ride": "threekings+lanes",
+    "arrived": true,
+    "says": "",
+    "off": 3.032413752036764,
+    "turned": 16.355347536727137,
+    "metres": 1320.5113509170835,
+    "backwards": 0.0,
+    "seconds": 342.7895185619709,
+    "contacts": 0,
+    "least_room": 0.587763249874115,
+    "recoveries": 0
+   }
+  ],
+  "exam24": [
+   {
+    "ride": "thaphae",
+    "arrived": true,
+    "says": "",
+    "off": 0.434818579311136,
+    "turned": 19.934146060582304,
+    "metres": 46.62129301221355,
+    "backwards": 0.0,
+    "seconds": 16.461991900985595,
+    "contacts": 0,
+    "least_room": 0.6921013593673706,
+    "recoveries": 0
+   },
+   {
+    "ride": "somphet+lanes",
+    "arrived": true,
+    "says": "",
+    "off": 0.9175665168772861,
+    "turned": 2.166899218272761,
+    "metres": 407.631977758711,
+    "backwards": 0.0,
+    "seconds": 103.4258927750052,
+    "contacts": 0,
+    "least_room": 0.9853599667549133,
+    "recoveries": 0
+   },
+   {
+    "ride": "threekings+lanes",
+    "arrived": true,
+    "says": "",
+    "off": 2.0184379416971256,
+    "turned": 9.378297018025995,
+    "metres": 1320.5865734958138,
+    "backwards": 0.0,
+    "seconds": 342.2908671660116,
+    "contacts": 0,
+    "least_room": 0.5231435298919678,
+    "recoveries": 0
+   }
+  ],
+  "exam25": [
+   {
+    "ride": "thaphae",
+    "arrived": true,
+    "says": "",
+    "off": 0.40703005369725864,
+    "turned": 19.72951766306435,
+    "metres": 46.6629956829867,
+    "backwards": 0.0022338640692484606,
+    "seconds": 16.4217120410176,
+    "contacts": 0,
+    "least_room": 0.6861985921859741,
+    "recoveries": 0
+   },
+   {
+    "ride": "somphet+lanes",
+    "arrived": true,
+    "says": "",
+    "off": 0.9636162335807613,
+    "turned": 3.7168082144100043,
+    "metres": 407.56038107742205,
+    "backwards": 0.0,
+    "seconds": 103.46200666500954,
+    "contacts": 0,
+    "least_room": 1.1624939441680908,
+    "recoveries": 0
+   },
+   {
+    "ride": "threekings+lanes",
+    "arrived": true,
+    "says": "",
+    "off": 1.327363111974578,
+    "turned": 2.984202037624873,
+    "metres": 1320.1310659175524,
+    "backwards": 0.0,
+    "seconds": 341.3782501380192,
+    "contacts": 0,
+    "least_room": 0.5697566270828247,
+    "recoveries": 0
+   }
+  ],
+  "exam26": [
+   {
+    "ride": "thaphae",
+    "arrived": true,
+    "says": "",
+    "off": 0.6238516982040422,
+    "turned": 19.535903502843,
+    "metres": 46.73478456341095,
+    "backwards": 0.0,
+    "seconds": 16.482149491959717,
+    "contacts": 0,
+    "least_room": 0.6210649609565735,
+    "recoveries": 0
+   },
+   {
+    "ride": "somphet+lanes",
+    "arrived": true,
+    "says": "",
+    "off": 1.373253293440545,
+    "turned": 3.481941176847278,
+    "metres": 407.37995204668493,
+    "backwards": 0.0,
+    "seconds": 103.42992777901236,
+    "contacts": 0,
+    "least_room": 0.9244834184646606,
+    "recoveries": 0
+   },
+   {
+    "ride": "threekings+lanes",
+    "arrived": true,
+    "says": "",
+    "off": 3.523969315825654,
+    "turned": 25.817960894610692,
+    "metres": 1320.6814137468627,
+    "backwards": 0.0,
+    "seconds": 341.88021348201437,
+    "contacts": 0,
+    "least_room": 0.5663666129112244,
+    "recoveries": 0
+   }
+  ]
+ },
+ "old_exam": {
+  "exam21": [
+   {
+    "ride": "thaphae",
+    "arrived": true,
+    "says": "",
+    "off": 0.544978379613254,
+    "turned": 19.68056357445359,
+    "metres": 46.6396309823967,
+    "backwards": 0.0,
+    "seconds": 16.182943569030613,
+    "contacts": 0,
+    "least_room": 0.7037888169288635,
+    "recoveries": 0
+   },
+   {
+    "ride": "somphet+lanes",
+    "arrived": true,
+    "says": "",
+    "off": 0.38485882903656177,
+    "turned": 3.5563924640568745,
+    "metres": 408.30016181938186,
+    "backwards": 0.0,
+    "seconds": 103.79386853601318,
+    "contacts": 0,
+    "least_room": 0.9682964086532593,
+    "recoveries": 0
+   },
+   {
+    "ride": "threekings+lanes",
+    "arrived": false,
+    "says": "too late",
+    "off": 6.923010116278759,
+    "turned": 86.46348761624407,
+    "metres": 1331.992883913363,
+    "backwards": 8.872012496129932,
+    "seconds": 400.063569705002,
+    "contacts": 0,
+    "least_room": 0.5935966372489929,
+    "recoveries": 21
+   }
+  ],
+  "exam22": [
+   {
+    "ride": "thaphae",
+    "arrived": true,
+    "says": "",
+    "off": 0.1915503344409958,
+    "turned": 19.73646951936868,
+    "metres": 46.677748023,
+    "backwards": 0.0,
+    "seconds": 17.12229396199109,
+    "contacts": 0,
+    "least_room": 0.577613115310669,
+    "recoveries": 0
+   },
+   {
+    "ride": "somphet+lanes",
+    "arrived": true,
+    "says": "",
+    "off": 1.1640160227607756,
+    "turned": 3.6310584087249027,
+    "metres": 406.94897111245365,
+    "backwards": 0.005219871471377471,
+    "seconds": 103.59611302695703,
+    "contacts": 0,
+    "least_room": 1.4656628370285034,
+    "recoveries": 0
+   },
+   {
+    "ride": "threekings+lanes",
+    "arrived": true,
+    "says": "",
+    "off": 2.4208205095068944,
+    "turned": 21.63466818951032,
+    "metres": 1320.2499064990543,
+    "backwards": 0.0,
+    "seconds": 341.3365170059842,
+    "contacts": 0,
+    "least_room": 0.5392692685127258,
+    "recoveries": 0
+   }
+  ],
+  "exam23": [
+   {
+    "ride": "thaphae",
+    "arrived": true,
+    "says": "",
+    "off": 0.20445644367727323,
+    "turned": 19.787160104023357,
+    "metres": 46.77254573898166,
+    "backwards": 0.0,
+    "seconds": 17.30244932102505,
+    "contacts": 0,
+    "least_room": 0.6926430463790894,
+    "recoveries": 0
+   },
+   {
+    "ride": "somphet+lanes",
+    "arrived": true,
+    "says": "",
+    "off": 0.8832380434882476,
+    "turned": 3.232946169163905,
+    "metres": 407.2764558681106,
+    "backwards": 0.005714914763142424,
+    "seconds": 103.72549223696114,
+    "contacts": 0,
+    "least_room": 1.7691724300384521,
+    "recoveries": 0
+   },
+   {
+    "ride": "threekings+lanes",
+    "arrived": true,
+    "says": "",
+    "off": 1.5310923305123654,
+    "turned": 7.805845912534273,
+    "metres": 1320.0860906874263,
+    "backwards": 0.0,
+    "seconds": 341.8901434500003,
+    "contacts": 0,
+    "least_room": 0.5842551589012146,
+    "recoveries": 0
+   }
+  ],
+  "exam24": [
+   {
+    "ride": "thaphae",
+    "arrived": true,
+    "says": "",
+    "off": 0.17475645663815198,
+    "turned": 20.18519926817927,
+    "metres": 46.701285777326525,
+    "backwards": 0.0,
+    "seconds": 17.36308876000112,
+    "contacts": 0,
+    "least_room": 0.6963267922401428,
+    "recoveries": 0
+   },
+   {
+    "ride": "somphet+lanes",
+    "arrived": true,
+    "says": "",
+    "off": 0.903023549468164,
+    "turned": 2.974724756787131,
+    "metres": 407.2456974626204,
+    "backwards": 0.005702448482299296,
+    "seconds": 103.64458422700409,
+    "contacts": 0,
+    "least_room": 1.2282202243804932,
+    "recoveries": 0
+   },
+   {
+    "ride": "threekings+lanes",
+    "arrived": true,
+    "says": "",
+    "off": 2.6221041333927686,
+    "turned": 13.799393927480773,
+    "metres": 1320.6814732179914,
+    "backwards": 0.0,
+    "seconds": 342.52860346098896,
+    "contacts": 0,
+    "least_room": 0.5216543078422546,
+    "recoveries": 0
+   }
+  ],
+  "exam25": [
+   {
+    "ride": "thaphae",
+    "arrived": true,
+    "says": "",
+    "off": 0.47738952990042144,
+    "turned": 19.59393273023243,
+    "metres": 46.61979252633834,
+    "backwards": 0.0,
+    "seconds": 16.43246730597457,
+    "contacts": 0,
+    "least_room": 0.6665100455284119,
+    "recoveries": 0
+   },
+   {
+    "ride": "somphet+lanes",
+    "arrived": true,
+    "says": "",
+    "off": 0.5937047764270119,
+    "turned": 3.7218842122762417,
+    "metres": 408.0169228789972,
+    "backwards": 0.0,
+    "seconds": 103.67899749602657,
+    "contacts": 0,
+    "least_room": 1.123694658279419,
+    "recoveries": 0
+   },
+   {
+    "ride": "threekings+lanes",
+    "arrived": true,
+    "says": "",
+    "off": 2.467640401868228,
+    "turned": 8.079965444591096,
+    "metres": 1319.8229753614116,
+    "backwards": 0.0,
+    "seconds": 341.6660495820106,
+    "contacts": 0,
+    "least_room": 0.5919414758682251,
+    "recoveries": 0
+   }
+  ],
+  "exam26": [
+   {
+    "ride": "thaphae",
+    "arrived": true,
+    "says": "",
+    "off": 0.6920880772547539,
+    "turned": 19.616929348342627,
+    "metres": 46.7260827445936,
+    "backwards": 0.0,
+    "seconds": 16.55161093600327,
+    "contacts": 0,
+    "least_room": 0.6533660292625427,
+    "recoveries": 0
+   },
+   {
+    "ride": "somphet+lanes",
+    "arrived": true,
+    "says": "",
+    "off": 0.7380725353914912,
+    "turned": 2.7526135621375656,
+    "metres": 408.08264116207454,
+    "backwards": 0.0,
+    "seconds": 103.62202904105652,
+    "contacts": 0,
+    "least_room": 1.1147640943527222,
+    "recoveries": 0
+   },
+   {
+    "ride": "threekings+lanes",
+    "arrived": true,
+    "says": "",
+    "off": 2.2298372749218136,
+    "turned": 7.695234591542347,
+    "metres": 1320.106109482974,
+    "backwards": 0.0,
+    "seconds": 341.4305380920414,
+    "contacts": 0,
+    "least_room": 0.5762777924537659,
+    "recoveries": 0
+   }
+  ]
+ }
+}

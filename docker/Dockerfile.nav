@@ -1,0 +1,4 @@
+# Volume 2: the same town, plus SLAM and Nav2. Built on the image of volume 1.
+FROM yipeng-ros2
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    ros-lyrical-slam-toolbox ros-lyrical-navigation2 ros-lyrical-nav2-bringup ros-lyrical-robot-localization

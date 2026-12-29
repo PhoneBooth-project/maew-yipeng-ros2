@@ -1,0 +1,38 @@
+<!-- Kept because it teaches something: this tree holds on to a plan as long as nothing stands on it. Standing at the goal with the nose turned the wrong way,
+     the plan is still free and already used up: "Resulting plan has 0 poses in it", for ever. tuktuk.xml plans again instead. -->
+<root BTCPP_format="4" main_tree_to_execute="TuktukOldPlan">
+  <BehaviorTree ID="TuktukOldPlan">
+    <RecoveryNode number_of_retries="8" name="NavigateRecovery">
+      <PipelineSequence name="NavigateWithReplanning">
+        <RateController hz="1.0">
+          <RecoveryNode number_of_retries="1" name="ComputePathToPose">
+            <Fallback>
+              <ReactiveSequence name="TheOldPlanIsGood">
+                <Inverter><GlobalUpdatedGoal/></Inverter>
+                <TruncatePathLocal input_path="{path}" output_path="{remaining_path}" distance_forward="-1" distance_backward="0.0"/>
+                <ValidatePath path="{remaining_path}"/>
+              </ReactiveSequence>
+              <ComputePathToPose goal="{goal}" path="{path}" planner_id="GridBased" error_code_id="{compute_path_error_code}" error_msg="{compute_path_error_msg}"/>
+            </Fallback>
+            <ClearEntireCostmap name="ClearGlobal" service_name="global_costmap/clear_entirely_global_costmap"/>
+          </RecoveryNode>
+        </RateController>
+        <RecoveryNode number_of_retries="1" name="FollowPath">
+          <FollowPath path="{path}" controller_id="FollowPath" goal_checker_id="general_goal_checker" progress_checker_id="progress_checker" path_handler_id="PathHandler" error_code_id="{follow_path_error_code}" error_msg="{follow_path_error_msg}"/>
+          <ClearEntireCostmap name="ClearLocal" service_name="local_costmap/clear_entirely_local_costmap"/>
+        </RecoveryNode>
+      </PipelineSequence>
+      <ReactiveFallback name="Recovery">
+        <GlobalUpdatedGoal/>
+        <RoundRobin name="RecoveryActions">
+          <Wait wait_duration="3.0"/>
+          <BackUp backup_dist="2.0" backup_speed="0.6"/>
+          <Sequence>
+            <ClearEntireCostmap name="ClearLocalAgain" service_name="local_costmap/clear_entirely_local_costmap"/>
+            <ClearEntireCostmap name="ClearGlobalAgain" service_name="global_costmap/clear_entirely_global_costmap"/>
+          </Sequence>
+        </RoundRobin>
+      </ReactiveFallback>
+    </RecoveryNode>
+  </BehaviorTree>
+</root>

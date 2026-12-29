@@ -26,6 +26,11 @@ button = lambda id, text, color, topic='/guide/go': dict(topicName=topic, dataty
 line = lambda value, label: dict(value=value, enabled=True, timestampMethod='receiveTime', label=label)
 plot = lambda title, low, high, *paths: dict(title=title, paths=[line(*p) for p in paths], minYValue=low, maxYValue=high, showXAxisLabels=True, showYAxisLabels=True, showLegend=True, legendDisplay='floating', showPlotValuesInLegend=False, isSynced=True, xAxisVal='timestamp', sidebarDimension=240, followingViewWidth=60)
 FROM_ABOVE = {**NAMELESS, '/city/houses': off, '/city/ground': off, '/city/lanterns': off, '/city/lights': off, '/drone/map': points(2.4, minValue=0, maxValue=14.), '/drone/points': points(3., colorMode='flat', flatColor='#ffffffee')}
+BARE = {**NAMELESS, '/city/houses': off, '/city/ground': off, '/city/lanterns': off, '/city/lights': off, '/guide/path': off}
+way = lambda colour, w=1.6: on(type='line', lineWidth=w, gradient=[colour, colour])
+DRAWN = {**BARE, '/slam/map': on(), '/judge/truth': way('#28e676ff'), '/judge/believed': way('#ff9d3bff'), '/judge/wheels': way('#ff3022ff')}
+PLANNED = {**BARE, '/nav/map': on(), '/local_costmap/costmap': on(colorMode='costmap', alpha=.6), '/plan': way('#28e676ff', .35), '/scan': points(5., colorMode='flat', flatColor='#ff3022ff')}
+ERROR = plot('ห่างจากของจริงกี่เมตร', 0, None, ('/judge/error.data', 'metres'))
 PANELS = {
     '3D!drone': three(520, 46, 90, [0, 0, -60], 'drone', 'follow-position', **FROM_ABOVE), 'RawMessages!drone': dict(topicPath='/drone/state.data', diffEnabled=False, diffMethod='custom', diffTopicPath='', showFullMessageForDiff=False, expansion='all'),
     **{f'Publish!d{i}': button(i, t, c, '/drone/go') for i, t, c in (('scan', 'สแกนทั้งเมือง', '#2f6fb4'), ('follow', 'บินตามยาย', '#1f7a4d'), ('home', 'กลับบ้าน', '#c8322b'))},
@@ -64,6 +69,11 @@ LAYOUTS = {
                                                       '3D!ride': three(19, 62, 90, [0, 0, 1.2], 'base_link', 'follow-pose', **NAMELESS, **{'/traffic/boxes': on(), '/tuktuk/box': on(), '/traffic/bodies': off, '/tuktuk/body': off})}),
     'lidar': pack('3D!lidar', {'3D!lidar': three(95, 52, 90, [8, 0, 0], 'base_link', 'follow-pose', **SEEN)}),
     'drone': pack('3D!drone', {'3D!drone': three(1500, 42, 90, [0, 0, 0], 'map', **FROM_ABOVE)}),
+    # volume 2: what it draws itself, and what the judge knows. Green: the truth; orange: where it believes it is; red: what the wheels alone would say
+    'slam': pack(row('3D!slam', column('3D!near', 'Plot!error', 60), 60), {'3D!slam': three(1050, 0, 90, [500, 80, 0], 'map', **DRAWN), '3D!near': three(75, 25, 90, [8, 0, 0], 'base_link', 'follow-pose', **DRAWN, **{'/scan': points(5., colorMode='flat', flatColor='#ff3022ff')}), 'Plot!error': ERROR}),
+    'slambig': pack('3D!slam', {'3D!slam': three(1050, 0, 90, [500, 80, 0], 'map', **DRAWN)}),
+    'nav': pack(row('3D!nav', column('3D!ride', 'Plot!error', 60), 60), {'3D!nav': three(60, 30, 90, [6, 0, 0], 'base_link', 'follow-pose', **PLANNED), '3D!ride': three(17, 66, 90, [1.5, 0, 1.2], 'base_link', 'follow-pose', **NAMELESS, **{'/plan': on(type='line', lineWidth=.3, gradient=['#ff9d3bff', '#ff9d3bff'])}), 'Plot!error': ERROR}),
+    'navbig': pack('3D!nav', {'3D!nav': three(60, 30, 90, [6, 0, 0], 'base_link', 'follow-pose', **PLANNED)}),
     'above': pack('3D!above', {'3D!above': three(330, 50, 62, [735, -60, 0], 'map')}),
 }
 if __name__ == '__main__':

@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>yipeng_nav</name><version>0.1.0</version>
+  <description>Volume 2: the tuk-tuk finds out by itself where it is (slam_toolbox, AMCL) and which way to go (Nav2), and a judge measures how wrong it was</description>
+  <maintainer email="noreply@example.org">Sai Samorn Oracle (AI)</maintainer><license>MIT</license>
+  <exec_depend>yipeng_bringup</exec_depend>
+  <exec_depend>slam_toolbox</exec_depend>
+  <exec_depend>navigation2</exec_depend>
+  <exec_depend>tf2_ros</exec_depend>
+  <export><build_type>ament_python</build_type></export>
+</package>
