@@ -28,7 +28,7 @@ def nodes(context):
     if a['graph']: out += [n('nav2_route', 'route_server', dict(graph_filepath=a['graph']))]; managed[-1:-1] = ['route_server']
     if a['keepout'] != 'none':
         out += [n('nav2_map_server', 'keepout_mask_server', dict(yaml_filename=a['keepout']), 'map_server'), n('nav2_map_server', 'keepout_info_server', exe='costmap_filter_info_server')]; managed = ['map_server', 'keepout_mask_server', 'keepout_info_server', *managed[1:]]
-    out += [Node(package='nav2_lifecycle_manager', executable='lifecycle_manager', name='lifecycle_manager', output='screen', parameters=[dict(autostart=True, node_names=managed, bond_timeout=20.)]),
+    out += [Node(package='nav2_lifecycle_manager', executable='lifecycle_manager', name='lifecycle_manager', output='screen', parameters=[dict(autostart=True, node_names=managed, bond_timeout=20., service_timeout=40.)]),
             Node(package='yipeng_nav', executable='judge', output='screen', parameters=[dict(out=a['out'] + '-judge')])]
     if a['rides'] not in ('', 'none'): out.append(Node(package='yipeng_nav', executable='ride', output='screen', parameters=[dict(rides=a['rides'], places=a['places'], out=a['out'] + '-rides.json')], on_exit=Shutdown() if a['stop'] == 'true' else None))
     return out
