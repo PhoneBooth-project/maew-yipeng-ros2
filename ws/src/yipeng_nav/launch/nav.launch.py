@@ -3,7 +3,7 @@ keepout:=<mask>.yaml   where it must not go though the scanner sees nothing ther
 graph:=<lanes>.geojson the lanes of the town (nav/lanes.py); then `rides:=somphet+lanes` drives where the traffic drives
 tour:=somphet,...      a survey: the guide drives, with the true place; Nav2 only says where it believes to be (nav/bend.py)
 places:=<places>.json  kerbs on this very map (nav/bend.py) instead of the true ones
-vehicles:=0            or 90                    rides:=thaphae,somphet   goals, one after the other; empty: it waits for /goal_pose
+vehicles:=0            or 90                    rides:=thaphae,somphet   goals, one after the other; none: it waits for a click on the ground (/goal_pose)
 config:=               another nav.yaml         out:=/out/nav/nav        files of the judge and of the rides"""
 from pathlib import Path
 from ament_index_python.packages import get_package_share_directory
@@ -30,7 +30,7 @@ def nodes(context):
         out += [n('nav2_map_server', 'keepout_mask_server', dict(yaml_filename=a['keepout']), 'map_server'), n('nav2_map_server', 'keepout_info_server', exe='costmap_filter_info_server')]; managed = ['map_server', 'keepout_mask_server', 'keepout_info_server', *managed[1:]]
     out += [Node(package='nav2_lifecycle_manager', executable='lifecycle_manager', name='lifecycle_manager', output='screen', parameters=[dict(autostart=True, node_names=managed, bond_timeout=20.)]),
             Node(package='yipeng_nav', executable='judge', output='screen', parameters=[dict(out=a['out'] + '-judge')])]
-    if a['rides']: out.append(Node(package='yipeng_nav', executable='ride', output='screen', parameters=[dict(rides=a['rides'], places=a['places'], out=a['out'] + '-rides.json')], on_exit=Shutdown() if a['stop'] == 'true' else None))
+    if a['rides'] not in ('', 'none'): out.append(Node(package='yipeng_nav', executable='ride', output='screen', parameters=[dict(rides=a['rides'], places=a['places'], out=a['out'] + '-rides.json')], on_exit=Shutdown() if a['stop'] == 'true' else None))
     return out
 
 

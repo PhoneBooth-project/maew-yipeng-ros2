@@ -28,7 +28,7 @@ link:            ## the address of the viewer
 nav-image:       ## volume 2: the image with SLAM and Nav2 on top (about 5 GB)
 	docker image inspect yipeng-ros2 >/dev/null 2>&1 || docker build -t yipeng-ros2 docker
 	docker build -t yipeng-ros2-nav -f docker/Dockerfile.nav docker
-nav: build       ## volume 2: Nav2 drives, on a map the tuk-tuk drew itself; RIDES=thaphae,somphet+lanes
+nav: build       ## volume 2: Nav2 drives, on a map the tuk-tuk drew itself; RIDES=thaphae,somphet+lanes; RIDES=none: it waits for your click
 	nav/live.sh nav rides:=$(RIDES) vehicles:=$(VEHICLES) $(MAP)
 slam: build      ## volume 2: watch it draw a map; the guide drives
 	nav/live.sh slam tour:=somphet,threekings vehicles:=$(VEHICLES) $(TAPE)
